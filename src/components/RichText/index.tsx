@@ -13,8 +13,10 @@ import {
 
 import { CodeBlock, CodeBlockProps } from '@/blocks/Code/Component'
 
+import { Media } from '@/components/Media'
 import type {
   BannerBlock as BannerBlockProps,
+  Media as MediaDoc,
   CallToActionBlock as CTABlockProps,
   MediaBlock as MediaBlockProps,
 } from '@/payload-types'
@@ -35,9 +37,28 @@ const internalDocToHref = ({ linkNode }: { linkNode: SerializedLinkNode }) => {
   return relationTo === 'posts' ? `/posts/${slug}` : `/${slug}`
 }
 
+// Images inserted in rich text render as a figure with the media's caption and credit line.
+function UploadFigure({ media }: { media: MediaDoc }) {
+  return (
+    <figure className="not-prose my-8">
+      <Media resource={media} imgClassName="h-auto max-h-[28rem] w-auto rounded-lg border border-border object-contain" />
+      {(media.caption || media.credit) && (
+        <figcaption className="mt-3 max-w-[40rem] text-sm leading-relaxed text-muted-foreground">
+          {media.caption && <RichText data={media.caption} enableGutter={false} enableProse={false} />}
+          {media.credit && <span className="mt-1 block text-xs opacity-80">Image: {media.credit}</span>}
+        </figcaption>
+      )}
+    </figure>
+  )
+}
+
 const jsxConverters: JSXConvertersFunction<NodeTypes> = ({ defaultConverters }) => ({
   ...defaultConverters,
   ...LinkJSXConverter({ internalDocToHref }),
+  upload: ({ node }) =>
+    node.relationTo === 'media' && typeof node.value === 'object' && (node.value as MediaDoc).mimeType?.startsWith('image/') ? (
+      <UploadFigure media={node.value as MediaDoc} />
+    ) : null,
   blocks: {
     banner: ({ node }) => <BannerBlock className="col-start-2 mb-4" {...node.fields} />,
     mediaBlock: ({ node }) => (

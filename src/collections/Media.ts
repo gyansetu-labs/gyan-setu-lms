@@ -38,6 +38,9 @@ export const Media: CollectionConfig = {
         },
       }),
     },
+    // Attribution for licensed images (e.g. Wikimedia Commons). Shown under the image wherever it is used.
+    { name: 'credit', type: 'text', admin: { description: 'Author and licence, e.g. "Jane Doe, CC BY-SA 4.0, Wikimedia Commons".' } },
+    { name: 'sourceUrl', type: 'text', index: true, admin: { readOnly: true, description: 'Where an imported image came from.' } },
   ],
   upload: {
     // Upload to the public/media directory in Next.js making them publicly accessible even outside of Payload

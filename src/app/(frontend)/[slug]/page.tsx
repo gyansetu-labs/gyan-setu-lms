@@ -12,6 +12,9 @@ import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { EduShell, LinkList } from '@/components/edu'
+import type { Program } from '@/payload-types'
+import { getProgram } from '@/utilities/eduQueries'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -49,6 +52,11 @@ export default async function Page({ params: paramsPromise }: Args) {
   // Decode to support slugs with special characters
   const decodedSlug = decodeURIComponent(slug)
   const url = '/' + decodedSlug
+
+  // Programs (/class-10, /class-11-science…) share this root segment with Pages; a program wins.
+  const program = await getProgram(decodedSlug)
+  if (program) return <ProgramPage program={program} />
+
   let page: RequiredDataFromCollectionSlug<'pages'> | null
 
   page = await queryPageBySlug({
@@ -84,6 +92,8 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   const { slug = 'home' } = await paramsPromise
   // Decode to support slugs with special characters
   const decodedSlug = decodeURIComponent(slug)
+  const program = await getProgram(decodedSlug)
+  if (program) return { title: `${program.title}: notes, past papers and video courses` }
   const page = await queryPageBySlug({
     slug: decodedSlug,
   })
@@ -111,3 +121,12 @@ const queryPageBySlug = cache(async ({ slug }: { slug: string }) => {
 
   return result.docs?.[0] || null
 })
+
+function ProgramPage({ program }: { program: Program }) {
+  const subjects = (program.subjects ?? []).filter((s) => typeof s === 'object')
+  return (
+    <EduShell crumbs={[{ label: 'Home', href: '/' }, { label: program.title }]} title={program.title}>
+      <LinkList items={subjects.map((s) => ({ href: `/${program.slug}/${s.slug}`, label: s.title }))} />
+    </EduShell>
+  )
+}

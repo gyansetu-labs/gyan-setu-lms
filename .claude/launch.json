@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "gyan-setu-dev",
+      "runtimeExecutable": "fnm",
+      "runtimeArgs": ["exec", "--using=24.24.0", "npx", "-y", "pnpm@10", "dev"],
+      "port": 3000
+    }
+  ]
+}

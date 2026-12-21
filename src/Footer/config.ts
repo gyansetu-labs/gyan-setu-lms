@@ -5,6 +5,8 @@ import { revalidateFooter } from './hooks/revalidateFooter'
 
 export const Footer: GlobalConfig = {
   slug: 'footer',
+  // The site header/footer are coded (src/components/site); this global is no longer rendered.
+  admin: { hidden: true },
   access: {
     read: () => true,
   },

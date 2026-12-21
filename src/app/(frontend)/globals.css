@@ -43,8 +43,8 @@
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 86rem;
-  --font-mono: var(--font-geist-mono);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-mukta);
+  --font-display: var(--font-martel);
 }
 
 @layer utilities {
@@ -87,31 +87,38 @@
 }
 
 :root {
-  --background: oklch(100% 0 0deg);
-  --foreground: oklch(14.5% 0 0deg);
-  --card: oklch(96.5% 0.005 265deg);
-  --card-foreground: oklch(14.5% 0 0deg);
-  --popover: oklch(100% 0 0deg);
-  --popover-foreground: oklch(14.5% 0 0deg);
-  --primary: oklch(20.5% 0 0deg);
-  --primary-foreground: oklch(98.5% 0 0deg);
-  --secondary: oklch(97% 0 0deg);
-  --secondary-foreground: oklch(20.5% 0 0deg);
-  --muted: oklch(97% 0 0deg);
-  --muted-foreground: oklch(55.6% 0 0deg);
-  --accent: oklch(97% 0 0deg);
-  --accent-foreground: oklch(20.5% 0 0deg);
+  /* Copybook: white paper, blue ballpoint ink, blue rules, red margin line. */
+  --paper: #fafbfd;
+  --ink: #1b2f78;
+  --rule: #c6d4ef;
+  --margin: #d2344b;
+  --rule-gap: 1.5rem;
+
+  --background: var(--paper);
+  --foreground: #1e2433;
+  --card: #f1f4fa;
+  --card-foreground: #1e2433;
+  --popover: #ffffff;
+  --popover-foreground: #1e2433;
+  --primary: var(--ink);
+  --primary-foreground: #ffffff;
+  --secondary: #e8eef9;
+  --secondary-foreground: var(--ink);
+  --muted: #eef1f7;
+  --muted-foreground: #586178;
+  --accent: #e8eef9;
+  --accent-foreground: var(--ink);
   --destructive: oklch(57.7% 0.245 27.325deg);
   --destructive-foreground: oklch(57.7% 0.245 27.325deg);
-  --border: oklch(92.2% 0 0deg);
-  --input: oklch(92.2% 0 0deg);
-  --ring: oklch(70.8% 0 0deg);
+  --border: #dde3ef;
+  --input: #cfd7e7;
+  --ring: var(--ink);
   --chart-1: oklch(64.6% 0.222 41.116deg);
   --chart-2: oklch(60% 0.118 184.704deg);
   --chart-3: oklch(39.8% 0.07 227.392deg);
   --chart-4: oklch(82.8% 0.189 84.429deg);
   --chart-5: oklch(76.9% 0.188 70.08deg);
-  --radius: 0.625rem;
+  --radius: 0.5rem;
   --sidebar: oklch(98.5% 0 0deg);
   --sidebar-foreground: oklch(14.5% 0 0deg);
   --sidebar-primary: oklch(20.5% 0 0deg);
@@ -126,14 +133,19 @@
 }
 
 [data-theme='dark'] {
-  --background: oklch(14.5% 0 0deg);
+  /* The same copybook at night: dark blue paper, chalky ink. */
+  --paper: #10172e;
+  --ink: #a9bdf5;
+  --rule: #243256;
+  --margin: #e0566a;
+  --background: var(--paper);
   --foreground: oklch(98.5% 0 0deg);
-  --card: oklch(17% 0 0deg);
+  --card: #161f3b;
   --card-foreground: oklch(98.5% 0 0deg);
-  --popover: oklch(14.5% 0 0deg);
+  --popover: #18224a;
   --popover-foreground: oklch(98.5% 0 0deg);
-  --primary: oklch(98.5% 0 0deg);
-  --primary-foreground: oklch(20.5% 0 0deg);
+  --primary: var(--ink);
+  --primary-foreground: #10172e;
   --secondary: oklch(26.9% 0 0deg);
   --secondary-foreground: oklch(98.5% 0 0deg);
   --muted: oklch(26.9% 0 0deg);
@@ -142,9 +154,9 @@
   --accent-foreground: oklch(98.5% 0 0deg);
   --destructive: oklch(39.6% 0.141 25.723deg);
   --destructive-foreground: oklch(63.7% 0.237 25.331deg);
-  --border: oklch(26.9% 0 0deg);
-  --input: oklch(26.9% 0 0deg);
-  --ring: oklch(43.9% 0 0deg);
+  --border: #233052;
+  --input: #2c3a60;
+  --ring: var(--ink);
   --chart-1: oklch(48.8% 0.243 264.376deg);
   --chart-2: oklch(69.6% 0.17 162.48deg);
   --chart-3: oklch(76.9% 0.188 70.08deg);
@@ -164,6 +176,10 @@
 }
 
 @theme inline {
+  --color-ink: var(--ink);
+  --color-rule: var(--rule);
+  --color-margin: var(--margin);
+  --color-paper: var(--paper);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -221,4 +237,86 @@ html {
 html[data-theme='dark'],
 html[data-theme='light'] {
   opacity: initial;
+}
+
+/* Marketing pages: the copybook page. */
+@layer components {
+  .ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--rule-gap) - 1px),
+      var(--rule) calc(var(--rule-gap) - 1px) var(--rule-gap)
+    );
+  }
+
+  /* Content sits right of a red margin line, like an exercise book page. */
+  .margin-page {
+    --margin-x: 1.25rem;
+    position: relative;
+    padding-left: calc(var(--margin-x) + 1.25rem);
+  }
+  .margin-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--margin-x);
+    width: 1.5px;
+    background: var(--margin);
+    transform-origin: top;
+  }
+  @media (width >= 48rem) {
+    .margin-page {
+      --margin-x: 3.5rem;
+      padding-left: calc(var(--margin-x) + 2.5rem);
+    }
+  }
+
+  .press {
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .press:active {
+    transform: scale(0.97);
+  }
+}
+
+/* The one load moment: the margin line is drawn, then the headline is written. */
+@media (prefers-reduced-motion: no-preference) {
+  .draw-margin::before {
+    animation: draw-margin 700ms cubic-bezier(0.77, 0, 0.175, 1) both;
+  }
+  .write-line {
+    animation: write-line 900ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation-delay: calc(250ms + var(--line, 0) * 220ms);
+  }
+}
+@keyframes draw-margin {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes write-line {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Notes and questions: headings in the display face and ink, like the rest of the site. */
+.payload-richtext.prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-links: var(--ink);
+  --tw-prose-quote-borders: var(--margin);
+  --tw-prose-th-borders: var(--input);
+  --tw-prose-td-borders: var(--border);
+  max-width: 46rem;
+  font-size: 1.0625rem;
+}
+.payload-richtext.prose :where(h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 700;
 }
