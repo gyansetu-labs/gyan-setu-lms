@@ -13,7 +13,6 @@ import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import { draftMode } from 'next/headers'
 
 import './globals.css'
-import { getServerSideURL } from '@/utilities/getURL'
 
 // Both families carry Devanagari, so Nepali text matches the English around it.
 const display = Martel({ subsets: ['latin', 'devanagari'], weight: ['700', '800'], variable: '--font-martel' })
@@ -47,7 +46,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL(getServerSideURL()),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL),
   openGraph: mergeOpenGraph(),
   twitter: {
     card: 'summary_large_image',

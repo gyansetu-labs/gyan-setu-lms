@@ -19,7 +19,6 @@ import { Footer } from './Footer/config'
 import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
-import { getServerSideURL } from './utilities/getURL'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -69,7 +68,7 @@ export default buildConfig({
     },
   }),
   collections: [Programs, Subjects, Chapters, Resources, Courses, Inquiries, Pages, Posts, Media, Categories, Users],
-  cors: [getServerSideURL()].filter(Boolean),
+  cors: [process.env.NEXT_PUBLIC_SERVER_URL],
   globals: [Header, Footer],
   plugins,
   secret: process.env.PAYLOAD_SECRET,

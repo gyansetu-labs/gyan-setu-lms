@@ -43,7 +43,7 @@ pnpx create-payload-app my-project -t website
 1. For a new checkout, copy `.env.example` to `.env`. Set the PostgreSQL connection string and secrets, including a local `S3_SECRET_ACCESS_KEY` generated with `openssl rand -hex 32`.
 1. Run `docker compose up -d --wait s3` to start [local media storage](#local-media-storage).
 1. `pnpm install && pnpm dev` to install dependencies and start the dev server
-1. open `http://localhost:3000` to open the app in your browser
+1. Open the URL set in `NEXT_PUBLIC_SERVER_URL`. Use the same origin for Payload, the frontend and sitemaps. Set it before building for each environment.
 
 That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
 
