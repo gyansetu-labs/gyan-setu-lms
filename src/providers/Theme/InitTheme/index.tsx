@@ -1,12 +1,12 @@
-import Script from 'next/script'
 import React from 'react'
 
 import { defaultTheme, themeLocalStorageKey } from '../ThemeSelector/types'
 
 export const InitTheme: React.FC = () => {
   return (
-    // eslint-disable-next-line @next/next/no-before-interactive-script-outside-document
-    <Script
+    // A plain <script> rendered by this server component is part of the server HTML and runs before
+    // first paint. next/script is a client component, so React 19.2 warns when it creates the tag.
+    <script
       dangerouslySetInnerHTML={{
         __html: `
   (function () {
@@ -44,7 +44,6 @@ export const InitTheme: React.FC = () => {
   `,
       }}
       id="theme-script"
-      strategy="beforeInteractive"
     />
   )
 }
