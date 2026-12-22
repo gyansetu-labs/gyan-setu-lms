@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 
-import { cn } from '@/utilities/ui'
-import { Martel, Mukta } from 'next/font/google'
 import React from 'react'
 
+import { fontVariables } from '@/app/fonts'
 import { AdminBar } from '@/components/AdminBar'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { SiteHeader } from '@/components/site/SiteHeader'
@@ -14,15 +13,11 @@ import { draftMode } from 'next/headers'
 
 import './globals.css'
 
-// Both families carry Devanagari, so Nepali text matches the English around it.
-const display = Martel({ subsets: ['latin', 'devanagari'], weight: ['700', '800'], variable: '--font-martel' })
-const body = Mukta({ subsets: ['latin', 'devanagari'], weight: ['400', '500', '600', '700'], variable: '--font-mukta' })
-
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { isEnabled } = await draftMode()
 
   return (
-    <html className={cn(display.variable, body.variable)} lang="en" suppressHydrationWarning>
+    <html className={fontVariables} lang="en" suppressHydrationWarning>
       <head>
         <InitTheme />
         <link href="/favicon.ico" rel="icon" sizes="32x32" />

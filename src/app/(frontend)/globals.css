@@ -43,8 +43,8 @@
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 86rem;
-  --font-sans: var(--font-mukta);
-  --font-display: var(--font-martel);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
 }
 
 @layer utilities {
