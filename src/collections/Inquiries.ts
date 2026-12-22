@@ -2,14 +2,26 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '../access/authenticated'
 
-// Messages from the website's contact form. Created only by the server action, read by staff in the admin.
+const submittedField = {
+  access: { update: () => false },
+  admin: {
+    readOnly: true,
+    className:
+      '[--theme-elevation-400:var(--theme-text)] [&_:disabled]:opacity-100 [&_:disabled]:[-webkit-text-fill-color:currentColor]',
+  },
+}
+
 export const Inquiries: CollectionConfig = {
   slug: 'inquiries',
   labels: { singular: 'Inquiry', plural: 'Inquiries' },
   admin: {
-    group: 'Institute',
     useAsTitle: 'name',
     defaultColumns: ['name', 'role', 'contact', 'status', 'createdAt'],
+    baseFilter: ({ req }) =>
+      req.query.show === 'all' || req.query.where ? null : { status: { equals: 'new' } },
+    components: {
+      Description: '@/components/admin/inquiries/description',
+    },
   },
   access: {
     create: () => false,
@@ -17,11 +29,29 @@ export const Inquiries: CollectionConfig = {
     update: authenticated,
     delete: authenticated,
   },
+  hooks: {
+    beforeChange: [
+      ({ data, operation, originalDoc }) => {
+        // Preserve the original submission, including Payload's hidden creation timestamp.
+        if (operation === 'update')
+          return { ...originalDoc, status: data.status ?? originalDoc.status }
+        return data
+      },
+    ],
+  },
   defaultSort: '-createdAt',
   fields: [
-    { name: 'name', type: 'text', required: true, maxLength: 120 },
-    { name: 'contact', type: 'text', required: true, maxLength: 160, admin: { description: 'Phone number or email' } },
+    { ...submittedField, name: 'name', type: 'text', required: true, maxLength: 120 },
     {
+      ...submittedField,
+      name: 'contact',
+      type: 'text',
+      required: true,
+      maxLength: 160,
+      admin: { ...submittedField.admin, description: 'Phone number or email' },
+    },
+    {
+      ...submittedField,
       name: 'role',
       type: 'select',
       required: true,
@@ -32,7 +62,7 @@ export const Inquiries: CollectionConfig = {
         { label: 'Other', value: 'other' },
       ],
     },
-    { name: 'message', type: 'textarea', required: true, maxLength: 2000 },
+    { ...submittedField, name: 'message', type: 'textarea', required: true, maxLength: 2000 },
     {
       name: 'status',
       type: 'select',

@@ -8,7 +8,7 @@ import React from 'react'
 
 import { fontVariables } from '@/app/fonts'
 import { importMap } from './admin/importMap.js'
-import './fonts.css'
+import './admin.css'
 
 type Args = {
   children: React.ReactNode
