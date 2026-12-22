@@ -40,7 +40,8 @@ pnpx create-payload-app my-project -t website
 ### Development
 
 1. First [clone the repo](#clone) if you have not done so already
-1. `cd my-project && cp .env.example .env` to copy the example environment variables
+1. For a new checkout, copy `.env.example` to `.env`. Set the PostgreSQL connection string and secrets, including a local `S3_SECRET_ACCESS_KEY` generated with `openssl rand -hex 32`.
+1. Run `docker compose up -d --wait s3` to start [local media storage](#local-media-storage).
 1. `pnpm install && pnpm dev` to install dependencies and start the dev server
 1. open `http://localhost:3000` to open the app in your browser
 
@@ -212,15 +213,13 @@ pnpm payload migrate
 
 This command will check for any migrations that have not yet been run and try to run them and it will keep a record of migrations that have been run in the database.
 
-### Docker
+### Local media storage
 
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
+Run `docker compose up -d --wait s3` from the repository root. This starts SeaweedFS on `127.0.0.1:8333`, creates the configured bucket and keeps the objects in the Compose volume `s3_data`. Run PostgreSQL and `pnpm dev` separately. Use `docker compose stop s3` to stop storage while retaining the volume.
 
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
+Payload stores uploaded files and resized images in S3 and their metadata in PostgreSQL. The server reads objects through the S3 adapter and serves them at `/api/media/file/…`. Use the same five `S3_*` variables for builds and runtime. Keep credentials in the untracked `.env` file and use separate credentials for any remote deployment.
 
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
+When switching an existing local database to an empty bucket, copy the original files and every generated size from `public/media/` to the bucket root with their exact filenames. The old directory is left in place. Back up both PostgreSQL and the bucket, since new uploads are stored only in S3.
 
 ### Seed
 

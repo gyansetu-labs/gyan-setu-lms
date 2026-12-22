@@ -1,6 +1,22 @@
-version: '3'
-
 services:
+  s3:
+    image: chrislusf/seaweedfs:4.29
+    command: ['mini', '-dir=/data', '-admin.ui=false', '-webdav=false', '-s3.port.iceberg=0']
+    ports:
+      - '127.0.0.1:8333:8333'
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?Set S3_ACCESS_KEY_ID in .env}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?Set S3_SECRET_ACCESS_KEY in .env}
+      S3_BUCKET: ${S3_BUCKET:?Set S3_BUCKET in .env}
+    volumes:
+      - s3_data:/data
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', 'http://127.0.0.1:8333/healthz']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
   payload:
     image: node:22.23.5-alpine
     ports:
@@ -11,9 +27,14 @@ services:
     working_dir: /home/node/app/
     command: sh -c "yarn install && yarn dev"
     depends_on:
-      - mongo
+      mongo:
+        condition: service_started
+      s3:
+        condition: service_healthy
     env_file:
       - .env
+    environment:
+      S3_ENDPOINT: http://s3:8333
 
   mongo:
     image: mongo:latest
@@ -29,3 +50,4 @@ services:
 volumes:
   data:
   node_modules:
+  s3_data:

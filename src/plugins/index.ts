@@ -3,6 +3,7 @@ import { nestedDocsPlugin } from '@payloadcms/plugin-nested-docs'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { searchPlugin } from '@payloadcms/plugin-search'
+import { s3Storage } from '@payloadcms/storage-s3'
 import { Plugin } from 'payload'
 import { revalidateRedirects } from '@/hooks/revalidateRedirects'
 import { GenerateTitle, GenerateURL } from '@payloadcms/plugin-seo/types'
@@ -23,7 +24,27 @@ const generateURL: GenerateURL<Post | Page> = ({ doc }) => {
   return doc?.slug ? `${url}/${doc.slug}` : url
 }
 
+function storageEnv(key: string) {
+  const value = process.env[key]
+  if (!value) throw new Error(`Missing ${key} for Payload media storage. See .env.example.`)
+  return value
+}
+
 export const plugins: Plugin[] = [
+  // Keep /api/media/file/... URLs so only the server needs bucket credentials.
+  s3Storage({
+    collections: { media: true },
+    bucket: storageEnv('S3_BUCKET'),
+    config: {
+      endpoint: storageEnv('S3_ENDPOINT'),
+      region: storageEnv('S3_REGION'),
+      forcePathStyle: true,
+      credentials: {
+        accessKeyId: storageEnv('S3_ACCESS_KEY_ID'),
+        secretAccessKey: storageEnv('S3_SECRET_ACCESS_KEY'),
+      },
+    },
+  }),
   redirectsPlugin({
     collections: ['pages', 'posts'],
     overrides: {
