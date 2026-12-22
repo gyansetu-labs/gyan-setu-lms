@@ -12,3 +12,25 @@ h6 {
   font-family: var(--font-heading);
   font-weight: 700;
 }
+
+.collection-list--media .table {
+  td.cell-filename {
+    max-width: 20rem;
+  }
+
+  td:is(.cell-alt, .cell-caption, .cell-credit, .cell-sourceUrl, .cell-url, .cell-thumbnailURL) {
+    max-width: 15rem;
+
+    > :is(span, a, button) {
+      @apply block truncate;
+    }
+  }
+
+  .file__filename {
+    @apply truncate;
+  }
+}
+
+.doc-header:has(+ .collection-edit--media) .doc-header__title {
+  @apply overflow-visible text-clip whitespace-normal wrap-anywhere;
+}
