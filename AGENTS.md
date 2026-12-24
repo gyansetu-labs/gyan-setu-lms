@@ -26,6 +26,12 @@
 - Use Payload's built-in UI by default. Only add shadcn/ui or customize an admin control when the user explicitly requests it.
 - Keep public theme styles scoped to the frontend. Preserve existing admin customizations unless the user asks to change them.
 
+## Database migrations
+
+- After changing a collection, global, block or field, run `pnpm payload migrate:create <name>` and commit the new files in `src/migrations` with the change. Vercel runs pending migrations on every deploy through the `vercel-build` script.
+- Review the generated SQL before committing, especially when it drops or renames columns, because it runs on the live database.
+- Never run `payload migrate` against the local database. It is kept in sync automatically in development.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
