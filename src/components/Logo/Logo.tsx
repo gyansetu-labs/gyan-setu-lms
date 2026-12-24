@@ -1,29 +1,31 @@
-import clsx from 'clsx'
-import React from 'react'
+import { cn } from '@/utilities/ui'
 
-interface Props {
+type LogoProps = {
   className?: string
+  width?: number
   loading?: 'lazy' | 'eager'
   priority?: 'auto' | 'high' | 'low'
 }
 
-export const Logo = (props: Props) => {
-  const { loading: loadingFromProps, priority: priorityFromProps, className } = props
-
-  const loading = loadingFromProps || 'lazy'
-  const priority = priorityFromProps || 'low'
-
+export function Logo({ className, width = 40, loading = 'eager', priority = 'auto' }: LogoProps) {
   return (
-    /* eslint-disable @next/next/no-img-element */
+    // eslint-disable-next-line @next/next/no-img-element
     <img
-      alt="Payload Logo"
-      width={193}
-      height={34}
+      alt="Gyan Setu"
+      src="/logo.svg"
+      width={width}
+      height={Math.round(width * 0.9)}
       loading={loading}
       fetchPriority={priority}
-      decoding="async"
-      className={clsx('max-w-[9.375rem] w-full h-[34px]', className)}
-      src="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-logo-light.svg"
+      className={cn('gyan-setu-logo dark:brightness-0 dark:invert', className)}
     />
   )
+}
+
+export function AdminLogo() {
+  return <Logo width={80} />
+}
+
+export function AdminIcon() {
+  return <Logo width={18} />
 }

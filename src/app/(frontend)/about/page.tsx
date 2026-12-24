@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import React from 'react'
 
+import { Button } from '@/components/ui/button'
 import { PageIntro } from '@/components/site/PageIntro'
 
 export const metadata: Metadata = {
@@ -89,18 +90,12 @@ export default function AboutPage() {
           ))}
         </ol>
         <div className="mt-12 flex flex-wrap gap-3">
-          <Link
-            href="/team"
-            className="press rounded-md bg-ink px-5 py-3 font-semibold text-primary-foreground hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-          >
-            Meet the team
-          </Link>
-          <Link
-            href="/contact"
-            className="press rounded-md border border-ink/30 px-5 py-3 font-semibold text-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-          >
-            Contact us
-          </Link>
+          <Button asChild size="lg">
+            <Link href="/team">Meet the team</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <Link href="/contact">Contact us</Link>
+          </Button>
         </div>
       </section>
     </main>

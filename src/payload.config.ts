@@ -26,9 +26,17 @@ const dirname = path.dirname(filename)
 export default buildConfig({
   admin: {
     components: {
-      // The `BeforeLogin` component renders a message that you see while logging into your admin panel.
-      // Feel free to delete this at any time. Simply remove the line below.
       beforeLogin: ['@/components/admin/login/before-login'],
+      graphics: {
+        Logo: '@/components/Logo/Logo#AdminLogo',
+        Icon: '@/components/Logo/Logo#AdminIcon',
+      },
+    },
+    meta: {
+      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/logo.svg' }],
+      openGraph: {
+        images: [{ url: `${process.env.NEXT_PUBLIC_SERVER_URL}/logo.svg`, alt: 'Gyan Setu' }],
+      },
     },
     importMap: {
       baseDir: path.resolve(dirname),

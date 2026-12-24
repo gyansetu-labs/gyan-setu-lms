@@ -3,6 +3,10 @@
 @source '../../components/ui/link.tsx';
 @source '../../collections/Inquiries.ts';
 
+[data-theme='dark'] .gyan-setu-logo {
+  filter: brightness(0) invert(1);
+}
+
 h1,
 h2,
 h3,

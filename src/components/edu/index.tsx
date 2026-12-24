@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import React from 'react'
 
+import { Button } from '@/components/ui/button'
 import RichText from '@/components/RichText'
 import type { Resource } from '@/payload-types'
 
@@ -58,9 +59,9 @@ export function ResourceBody({ resources }: { resources: Resource[] }) {
           {resources.length > 1 && <h2 className="mb-4 font-display text-2xl font-bold text-ink">{r.title}</h2>}
           {r.content && <RichText data={r.content} enableGutter={false} className="mx-0" />}
           {typeof r.file === 'object' && r.file?.url && (
-            <a href={r.file.url} className="press mt-6 inline-block rounded-md border border-ink/30 px-4 py-2 text-sm font-semibold text-ink hover:border-ink" download>
-              Download PDF
-            </a>
+            <Button asChild variant="outline" className="mt-6">
+              <a href={r.file.url} download>Download PDF</a>
+            </Button>
           )}
         </article>
       ))}

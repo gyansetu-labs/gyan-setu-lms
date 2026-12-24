@@ -8,6 +8,7 @@ import React from 'react'
 
 import type { Subject } from '@/payload-types'
 
+import { Button } from '@/components/ui/button'
 import { getChapters, getProgram } from '@/utilities/eduQueries'
 
 export const revalidate = 600
@@ -154,12 +155,9 @@ export default async function HomePage() {
             <h2 className="font-display text-2xl font-extrabold md:text-3xl">Studying at home, or teaching a class?</h2>
             <p className="mt-2 text-lg opacity-85">Tell us what you need from Gyan Setu. We reply to every message.</p>
           </div>
-          <Link
-            href="/contact"
-            className="press shrink-0 rounded-md bg-paper px-5 py-3 font-semibold text-ink hover:bg-paper/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
-          >
-            Contact us
-          </Link>
+          <Button asChild size="lg" variant="secondary">
+            <Link href="/contact">Contact us</Link>
+          </Button>
         </div>
       </section>
     </main>
@@ -186,18 +184,12 @@ function Hero({ subjects, counts }: { subjects: Subject[]; counts: number[] }) {
               for Class 10, following the CDC curriculum. Science is ready now, with all 19 units.
             </p>
             <div className="mt-[var(--rule-gap)] flex flex-wrap gap-3">
-              <Link
-                href="/class-10/science"
-                className="press rounded-md bg-ink px-5 py-3 font-semibold text-primary-foreground hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-              >
-                Start with Science
-              </Link>
-              <Link
-                href="/about"
-                className="press rounded-md border border-ink/30 bg-background px-5 py-3 font-semibold text-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-              >
-                About the institute
-              </Link>
+              <Button asChild size="lg">
+                <Link href="/class-10/science">Start with Science</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link href="/about">About the institute</Link>
+              </Button>
             </div>
           </div>
 
