@@ -327,31 +327,6 @@ html[data-theme='light'] {
   }
 }
 
-/* The one load moment: the margin line is drawn, then the headline is written. */
-@media (prefers-reduced-motion: no-preference) {
-  .draw-margin::before {
-    animation: draw-margin 700ms cubic-bezier(0.77, 0, 0.175, 1) both;
-  }
-  .write-line {
-    animation: write-line 900ms cubic-bezier(0.23, 1, 0.32, 1) both;
-    animation-delay: calc(250ms + var(--line, 0) * 220ms);
-  }
-}
-@keyframes draw-margin {
-  from {
-    transform: scaleY(0);
-  }
-}
-@keyframes write-line {
-  from {
-    clip-path: inset(-20% 100% -20% 0);
-  }
-  to {
-    /* The extra height keeps the tails of letters such as y and p. */
-    clip-path: inset(-20% 0);
-  }
-}
-
 /* Notes and questions: headings in the display face and ink, like the rest of the site. */
 .payload-richtext.prose {
   --tw-prose-body: var(--foreground);

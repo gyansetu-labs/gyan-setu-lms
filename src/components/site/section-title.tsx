@@ -1,10 +1,17 @@
 import React from 'react'
 
-export function SectionTitle({ id, children }: { id: string; children: React.ReactNode }) {
+import { cn } from '@/utilities/ui'
+
+type Props = { id: string; className?: string; children: React.ReactNode }
+
+export function SectionTitle({ id, className, children }: Props) {
   return (
     <h2
       id={id}
-      className="font-display text-3xl leading-tight font-bold tracking-tight text-balance text-ink sm:text-4xl lg:text-5xl"
+      className={cn(
+        'font-display text-3xl leading-tight font-bold tracking-tight text-balance text-ink sm:text-4xl lg:text-5xl',
+        className,
+      )}
     >
       {children}
     </h2>

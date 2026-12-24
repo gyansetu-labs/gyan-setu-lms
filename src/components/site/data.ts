@@ -20,7 +20,7 @@ export const institute = {
   address: 'Dharan, Nepal',
 }
 
-const youtube = 'https://www.youtube.com/@GyansetuLabs'
+export const youtube = 'https://www.youtube.com/@GyansetuLabs'
 
 // Without an href the card shows but is not a link.
 export const socials: { icon: TablerIcon; network: string; handle: string; href?: string }[] = [
@@ -51,11 +51,13 @@ export const socials: { icon: TablerIcon; network: string; handle: string; href?
   },
 ]
 
-export const nav: { href: string; label: string; external?: boolean }[] = [
-  { href: '/class-10', label: 'Courses' },
-  { href: '/class-10/science', label: 'Resources' },
-  { href: '/posts', label: 'News' },
+// Where "Let's study" goes. Class 10 is the only class for now.
+export const studyHref = '/study-materials/class-10'
+
+// Without an href the item shows but is disabled.
+export const nav: { href?: string; label: string; external?: boolean }[] = [
+  { label: 'Courses' }, // Turn on again with href: '/class-10'.
   { href: '/team', label: 'Our team' },
   { href: youtube, label: 'Watch on YouTube', external: true },
-  { href: '/contact#follow', label: 'Follow us' },
+  { href: '/contact', label: 'Contact us' },
 ]

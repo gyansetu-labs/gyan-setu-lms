@@ -3,6 +3,8 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
 
+import { studyHref } from '@/components/site/data'
+
 const getPagesSitemap = unstable_cache(
   async () => {
     const payload = await getPayload({ config })
@@ -29,11 +31,7 @@ const getPagesSitemap = unstable_cache(
 
     const defaultSitemap = [
       {
-        loc: `${process.env.NEXT_PUBLIC_SERVER_URL}/search`,
-        lastmod: dateFallback,
-      },
-      {
-        loc: `${process.env.NEXT_PUBLIC_SERVER_URL}/posts`,
+        loc: `${process.env.NEXT_PUBLIC_SERVER_URL}${studyHref}`,
         lastmod: dateFallback,
       },
     ]

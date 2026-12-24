@@ -2,14 +2,15 @@ import React, { Fragment } from 'react'
 
 import type { Page } from '@/payload-types'
 
-import { ArchiveBlock } from '@/blocks/ArchiveBlock/Component'
 import { CallToActionBlock } from '@/blocks/CallToAction/Component'
 import { ContentBlock } from '@/blocks/Content/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
 
-const blockComponents = {
-  archive: ArchiveBlock,
+type BlockType = Page['layout'][0]['blockType']
+
+// The archive block lists news posts, which the site no longer shows, so it renders nothing.
+const blockComponents: Partial<Record<BlockType, React.ComponentType<never>>> = {
   content: ContentBlock,
   cta: CallToActionBlock,
   formBlock: FormBlock,

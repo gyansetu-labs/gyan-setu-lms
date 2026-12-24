@@ -1,5 +1,6 @@
 'use client'
 
+import { IconBook } from '@tabler/icons-react'
 import { Menu, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -14,7 +15,7 @@ import {
   NavigationMenuList,
 } from '@/components/ui/navigation-menu'
 
-import { institute, nav } from './data'
+import { institute, nav, studyHref } from './data'
 import { Wordmark } from './Wordmark'
 
 const newTab = { target: '_blank', rel: 'noopener noreferrer' }
@@ -29,10 +30,12 @@ export function SiteHeader() {
 function HeaderBar({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false)
 
-  // The most specific match wins, so a subject page marks Resources and not Courses as well.
+  // The most specific match wins, so only one link is ever marked.
   const active = nav
-    .filter(({ href }) => pathname === href || pathname.startsWith(`${href}/`))
-    .sort((a, b) => b.href.length - a.href.length)[0]?.href
+    .flatMap(({ href }) => href ?? [])
+    .filter((href) => pathname === href || pathname.startsWith(`${href}/`))
+    .sort((a, b) => b.length - a.length)[0]
+  const studying = pathname.startsWith('/study-materials/')
 
   return (
     <Collapsible open={open} onOpenChange={setOpen} asChild>
@@ -51,22 +54,29 @@ function HeaderBar({ pathname }: { pathname: string }) {
               <NavigationMenuList>
                 {nav.map((item) => (
                   <NavigationMenuItem key={item.label}>
-                    <NavigationMenuLink
-                      asChild
-                      active={item.href === active}
-                      className="px-3 whitespace-nowrap decoration-2 underline-offset-8 hover:bg-transparent hover:text-primary hover:underline focus:bg-transparent aria-[current=page]:text-primary"
-                    >
-                      <Link href={item.href} {...(item.external && newTab)}>
+                    {item.href ? (
+                      <NavigationMenuLink
+                        asChild
+                        active={item.href === active}
+                        className="px-3 whitespace-nowrap decoration-2 underline-offset-8 hover:bg-transparent hover:text-primary hover:underline focus:bg-transparent aria-[current=page]:text-primary"
+                      >
+                        <Link href={item.href} {...(item.external && newTab)}>
+                          {item.label}
+                        </Link>
+                      </NavigationMenuLink>
+                    ) : (
+                      <Button disabled variant="ghost" className="border-0 px-3 font-normal">
                         {item.label}
-                      </Link>
-                    </NavigationMenuLink>
+                      </Button>
+                    )}
                   </NavigationMenuItem>
                 ))}
               </NavigationMenuList>
             </NavigationMenu>
-            <Button asChild size="lg" className="h-12 px-6 text-base font-bold">
-              <Link href="/contact" aria-current={pathname === '/contact' ? 'page' : undefined}>
-                Contact us
+            <Button asChild size="lg" className="h-12 px-6 pb-0.5 text-base font-bold">
+              <Link href={studyHref} aria-current={studying ? 'page' : undefined}>
+                <IconBook className="size-5 translate-y-px" />
+                Let’s study
               </Link>
             </Button>
           </div>
@@ -92,22 +102,37 @@ function HeaderBar({ pathname }: { pathname: string }) {
             <ul className="flex flex-col">
               {nav.map((item) => (
                 <li key={item.label} className="border-b border-rule">
-                  <Link
-                    href={item.href}
-                    {...(item.external && newTab)}
-                    // The follow links stay on the contact page, so the path alone would not close the menu.
-                    onClick={() => setOpen(false)}
-                    aria-current={item.href === active ? 'page' : undefined}
-                    className="block py-3 text-lg font-medium text-foreground decoration-2 underline-offset-8 hover:text-primary hover:underline aria-[current=page]:font-bold aria-[current=page]:text-ink"
-                  >
-                    {item.label}
-                  </Link>
+                  {item.href ? (
+                    <Link
+                      href={item.href}
+                      {...(item.external && newTab)}
+                      // A link to the current page does not change the path, so close the menu here too.
+                      onClick={() => setOpen(false)}
+                      aria-current={item.href === active ? 'page' : undefined}
+                      className="block py-3 text-lg font-medium text-foreground decoration-2 underline-offset-8 hover:text-primary hover:underline aria-[current=page]:font-bold aria-[current=page]:text-ink"
+                    >
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <Button
+                      disabled
+                      variant="ghost"
+                      className="h-auto w-full justify-start border-0 px-0 py-3 text-lg font-medium"
+                    >
+                      {item.label}
+                    </Button>
+                  )}
                 </li>
               ))}
             </ul>
-            <Button asChild size="lg" className="mt-4 h-12 w-full text-base font-bold">
-              <Link href="/contact" onClick={() => setOpen(false)}>
-                Contact us
+            <Button asChild size="lg" className="mt-4 h-12 w-full pb-0.5 text-base font-bold">
+              <Link
+                href={studyHref}
+                aria-current={studying ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+              >
+                <IconBook className="size-5 translate-y-px" />
+                Let’s study
               </Link>
             </Button>
           </nav>

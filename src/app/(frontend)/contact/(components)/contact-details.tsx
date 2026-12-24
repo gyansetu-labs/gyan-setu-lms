@@ -1,9 +1,6 @@
-import { IconMail, IconMapPin, IconPhone } from '@tabler/icons-react'
 import React from 'react'
 
-import { institute } from '@/components/site/data'
-
-import { ContactItem } from './contact-item'
+import { ContactItems } from '@/components/site/contact-items'
 
 export function ContactDetails() {
   return (
@@ -14,23 +11,7 @@ export function ContactDetails() {
       >
         Reach us directly
       </h2>
-      <ContactItem
-        icon={<IconPhone aria-hidden stroke={1.5} />}
-        label="Phone"
-        value={institute.phone}
-        copiedMessage="Phone number copied"
-      />
-      <ContactItem
-        icon={<IconMail aria-hidden stroke={1.5} />}
-        label="Email"
-        value={institute.email}
-        copiedMessage="Email copied"
-      />
-      <ContactItem
-        icon={<IconMapPin aria-hidden stroke={1.5} />}
-        label="Address"
-        value={institute.address}
-      />
+      <ContactItems />
     </aside>
   )
 }

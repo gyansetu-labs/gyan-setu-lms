@@ -1,10 +1,9 @@
 import React from 'react'
 
 import { SectionTitle } from '@/components/site/section-title'
+import { TeamMemberItem } from '@/components/site/team-member-item'
+import type { TeamMember } from '@/components/site/team-members'
 import { cn } from '@/utilities/ui'
-
-import type { TeamMember } from '../team-members'
-import { TeamMemberItem } from './team-member-item'
 
 type Props = {
   id: string

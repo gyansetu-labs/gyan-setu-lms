@@ -6,6 +6,18 @@ import type { Subject } from '@/payload-types'
 
 const payload = () => getPayload({ config: configPromise })
 
+/** The slug of every class in the CMS. */
+export const getProgramSlugs = async () => {
+  const { docs } = await (await payload()).find({
+    collection: 'programs',
+    select: { slug: true },
+    pagination: false,
+    depth: 0,
+    overrideAccess: false,
+  })
+  return docs.map(({ slug }) => slug)
+}
+
 export const getProgram = cache(async (slug: string) => {
   const { docs } = await (await payload()).find({
     collection: 'programs',

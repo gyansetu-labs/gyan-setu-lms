@@ -5,6 +5,6 @@ test.describe('Frontend', () => {
     await page.goto('/')
     await expect(page).toHaveTitle(/Gyan Setu/)
     const heading = page.locator('h1').first()
-    await expect(heading).toHaveText('Gyan Setu')
+    await expect(heading).toHaveText('Learn for Life. Prepare for Exams.')
   })
 })

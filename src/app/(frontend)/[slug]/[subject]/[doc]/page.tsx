@@ -8,6 +8,8 @@ import { getProgramSubject, getResources } from '@/utilities/eduQueries'
 const DOCS = {
   syllabus: { type: 'syllabus', label: 'Syllabus' },
   'specification-grid': { type: 'spec_grid', label: 'Specification grid' },
+  textbook: { type: 'textbook', label: 'Textbook' },
+  'model-questions': { type: 'model_questions', label: 'Model questions' },
 } as const
 
 type Args = { params: Promise<{ slug: string; subject: string; doc: string }> }

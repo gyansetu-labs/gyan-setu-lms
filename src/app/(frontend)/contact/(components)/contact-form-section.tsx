@@ -1,8 +1,7 @@
 import React from 'react'
 
+import { ContactForm } from '@/components/site/contact-form'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
-
-import { ContactForm } from './contact-form'
 
 export function ContactFormSection() {
   return (

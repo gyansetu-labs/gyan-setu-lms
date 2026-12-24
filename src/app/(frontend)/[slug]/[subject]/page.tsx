@@ -15,7 +15,7 @@ export default async function SubjectPage({ params }: Args) {
 
   const [chapters, docs, courses] = await Promise.all([
     getChapters(subject.id),
-    getResources({ subject: { equals: subject.id }, type: { in: ['syllabus', 'spec_grid', 'past_paper'] } }),
+    getResources({ subject: { equals: subject.id }, type: { in: ['syllabus', 'spec_grid', 'past_paper', 'textbook', 'model_questions'] } }),
     getCourses({ subject: { equals: subject.id } }),
   ])
   const has = (t: string) => docs.some((d) => d.type === t)
@@ -31,6 +31,8 @@ export default async function SubjectPage({ params }: Args) {
             has('syllabus') && { href: `${base}/syllabus`, label: 'Syllabus' },
             has('spec_grid') && { href: `${base}/specification-grid`, label: 'Specification grid' },
             paperCount > 0 && { href: `${base}/past-papers`, label: 'Past papers', meta: `${paperCount} years` },
+            has('model_questions') && { href: `${base}/model-questions`, label: 'Model questions' },
+            has('textbook') && { href: `${base}/textbook`, label: 'Textbook' },
           ].filter((x): x is { href: string; label: string; meta?: string } => !!x)}
         />
       </Section>
@@ -41,7 +43,7 @@ export default async function SubjectPage({ params }: Args) {
         </Section>
       )}
 
-      <Section title="Chapters">
+      <Section id="chapters" title="Chapters">
         <LinkList items={chapters.map((ch) => ({ href: `${base}/chapters/${ch.slug}`, label: `${ch.number}. ${ch.title}` }))} />
       </Section>
     </EduShell>

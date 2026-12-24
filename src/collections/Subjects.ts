@@ -3,6 +3,7 @@ import { slugField } from 'payload'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
+import { findIcon } from '../utilities/findIcon'
 
 export const Subjects: CollectionConfig = {
   slug: 'subjects',
@@ -12,6 +13,14 @@ export const Subjects: CollectionConfig = {
     { name: 'title', type: 'text', required: true, admin: { description: 'e.g. "Science and Technology". Add the class in brackets if two subjects share a name, e.g. "English (Class 11)".' } },
     // Not globally unique: Class 10 English and Class 11 English are different subjects with the same URL slug.
     slugField({ disableUnique: true }),
+    {
+      name: 'icon',
+      type: 'text',
+      defaultValue: 'book',
+      admin: { description: 'A Tabler icon name from tabler.io/icons, e.g. "flask" or "square-root-2".' },
+      validate: (value: string | null | undefined) =>
+        !value || Boolean(findIcon(value)) || 'No icon has this name. Copy the name from tabler.io/icons.',
+    },
     { name: 'description', type: 'textarea' },
     // Join fields: manage a subject's chapters, resources and courses from its own edit screen.
     { name: 'chapters', type: 'join', collection: 'chapters', on: 'subject', defaultSort: 'number', admin: { defaultColumns: ['number', 'title'] } },

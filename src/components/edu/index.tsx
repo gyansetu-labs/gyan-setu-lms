@@ -26,9 +26,9 @@ export function EduShell({ crumbs, title, children }: { crumbs: Crumb[]; title: 
   )
 }
 
-export function Section({ title, children }: { title: string; children: React.ReactNode }) {
+export function Section({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
   return (
-    <section className="mb-12">
+    <section id={id} className="mb-12 scroll-mt-24">
       <h2 className="mb-3 font-display text-xl font-bold text-ink md:text-2xl">{title}</h2>
       {children}
     </section>

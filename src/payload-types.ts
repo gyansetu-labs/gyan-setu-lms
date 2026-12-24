@@ -205,6 +205,10 @@ export interface Subject {
    */
   generateSlug?: boolean | null;
   slug: string;
+  /**
+   * A Tabler icon name from tabler.io/icons, e.g. "flask" or "square-root-2".
+   */
+  icon?: string | null;
   description?: string | null;
   chapters?: {
     docs?: (number | Chapter)[];
@@ -256,7 +260,7 @@ export interface Chapter {
 export interface Resource {
   id: number;
   title: string;
-  type: 'notes' | 'questions' | 'syllabus' | 'spec_grid' | 'past_paper';
+  type: 'notes' | 'questions' | 'syllabus' | 'spec_grid' | 'past_paper' | 'textbook' | 'model_questions';
   subject: number | Subject;
   chapter?: (number | null) | Chapter;
   /**
@@ -1286,6 +1290,7 @@ export interface SubjectsSelect<T extends boolean = true> {
   title?: T;
   generateSlug?: T;
   slug?: T;
+  icon?: T;
   description?: T;
   chapters?: T;
   resources?: T;

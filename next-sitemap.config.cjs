@@ -2,7 +2,7 @@
 module.exports = {
   siteUrl: process.env.NEXT_PUBLIC_SERVER_URL,
   generateRobotsTxt: true,
-  exclude: ['/posts-sitemap.xml', '/pages-sitemap.xml', '/*', '/posts/*'],
+  exclude: ['/pages-sitemap.xml', '/*'],
   robotsTxtOptions: {
     policies: [
       {
@@ -10,9 +10,6 @@ module.exports = {
         disallow: '/admin/*',
       },
     ],
-    additionalSitemaps: [
-      `${process.env.NEXT_PUBLIC_SERVER_URL}/pages-sitemap.xml`,
-      `${process.env.NEXT_PUBLIC_SERVER_URL}/posts-sitemap.xml`,
-    ],
+    additionalSitemaps: [`${process.env.NEXT_PUBLIC_SERVER_URL}/pages-sitemap.xml`],
   },
 }

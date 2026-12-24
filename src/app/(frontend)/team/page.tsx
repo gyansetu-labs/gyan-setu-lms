@@ -2,9 +2,10 @@ import type { Metadata } from 'next'
 
 import React from 'react'
 
+import { leadership, subjectExperts } from '@/components/site/team-members'
+
 import { TeamGroup } from './(components)/team-group'
 import { TeamHero } from './(components)/team-hero'
-import { leadership, subjectExperts } from './team-members'
 
 export const metadata: Metadata = {
   title: 'Our team | Gyan Setu',
