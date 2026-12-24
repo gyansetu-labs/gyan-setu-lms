@@ -461,7 +461,7 @@ export interface Inquiry {
    * Phone number or email
    */
   contact: string;
-  role: 'student' | 'parent' | 'teacher' | 'other';
+  role: 'student' | 'parent' | 'teacher' | 'other' | 'school';
   message: string;
   status?: ('new' | 'replied' | 'closed') | null;
   updatedAt: string;

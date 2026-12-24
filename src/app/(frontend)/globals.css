@@ -44,12 +44,18 @@
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 86rem;
-  --font-sans: var(--font-body);
-  --font-display: var(--font-heading);
+  /* Mukta and Martel sit behind Andika and Lora for Nepali text only. */
+  --font-sans: var(--font-andika), var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-lora), var(--font-martel), ui-serif, Georgia, serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  --font-hand: var(--font-caveat), cursive;
+  --font-display: var(--font-serif);
 }
 
 @utility font-heading {
-  font-family: var(--font-heading);
+  font-family: var(--font-serif);
 }
 
 @layer utilities {
@@ -119,53 +125,53 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.457 0.24 277.023);
-  --primary-foreground: oklch(0.962 0.018 272.314);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #ffffff;
+  --foreground: #02194b;
+  --card: #ffffff;
+  --card-foreground: #02194b;
+  --popover: #ffffff;
+  --popover-foreground: #02194b;
+  --primary: #1d4ba8;
+  --primary-foreground: #ffffff;
+  --secondary: #e6f0ff;
+  --secondary-foreground: #02194b;
+  --muted: #f5f9ff;
+  --muted-foreground: #3d4d70;
+  --accent: #e6f0ff;
+  --accent-foreground: #02194b;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.511 0.262 276.966);
+  --border: #c9d8f0;
+  --input: #c9d8f0;
+  --ring: #1d4ba8;
   --chart-1: oklch(0.865 0.127 207.078);
   --chart-2: oklch(0.715 0.143 215.221);
   --chart-3: oklch(0.609 0.126 221.723);
   --chart-4: oklch(0.52 0.105 223.128);
   --chart-5: oklch(0.45 0.085 224.283);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
+  --radius: 0.3125rem;
+  --sidebar: #f5f9ff;
+  --sidebar-foreground: #02194b;
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-accent: #e6f0ff;
+  --sidebar-accent-foreground: #02194b;
+  --sidebar-border: #c9d8f0;
   --sidebar-ring: var(--ring);
 
-  /* The public site's ruled pages use the same palette as the controls. */
+  /* Brand colors beyond the shadcn set: navy ink, sky bands and gold highlights. */
+  --ink: #02194b;
+  --sky: #cee6fe;
+  --gold: #e8c882;
+  --gold-foreground: #02194b;
+
+  /* The ruled pages use the same palette as the controls. */
   --paper: var(--background);
-  --ink: var(--primary);
-  --rule: #c6d4ef;
-  --margin: #d2344b;
+  --rule: #c9d8f0;
+  --margin: var(--primary);
   --rule-gap: 1.5rem;
   --success: oklch(78% 0.08 200deg);
   --warning: oklch(89% 0.1 75deg);
   --error: oklch(75% 0.15 25deg);
-}
-
-/* Keep the Indigo preset and override its primary with the Gyan Setu logo color. */
-[data-theme='light'] {
-  --primary: #000038;
 }
 
 [data-theme='dark'] {
@@ -203,6 +209,7 @@
 
   --paper: var(--background);
   --ink: var(--primary);
+  --sky: #14284f;
   --rule: #243256;
   --margin: #e0566a;
   --success: oklch(28% 0.1 200deg);
@@ -212,6 +219,9 @@
 
 @theme inline {
   --color-ink: var(--ink);
+  --color-sky: var(--sky);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
   --color-rule: var(--rule);
   --color-margin: var(--margin);
   --color-paper: var(--paper);
@@ -271,6 +281,13 @@ html {
   opacity: 0;
 }
 
+/* In-page links glide to their section, unless the visitor asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 html[data-theme='dark'],
 html[data-theme='light'] {
   opacity: initial;
@@ -327,10 +344,11 @@ html[data-theme='light'] {
 }
 @keyframes write-line {
   from {
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(-20% 100% -20% 0);
   }
   to {
-    clip-path: inset(0 0 0 0);
+    /* The extra height keeps the tails of letters such as y and p. */
+    clip-path: inset(-20% 0);
   }
 }
 

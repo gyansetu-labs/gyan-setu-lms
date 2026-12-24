@@ -1,57 +1,81 @@
 'use client'
 
-import { Button } from '@/components/ui/button'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
-import { cn } from '@/utilities/ui'
 import { Menu, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useState } from 'react'
 
-import { nav } from './data'
+import { Button } from '@/components/ui/button'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
+import {
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+} from '@/components/ui/navigation-menu'
+
+import { institute, nav } from './data'
 import { Wordmark } from './Wordmark'
+
+const newTab = { target: '_blank', rel: 'noopener noreferrer' }
 
 export function SiteHeader() {
   const pathname = usePathname()
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+  // Remounting on navigation closes the phone menu.
+  return <HeaderBar key={pathname} pathname={pathname} />
+}
+
+function HeaderBar({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false)
+
+  // The most specific match wins, so a subject page marks Resources and not Courses as well.
+  const active = nav
+    .filter(({ href }) => pathname === href || pathname.startsWith(`${href}/`))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href
 
   return (
-    <Collapsible key={pathname} asChild>
-      <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
-        <div className="container flex h-16 items-center justify-between gap-6">
+    <Collapsible open={open} onOpenChange={setOpen} asChild>
+      <header className="sticky top-0 z-30 border-b border-border bg-background">
+        <div className="container flex h-16 items-center justify-between gap-4 lg:h-20">
           <Link
             href="/"
-            aria-label="Gyan Setu home"
-            className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            aria-label={`${institute.brand} home`}
+            className="flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
           >
             <Wordmark />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive(item.href) ? 'page' : undefined}
-                className={cn(
-                  'rounded-md px-3 py-2 text-[0.9375rem] font-medium text-muted-foreground transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-ink',
-                  isActive(item.href) &&
-                    'text-ink underline decoration-margin decoration-2 underline-offset-[0.6rem]',
-                )}
-              >
-                {item.label}
+          <div className="hidden items-center gap-4 lg:flex">
+            <NavigationMenu aria-label="Main" viewport={false}>
+              <NavigationMenuList>
+                {nav.map((item) => (
+                  <NavigationMenuItem key={item.label}>
+                    <NavigationMenuLink
+                      asChild
+                      active={item.href === active}
+                      className="px-3 whitespace-nowrap decoration-2 underline-offset-8 hover:bg-transparent hover:text-primary hover:underline focus:bg-transparent aria-[current=page]:text-primary"
+                    >
+                      <Link href={item.href} {...(item.external && newTab)}>
+                        {item.label}
+                      </Link>
+                    </NavigationMenuLink>
+                  </NavigationMenuItem>
+                ))}
+              </NavigationMenuList>
+            </NavigationMenu>
+            <Button asChild size="lg" className="h-12 px-6 text-base font-bold">
+              <Link href="/contact" aria-current={pathname === '/contact' ? 'page' : undefined}>
+                Contact us
               </Link>
-            ))}
-            <Button asChild size="lg" className="ml-3">
-              <Link href="/class-10/science">Start studying</Link>
             </Button>
-          </nav>
+          </div>
 
           <CollapsibleTrigger asChild>
             <Button
               variant="ghost"
               size="icon-lg"
-              className="group -mr-2 text-ink md:hidden"
+              className="group -mr-2 size-11 text-ink hover:bg-transparent hover:text-primary aria-expanded:bg-transparent lg:hidden"
               aria-label="Toggle menu"
             >
               <Menu className="size-6 group-aria-expanded:hidden" />
@@ -61,22 +85,30 @@ export function SiteHeader() {
         </div>
 
         <CollapsibleContent asChild>
-          <nav aria-label="Main" className="container border-t border-border pb-4 md:hidden">
+          <nav
+            aria-label="Main"
+            className="container max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border pb-4 lg:hidden"
+          >
             <ul className="flex flex-col">
               {nav.map((item) => (
-                <li key={item.href} className="border-b border-rule">
+                <li key={item.label} className="border-b border-rule">
                   <Link
                     href={item.href}
-                    aria-current={isActive(item.href) ? 'page' : undefined}
-                    className="block py-3 text-lg font-medium text-foreground aria-[current=page]:text-ink"
+                    {...(item.external && newTab)}
+                    // The follow links stay on the contact page, so the path alone would not close the menu.
+                    onClick={() => setOpen(false)}
+                    aria-current={item.href === active ? 'page' : undefined}
+                    className="block py-3 text-lg font-medium text-foreground decoration-2 underline-offset-8 hover:text-primary hover:underline aria-[current=page]:font-bold aria-[current=page]:text-ink"
                   >
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <Button asChild size="lg" className="mt-4 w-full">
-              <Link href="/class-10/science">Start studying</Link>
+            <Button asChild size="lg" className="mt-4 h-12 w-full text-base font-bold">
+              <Link href="/contact" onClick={() => setOpen(false)}>
+                Contact us
+              </Link>
             </Button>
           </nav>
         </CollapsibleContent>

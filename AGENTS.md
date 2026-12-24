@@ -12,10 +12,26 @@
 - Always use the shared shadcn/ui components in `src/components/ui` for public-facing controls and UI patterns. Compose them into pages and features. Never build a custom replacement for a shadcn component.
 - Check the installed components first. When shadcn/ui provides a missing component, install it with `pnpm exec shadcn add <component>` using the project's `components.json`. Install only the components needed for the task.
 - Choose the custom shadcn control whenever one is available. Use `Select`, `Combobox`, `DropdownMenu`, `NavigationMenu` or `ContextMenu` as appropriate. Do not install or use native variants such as `NativeSelect`, or build menus and selects with raw HTML.
-- Use the shared theme tokens and component variants. Keep the Luma style, Neutral base, Indigo theme, deep navy primary, Cyan charts, Mukta body text and Martel headings.
+- Use the shared theme tokens and component variants. Keep the Luma style, blue primary, navy ink, sky and pale blue surfaces, gold highlights, small corner radius, Cyan charts, Andika body text (`font-sans`), Lora headings (`font-serif`) and Caveat for small handwritten accents (`font-hand`). Mukta and Martel are the fallbacks for Nepali text.
 - Show a pointer cursor on enabled clickable controls. Preserve the appropriate cursor for disabled controls, text entry and resizing.
+
+## Libraries and forms
+
+- Do not build things from scratch when an established library already does the job. Check the installed packages first, then install a well-maintained one. Use library icons (Lucide or Tabler) directly and never paste their SVG code.
+- Validate forms with Zod. Keep one schema per form and use it in both the browser and the server action. Always validate again in the server action.
+- Build public forms with `react-hook-form` and `zodResolver`, together with the shared `Field` components.
 
 ## Payload admin
 
 - Use Payload's built-in UI by default. Only add shadcn/ui or customize an admin control when the user explicitly requests it.
 - Keep public theme styles scoped to the frontend. Preserve existing admin customizations unless the user asks to change them.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

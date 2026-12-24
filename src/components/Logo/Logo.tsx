@@ -1,17 +1,24 @@
 import { cn } from '@/utilities/ui'
 
 type LogoProps = {
+  alt?: string
   className?: string
   width?: number
   loading?: 'lazy' | 'eager'
   priority?: 'auto' | 'high' | 'low'
 }
 
-export function Logo({ className, width = 40, loading = 'eager', priority = 'auto' }: LogoProps) {
+export function Logo({
+  alt = 'Gyan Setu',
+  className,
+  width = 40,
+  loading = 'eager',
+  priority = 'auto',
+}: LogoProps) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      alt="Gyan Setu"
+      alt={alt}
       src="/logo.svg"
       width={width}
       height={Math.round(width * 0.9)}

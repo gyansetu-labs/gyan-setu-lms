@@ -59,7 +59,9 @@ export const Inquiries: CollectionConfig = {
         { label: 'Student', value: 'student' },
         { label: 'Parent', value: 'parent' },
         { label: 'Teacher', value: 'teacher' },
+        // Not offered on the form any more; kept for older inquiries.
         { label: 'Other', value: 'other' },
+        { label: 'School', value: 'school' },
       ],
     },
     { ...submittedField, name: 'message', type: 'textarea', required: true, maxLength: 2000 },
