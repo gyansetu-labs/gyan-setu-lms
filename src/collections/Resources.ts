@@ -4,6 +4,7 @@ import { EXPERIMENTAL_TableFeature, FixedToolbarFeature, lexicalEditor } from '@
 import { authenticated } from '../access/authenticated'
 import { authenticatedOrPublished } from '../access/authenticatedOrPublished'
 
+// Hidden in the admin and on the website for now. The content is kept in the database.
 const CHAPTER_TYPES = ['notes', 'questions']
 
 // Study material needs headings, lists, quotes and tables (the site-wide default editor has none of these).
@@ -15,7 +16,12 @@ export const resourceEditor = lexicalEditor({
 export const Resources: CollectionConfig = {
   slug: 'resources',
   access: { create: authenticated, delete: authenticated, read: authenticatedOrPublished, update: authenticated },
-  admin: { useAsTitle: 'title', defaultColumns: ['title', 'type', 'subject', 'chapter', '_status'], group: 'Content' },
+  admin: {
+    useAsTitle: 'title',
+    defaultColumns: ['title', 'type', 'subject', '_status'],
+    group: 'Content',
+    baseFilter: () => ({ type: { not_in: CHAPTER_TYPES } }),
+  },
   versions: { drafts: true }, // draft → reviewed → published
   fields: [
     { name: 'title', type: 'text', required: true },
@@ -31,7 +37,10 @@ export const Resources: CollectionConfig = {
         { label: 'Past paper', value: 'past_paper' },
         { label: 'Textbook', value: 'textbook' },
         { label: 'Model questions', value: 'model_questions' },
+        { label: 'Raw', value: 'raw' }, // a page with any title and content, listed on the subject page
       ],
+      filterOptions: ({ data, options }) =>
+        options.filter((o) => typeof o === 'string' || !CHAPTER_TYPES.includes(o.value) || o.value === data?.type),
     },
     { name: 'subject', type: 'relationship', relationTo: 'subjects', required: true, index: true },
     {

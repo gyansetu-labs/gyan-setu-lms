@@ -41,12 +41,6 @@ const resourceGroups = [
     description: 'The full textbook for each subject.',
     path: '/textbook',
   },
-  {
-    id: 'chapter-wise-notes',
-    title: 'Chapter-wise notes',
-    description: 'Short revision notes for every chapter.',
-    path: '#chapters',
-  },
 ]
 
 type Props = { classSlug: string; subjects: Subject[] }

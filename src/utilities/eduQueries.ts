@@ -35,27 +35,6 @@ export const getProgramSubject = cache(async (programSlug: string, subjectSlug: 
   return program && subject ? { program, subject } : null
 })
 
-export const getChapters = cache(async (subjectId: number) => {
-  const { docs } = await (await payload()).find({
-    collection: 'chapters',
-    where: { subject: { equals: subjectId } },
-    sort: 'number',
-    pagination: false,
-    depth: 0,
-  })
-  return docs
-})
-
-export const getChapter = cache(async (subjectId: number, slug: string) => {
-  const { docs } = await (await payload()).find({
-    collection: 'chapters',
-    where: { subject: { equals: subjectId }, slug: { equals: slug } },
-    limit: 1,
-    depth: 0,
-  })
-  return docs[0] ?? null
-})
-
 // overrideAccess: false applies the read access rule, so visitors only ever see published versions.
 export const getResources = async (where: Where, sort = 'title') => {
   const { docs } = await (await payload()).find({

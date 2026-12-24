@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { EduShell, ResourceBody } from '@/components/edu'
 import { getProgramSubject, getResources } from '@/utilities/eduQueries'
 
-// Subject-level documents. Static siblings (chapters/, courses/, past-papers/) take precedence over this segment.
+// Subject-level documents. Static siblings (courses/, past-papers/, raw/) take precedence over this segment.
 const DOCS = {
   syllabus: { type: 'syllabus', label: 'Syllabus' },
   'specification-grid': { type: 'spec_grid', label: 'Specification grid' },

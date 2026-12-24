@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { EduShell, LinkList, Section } from '@/components/edu'
-import { getChapters, getCourses, getProgramSubject, getResources } from '@/utilities/eduQueries'
+import { getCourses, getProgramSubject, getResources } from '@/utilities/eduQueries'
 
 type Args = { params: Promise<{ slug: string; subject: string }> }
 
@@ -13,12 +13,12 @@ export default async function SubjectPage({ params }: Args) {
   const { program, subject } = ctx
   const base = `/${program.slug}/${subject.slug}`
 
-  const [chapters, docs, courses] = await Promise.all([
-    getChapters(subject.id),
-    getResources({ subject: { equals: subject.id }, type: { in: ['syllabus', 'spec_grid', 'past_paper', 'textbook', 'model_questions'] } }),
+  const [docs, courses] = await Promise.all([
+    getResources({ subject: { equals: subject.id }, type: { in: ['syllabus', 'spec_grid', 'past_paper', 'textbook', 'model_questions', 'raw'] } }),
     getCourses({ subject: { equals: subject.id } }),
   ])
   const has = (t: string) => docs.some((d) => d.type === t)
+  const rawPages = docs.filter((d) => d.type === 'raw')
   const paperCount = docs.filter((d) => d.type === 'past_paper').length
 
   return (
@@ -37,15 +37,17 @@ export default async function SubjectPage({ params }: Args) {
         />
       </Section>
 
+      {rawPages.length > 0 && (
+        <Section title="More pages">
+          <LinkList items={rawPages.map((p) => ({ href: `${base}/raw/${p.id}`, label: p.title }))} />
+        </Section>
+      )}
+
       {courses.length > 0 && (
         <Section title="Video courses">
           <LinkList items={courses.map((c) => ({ href: `${base}/courses/${c.slug}`, label: c.title, meta: `${c.lessons?.length ?? 0} lessons` }))} />
         </Section>
       )}
-
-      <Section id="chapters" title="Chapters">
-        <LinkList items={chapters.map((ch) => ({ href: `${base}/chapters/${ch.slug}`, label: `${ch.number}. ${ch.title}` }))} />
-      </Section>
     </EduShell>
   )
 }
@@ -53,5 +55,5 @@ export default async function SubjectPage({ params }: Args) {
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { slug, subject } = await params
   const ctx = await getProgramSubject(slug, subject)
-  return ctx ? { title: `${ctx.program.title} ${ctx.subject.title}: notes, past papers and videos` } : {}
+  return ctx ? { title: `${ctx.program.title} ${ctx.subject.title}: past papers and videos` } : {}
 }

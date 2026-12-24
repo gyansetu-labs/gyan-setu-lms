@@ -262,7 +262,7 @@ export interface Chapter {
 export interface Resource {
   id: number;
   title: string;
-  type: 'notes' | 'questions' | 'syllabus' | 'spec_grid' | 'past_paper' | 'textbook' | 'model_questions';
+  type: 'notes' | 'questions' | 'syllabus' | 'spec_grid' | 'past_paper' | 'textbook' | 'model_questions' | 'raw';
   subject: number | Subject;
   chapter?: (number | null) | Chapter;
   /**

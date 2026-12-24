@@ -93,7 +93,7 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   // Decode to support slugs with special characters
   const decodedSlug = decodeURIComponent(slug)
   const program = await getProgram(decodedSlug)
-  if (program) return { title: `${program.title}: notes, past papers and video courses` }
+  if (program) return { title: `${program.title}: past papers and video courses` }
   const page = await queryPageBySlug({
     slug: decodedSlug,
   })

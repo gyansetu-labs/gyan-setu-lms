@@ -28,7 +28,6 @@ export default async function LessonPage({ params }: Args) {
   const courseUrl = `${base}/courses/${course.slug}`
   const prev = lessons[index - 1]
   const next = lessons[index + 1]
-  const chapter = typeof lesson.chapter === 'object' ? lesson.chapter : null
 
   return (
     <EduShell
@@ -42,11 +41,6 @@ export default async function LessonPage({ params }: Args) {
             {prev ? <Link href={`${courseUrl}/${prev.slug}`} className="hover:underline">← {prev.title}</Link> : <span />}
             {next && <Link href={`${courseUrl}/${next.slug}`} className="hover:underline">{next.title} →</Link>}
           </div>
-          {chapter && (
-            <Link href={`${base}/chapters/${chapter.slug}/notes`} className="mt-6 inline-block rounded-md border px-4 py-2 text-sm hover:bg-accent">
-              Read the notes for {chapter.title}
-            </Link>
-          )}
         </div>
 
         <aside aria-label="Course lessons" className="rounded-lg border lg:max-h-[70vh] lg:overflow-y-auto">

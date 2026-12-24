@@ -1,6 +1,5 @@
 import {
   IconBook2,
-  IconFileText,
   IconFileUnknown,
   IconListCheck,
   IconPencil,
@@ -28,7 +27,6 @@ export function TypePicker() {
             { title: 'Specification grid', icon: IconTable, href: '#specification-grid' },
             { title: 'Model questions', icon: IconPencil, href: '#model-questions' },
             { title: 'Textbook PDF', icon: IconBook2, href: '#textbook-pdf' },
-            { title: 'Chapter-wise notes', icon: IconFileText, href: '#chapter-wise-notes' },
           ]}
         />
       </div>

@@ -1,6 +1,5 @@
 import {
   IconBook2,
-  IconFileText,
   IconFileUnknown,
   IconListCheck,
   IconPencil,
@@ -32,11 +31,6 @@ export function StudyMaterials() {
             },
             { title: 'Model questions', icon: IconPencil, href: `${studyHref}#model-questions` },
             { title: 'Textbook PDF', icon: IconBook2, href: `${studyHref}#textbook-pdf` },
-            {
-              title: 'Chapter-wise notes',
-              icon: IconFileText,
-              href: `${studyHref}#chapter-wise-notes`,
-            },
           ]}
         />
       </div>
