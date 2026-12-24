@@ -3,11 +3,12 @@ import React from 'react'
 
 import { SectionTitle } from '@/components/site/section-title'
 import { TeamMemberItem } from '@/components/site/team-member-item'
-import { leadership, subjectExperts } from '@/components/site/team-members'
 import { Button } from '@/components/ui/button'
+import { getTeamMembers } from '@/utilities/eduQueries'
 
-export function Team() {
-  const members = [...leadership, ...subjectExperts].slice(0, 4)
+export async function Team() {
+  const members = await getTeamMembers(4)
+  if (!members.length) return null
 
   return (
     <section aria-labelledby="team-title">
@@ -17,8 +18,8 @@ export function Team() {
           Doctors, engineers and subject experts who use these lessons in their own work.
         </p>
         <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-10 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
-          {members.map((member, index) => (
-            <TeamMemberItem key={`${member.name}-${index}`} member={member} />
+          {members.map((member) => (
+            <TeamMemberItem key={member.id} member={member} />
           ))}
         </ul>
         <Button

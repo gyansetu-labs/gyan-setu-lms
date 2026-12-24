@@ -14,6 +14,7 @@ import { Posts } from './collections/Posts'
 import { Programs } from './collections/Programs'
 import { Resources } from './collections/Resources'
 import { Subjects } from './collections/Subjects'
+import { TeamMembers } from './collections/TeamMembers'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
@@ -72,7 +73,7 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL || '',
     },
   }),
-  collections: [Programs, Subjects, Chapters, Resources, Courses, Inquiries, Pages, Posts, Media, Categories, Users],
+  collections: [Programs, Subjects, Chapters, Resources, Courses, Inquiries, TeamMembers, Pages, Posts, Media, Categories, Users],
   cors: [process.env.NEXT_PUBLIC_SERVER_URL],
   globals: [Header, Footer],
   plugins,

@@ -80,3 +80,15 @@ export const getCourses = async (where: Where) => {
   })
   return docs
 }
+
+/** Leadership first, then subject experts, each in the order set in the admin. */
+export const getTeamMembers = async (limit = 0) => {
+  const { docs } = await (await payload()).find({
+    collection: 'team-members',
+    sort: ['group', '_order'],
+    limit,
+    depth: 1,
+    overrideAccess: false,
+  })
+  return docs
+}

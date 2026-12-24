@@ -73,6 +73,7 @@ export interface Config {
     resources: Resource;
     courses: Course;
     inquiries: Inquiry;
+    'team-members': TeamMember;
     pages: Page;
     posts: Post;
     media: Media;
@@ -109,6 +110,7 @@ export interface Config {
     resources: ResourcesSelect<false> | ResourcesSelect<true>;
     courses: CoursesSelect<false> | CoursesSelect<true>;
     inquiries: InquiriesSelect<false> | InquiriesSelect<true>;
+    'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -468,6 +470,26 @@ export interface Inquiry {
   role: 'student' | 'parent' | 'teacher' | 'other' | 'school';
   message: string;
   status?: ('new' | 'replied' | 'closed') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Shown on the team page and the home page. Drag the rows to change the order.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team-members".
+ */
+export interface TeamMember {
+  id: number;
+  _order?: string | null;
+  name: string;
+  group: 'leadership' | 'expert';
+  role: string;
+  degree?: string | null;
+  /**
+   * Shown as a square. Set the focal point on the image to keep the face in view.
+   */
+  photo?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
 }
@@ -1189,6 +1211,10 @@ export interface PayloadLockedDocument {
         value: number | Inquiry;
       } | null)
     | ({
+        relationTo: 'team-members';
+        value: number | TeamMember;
+      } | null)
+    | ({
         relationTo: 'pages';
         value: number | Page;
       } | null)
@@ -1361,6 +1387,20 @@ export interface InquiriesSelect<T extends boolean = true> {
   role?: T;
   message?: T;
   status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team-members_select".
+ */
+export interface TeamMembersSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  group?: T;
+  role?: T;
+  degree?: T;
+  photo?: T;
   updatedAt?: T;
   createdAt?: T;
 }

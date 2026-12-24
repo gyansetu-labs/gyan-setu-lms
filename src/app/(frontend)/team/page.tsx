@@ -2,17 +2,21 @@ import type { Metadata } from 'next'
 
 import React from 'react'
 
-import { leadership, subjectExperts } from '@/components/site/team-members'
+import { getTeamMembers } from '@/utilities/eduQueries'
 
 import { TeamGroup } from './(components)/team-group'
 import { TeamHero } from './(components)/team-hero'
+
+export const revalidate = 600
 
 export const metadata: Metadata = {
   title: 'Our team | Gyan Setu',
   description: 'Meet the doctors, engineers and subject experts who teach at Gyan Setu.',
 }
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  const members = await getTeamMembers()
+
   return (
     <main>
       <TeamHero />
@@ -20,13 +24,13 @@ export default function TeamPage() {
         id="leadership"
         title="Leadership"
         description="Guiding GyanSetu Labs and its work."
-        members={leadership}
+        members={members.filter((m) => m.group === 'leadership')}
       />
       <TeamGroup
         id="experts"
         title="Subject experts"
         description="Doctors, engineers and teachers who explain each subject and prepare students for the exam."
-        members={subjectExperts}
+        members={members.filter((m) => m.group === 'expert')}
         className="bg-muted"
       />
     </main>
