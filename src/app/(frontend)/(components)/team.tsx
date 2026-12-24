@@ -15,9 +15,10 @@ export async function Team() {
       <div className="container py-12 sm:py-24">
         <SectionTitle id="team-title">Our team</SectionTitle>
         <p className="mt-3 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
-          Doctors, engineers and subject experts who use these lessons in their own work.
+          Doctors, engineers and subject experts who use these lessons in their own work on a daily
+          basis.
         </p>
-        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-10 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
+        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-10 sm:gap-x-6 sm:gap-y-10 md:grid-cols-4">
           {members.map((member) => (
             <TeamMemberItem key={member.id} member={member} />
           ))}

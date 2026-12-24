@@ -1,7 +1,7 @@
-import { IconUser } from '@tabler/icons-react'
 import Image from 'next/image'
 import React from 'react'
 
+import teamMemberPlaceholder from '@/assets/illustrations/team-member-placeholder.svg'
 import type { TeamMember } from '@/payload-types'
 import { getMediaUrl } from '@/utilities/getMediaUrl'
 
@@ -10,20 +10,20 @@ export function TeamMemberItem({ member }: { member: TeamMember }) {
 
   return (
     <li className="min-w-0 wrap-break-word">
-      <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-4xl bg-sky">
+      <div className="relative aspect-square w-4/5 max-w-52 overflow-hidden rounded-4xl bg-sky">
         {photo?.url ? (
           // The name is right below, so the picture adds nothing for screen readers.
           <Image
             fill
             src={getMediaUrl(photo.url, photo.updatedAt)}
             alt=""
-            sizes="(min-width: 64rem) 25vw, 50vw"
+            sizes="13rem"
             quality={100}
             className="object-cover"
             style={{ objectPosition: `${photo.focalX ?? 50}% ${photo.focalY ?? 50}%` }}
           />
         ) : (
-          <IconUser aria-hidden stroke={1} className="size-1/2 text-primary" />
+          <Image fill src={teamMemberPlaceholder} alt="" className="object-cover" />
         )}
       </div>
       <h3 className="mt-4 text-lg leading-snug font-bold text-ink sm:text-xl">{member.name}</h3>

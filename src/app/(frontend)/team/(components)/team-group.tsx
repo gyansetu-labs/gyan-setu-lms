@@ -23,7 +23,7 @@ export function TeamGroup({ id, title, description, members, className }: Props)
         <p className="mt-3 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
           {description}
         </p>
-        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-10 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
+        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-10 sm:gap-x-6 sm:gap-y-10 md:grid-cols-4">
           {members.map((member) => (
             <TeamMemberItem key={member.id} member={member} />
           ))}
