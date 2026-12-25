@@ -33,7 +33,7 @@ describe('contact form rules', () => {
     })
   })
 
-  it.each(['student', 'parent', 'school', 'teacher', 'other'])('accepts the role %s', (role) => {
+  it.each(['student', 'parent', 'other'])('accepts the role %s', (role) => {
     expect(errorsFor({ ...valid, role })).toEqual({})
   })
 

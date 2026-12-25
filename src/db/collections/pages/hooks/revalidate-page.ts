@@ -5,16 +5,16 @@ import { revalidatePath, revalidateTag } from 'next/cache'
 import type { Page } from '@/payload-types'
 
 /**
- * Refreshes everything on the site that shows a page or its path: the custom pages and the redirects. All custom pages are refreshed, because the old path of a page is not known once a
- * draft with a new path was saved, and other pages may link to it.
+ * Refreshes every public page and the redirects. Not only the changed page, because its old path is
+ * not known once a draft with a new path was saved, and other pages may link to it.
  */
 function refreshPages() {
-  revalidatePath('/(frontend)/[slug]', 'page')
+  revalidatePath('/(frontend)', 'layout')
   revalidateTag('redirects', 'max')
 }
 
 /**
- * Payload hook that refreshes the custom pages after one is saved, published or unpublished.
+ * Payload hook that refreshes the site after a custom page is saved, published or unpublished.
  * New and autosaved drafts are skipped, because visitors cannot see them. The admin also creates a
  * draft while it renders the create view, where Next.js does not allow a refresh.
  *
@@ -41,7 +41,7 @@ export const revalidatePage: CollectionAfterChangeHook<Page> = ({
 }
 
 /**
- * Payload hook that refreshes the custom pages after one is deleted, so it stops showing.
+ * Payload hook that refreshes the site after a custom page is deleted, so it stops showing.
  *
  * @param args - What Payload passes to the hook: the deleted page and the request.
  * @returns The deleted page, unchanged.

@@ -15,9 +15,9 @@ describe('revalidateTeam', () => {
     vi.clearAllMocks()
   })
 
-  it('refreshes the home and team pages', () => {
+  it('refreshes the team page', () => {
     expect(run({})).toBe(member)
-    expect(vi.mocked(revalidatePath).mock.calls).toEqual([['/'], ['/team']])
+    expect(vi.mocked(revalidatePath).mock.calls).toEqual([['/team']])
   })
 
   it('does nothing when the refresh is turned off', () => {

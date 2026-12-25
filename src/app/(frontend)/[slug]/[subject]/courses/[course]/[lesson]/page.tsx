@@ -5,6 +5,7 @@ import { CustomPage, generateCustomPageMetadata } from '@/components/site/custom
 import { DocumentPage } from '@/components/site/document-page'
 import { getCourseBySlug } from '@/server/modules/courses/action'
 import { getProgramSubject } from '@/server/modules/programs/action'
+import { getStaticParams } from '@/server/modules/static-params/action'
 import { generateMeta } from '@/shared/lib/og'
 import { getSubjectCrumbs, getSubjectPath } from '@/shared/lib/subject'
 
@@ -13,6 +14,9 @@ import { LessonList } from './(components)/lesson-list'
 import { YouTubePlayer } from './(components)/youtube-player'
 
 type Args = { params: Promise<{ slug: string; subject: string; course: string; lesson: string }> }
+
+export const generateStaticParams = () =>
+  getStaticParams('[slug]/[subject]/courses/[course]/[lesson]')
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { slug, subject, course: courseSlug, lesson: lessonSlug } = await params

@@ -1,4 +1,4 @@
-import { Andika, Caveat, Lora, Martel, Mukta } from 'next/font/google'
+import { Andika, Lora, Martel, Mukta } from 'next/font/google'
 
 const sans = Andika({
   subsets: ['latin'],
@@ -9,12 +9,6 @@ const sans = Andika({
 const serif = Lora({
   subsets: ['latin'],
   variable: '--font-lora',
-})
-
-const hand = Caveat({
-  subsets: ['latin'],
-  variable: '--font-caveat',
-  preload: false,
 })
 
 // Andika and Lora have no Devanagari letters, so Nepali text falls back to these.
@@ -33,6 +27,6 @@ const nepaliSerif = Martel({
   preload: false,
 })
 
-export const fontVariables = [sans, serif, hand, nepaliSans, nepaliSerif]
+export const fontVariables = [sans, serif, nepaliSans, nepaliSerif]
   .map((font) => font.variable)
   .join(' ')

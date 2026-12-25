@@ -12,7 +12,7 @@
 - Always use the shared shadcn/ui components in `src/components/ui` for public-facing controls and UI patterns. Compose them into pages and features. Never build a custom replacement for a shadcn component.
 - Check the installed components first. When shadcn/ui provides a missing component, install it with `pnpm exec shadcn add <component>` using the project's `components.json`. Install only the components needed for the task.
 - Choose the custom shadcn control whenever one is available. Use `Select`, `Combobox`, `DropdownMenu`, `NavigationMenu` or `ContextMenu` as appropriate. Do not install or use native variants such as `NativeSelect`, or build menus and selects with raw HTML.
-- Use the shared theme tokens and component variants. Keep the Luma style, blue primary, navy ink, sky and pale blue surfaces, gold highlights, small corner radius, Cyan charts, Andika body text (`font-sans`), Lora headings (`font-serif`) and Caveat for small handwritten accents (`font-hand`). Mukta and Martel are the fallbacks for Nepali text.
+- Use the shared theme tokens and component variants. Keep the Luma style, blue primary, navy ink, sky and pale blue surfaces, gold highlights, small corner radius, Cyan charts, Andika body text (`font-sans`) and Lora headings (`font-serif`). Mukta and Martel are the fallbacks for Nepali text.
 - Show a pointer cursor on enabled clickable controls. Preserve the appropriate cursor for disabled controls, text entry and resizing.
 
 ## Libraries and forms

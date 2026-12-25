@@ -13,8 +13,6 @@ import { StudyMaterials } from './(components)/study-materials'
 import { Team } from './(components)/team'
 import { WatchLessons } from './(components)/watch-lessons'
 
-export const revalidate = 600
-
 export const metadata: Metadata = {
   title: 'Gyan Setu: Learn for Life. Prepare for Exams.',
   description:

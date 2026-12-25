@@ -36,9 +36,9 @@ describe.each([
   ['revalidatePage', save],
   ['revalidateDelete', remove],
 ])('%s', (_name, run: (request?: Request) => unknown) => {
-  it('refreshes the custom pages and the redirects', () => {
+  it('refreshes the public pages and the redirects', () => {
     expect(run()).toBe(page)
-    expect(revalidatePath).toHaveBeenCalledExactlyOnceWith('/(frontend)/[slug]', 'page')
+    expect(revalidatePath).toHaveBeenCalledExactlyOnceWith('/(frontend)', 'layout')
     expect(vi.mocked(revalidateTag).mock.calls).toEqual([['redirects', 'max']])
   })
 

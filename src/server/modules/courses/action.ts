@@ -3,6 +3,26 @@ import { getPayload } from 'payload'
 import { cache } from 'react'
 
 /**
+ * Gets the address details of every published course, for lists of all the addresses of the site.
+ *
+ * @returns The courses with their lessons. The subject is only its id.
+ *
+ * @example
+ * const courses = await getAllCourses() // [{ slug: 'force-and-motion', subject: 4, lessons: […] }]
+ */
+export async function getAllCourses() {
+  const payload = await getPayload({ config: configPromise })
+  const { docs } = await payload.find({
+    collection: 'courses',
+    select: { slug: true, subject: true, lessons: { slug: true } },
+    pagination: false,
+    depth: 0,
+    overrideAccess: false,
+  })
+  return docs
+}
+
+/**
  * Gets a published course of a subject with its lessons. Calls for the same course during one
  * request share the result.
  *

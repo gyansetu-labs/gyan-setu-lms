@@ -6,10 +6,13 @@ import { DocumentPage } from '@/components/site/document-page'
 import { LinkList } from '@/components/site/link-list'
 import { getProgramSubject } from '@/server/modules/programs/action'
 import { getResourcesByType } from '@/server/modules/resources/action'
+import { getStaticParams } from '@/server/modules/static-params/action'
 import { getResourceType } from '@/shared/lib/resource-types'
 import { getSubjectCrumbs, getSubjectPath } from '@/shared/lib/subject'
 
 type Args = { params: Promise<{ slug: string; subject: string; type: string }> }
+
+export const generateStaticParams = () => getStaticParams('[slug]/[subject]/[type]')
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { slug, subject, type } = await params

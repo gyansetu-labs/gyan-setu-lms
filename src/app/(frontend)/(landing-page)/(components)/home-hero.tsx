@@ -4,12 +4,12 @@ import React from 'react'
 import { studyHref } from '@/components/site/data'
 import { Button } from '@/components/ui/button'
 
-import { IntroVideo } from './intro-video'
+import { HeroVideo } from './hero-video'
 
 export function HomeHero() {
   return (
     <section className="bg-sky">
-      <div className="container grid items-center gap-8 pt-10 pb-6 sm:gap-10 sm:pt-16 sm:pb-10 lg:grid-cols-2 lg:gap-16">
+      <div className="container grid items-center gap-8 pt-14 pb-8 sm:gap-10 sm:pt-20 sm:pb-10 lg:grid-cols-2 lg:gap-16 lg:pt-28 lg:pb-4">
         <div>
           <h1 className="font-display text-4xl leading-tight font-bold tracking-tight text-balance text-ink sm:text-5xl xl:text-6xl">
             Learn for Life. Prepare for Exams.
@@ -27,7 +27,7 @@ export function HomeHero() {
             </Button>
           </div>
         </div>
-        <IntroVideo />
+        <HeroVideo />
       </div>
     </section>
   )

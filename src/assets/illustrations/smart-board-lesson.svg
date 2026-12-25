@@ -1,4 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="360" viewBox="0 0 560 360">
+  <!--
+    Still by default. With #animated after the file name, the lesson draws itself on the board while
+    the teacher looks at it, then rests and repeats.
+  -->
+  <style>
+    #animated:target .line { stroke-dasharray: 1; stroke-linecap: round; animation: triangle 10s infinite both; }
+    #animated:target .marks { animation-name: marks; }
+    #animated:target .head { transform-origin: 120px 160px; animation: look 10s infinite both; }
+    #animated:target .eyes { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
+    @keyframes triangle {
+      0% { stroke-dashoffset: 1; opacity: 0; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+      1% { opacity: 1; }
+      20%, 94% { stroke-dashoffset: 0; opacity: 1; }
+      98%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    @keyframes marks {
+      0%, 19% { stroke-dashoffset: 1; opacity: 0; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+      20% { opacity: 1; }
+      29%, 94% { stroke-dashoffset: 0; opacity: 1; }
+      98%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    @keyframes look {
+      0%, 34%, 100% { transform: none; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+      8%, 26% { transform: rotate(-4deg); animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+    }
+    @keyframes blink {
+      0%, 76%, 80%, 100% { transform: none; }
+      78% { transform: scaleY(0.1); }
+    }
+  </style>
+  <g id="animated">
   <!-- Smart board -->
   <rect x="20" y="16" width="520" height="290" rx="10" fill="#e8c882"/>
   <rect x="32" y="28" width="496" height="266" fill="#cee6fe"/>
@@ -7,8 +38,8 @@
   <g transform="translate(-18.4 -15.6) scale(1.2)">
     <path d="M300 176L262 258H346Z" fill="#2f62bd"/>
     <path d="M288 96H312V180H288ZM284 96L300 74L316 96Z" fill="#1d4ba8"/>
-    <path d="M84 232H300V84Z" fill="none" stroke="#02194b" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M282 232V214H300M122 232A40 40 0 0 0 116 210" fill="none" stroke="#02194b" stroke-width="4"/>
+    <path class="line" pathLength="1" d="M84 232H300V84Z" fill="none" stroke="#02194b" stroke-width="5" stroke-linejoin="round"/>
+    <path class="line marks" pathLength="1" d="M282 232V214H300M122 232A40 40 0 0 0 116 210" fill="none" stroke="#02194b" stroke-width="4"/>
   </g>
   <!-- Teacher -->
   <g transform="translate(318 104) scale(1.07)">
@@ -17,16 +48,21 @@
     <path d="M98 171L82 180L112 240H120V222ZM142 171L158 180L128 240H120V222Z" fill="#163c88"/>
     <path d="M102 134H138V170C138 184 102 184 102 170Z" fill="#c98d5e"/>
     <path d="M102 150C112 160 128 160 138 150V158C128 168 112 168 102 158Z" opacity=".13"/>
-    <circle cx="80" cy="112" r="9" fill="#c98d5e"/>
-    <circle cx="160" cy="112" r="9" fill="#c98d5e"/>
-    <path d="M80 98C80 62 160 62 160 98V112C160 138 140 154 120 154C100 154 80 138 80 112Z" fill="#c98d5e"/>
-    <path d="M78 106C76 92 80 84 84 78H156C160 84 164 92 162 106C158 96 156 92 152 88H88C84 92 82 96 78 106Z" fill="#0b1430"/>
-    <path d="M80 82L94 40L156 48L162 82Z" fill="#1d4ba8"/>
-    <path d="M92 74l8-12 8 12-8 9zM114 74l8-12 8 12-8 9zM136 75l8-12 8 12-8 8zM103 56l7-10 7 10-7 8zM125 57l7-10 7 10-7 8z" fill="#e8c882"/>
-    <path d="M92 101Q101 95 109 100M131 100Q139 95 148 101" fill="none" stroke="#0b1430" stroke-width="3.6" stroke-linecap="round"/>
-    <circle cx="102" cy="111" r="4" fill="#0b1430"/>
-    <circle cx="138" cy="111" r="4" fill="#0b1430"/>
-    <path d="M120 113L116 125H122" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M106 134Q120 147 134 134Z" fill="#fff" stroke="#8c4a34" stroke-width="2.5" stroke-linejoin="round"/>
+    <g class="head">
+      <circle cx="80" cy="112" r="9" fill="#c98d5e"/>
+      <circle cx="160" cy="112" r="9" fill="#c98d5e"/>
+      <path d="M80 98C80 62 160 62 160 98V112C160 138 140 154 120 154C100 154 80 138 80 112Z" fill="#c98d5e"/>
+      <path d="M78 106C76 92 80 84 84 78H156C160 84 164 92 162 106C158 96 156 92 152 88H88C84 92 82 96 78 106Z" fill="#0b1430"/>
+      <path d="M80 82L94 40L156 48L162 82Z" fill="#1d4ba8"/>
+      <path d="M92 74l8-12 8 12-8 9zM114 74l8-12 8 12-8 9zM136 75l8-12 8 12-8 8zM103 56l7-10 7 10-7 8zM125 57l7-10 7 10-7 8z" fill="#e8c882"/>
+      <path d="M92 101Q101 95 109 100M131 100Q139 95 148 101" fill="none" stroke="#0b1430" stroke-width="3.6" stroke-linecap="round"/>
+      <g class="eyes" fill="#0b1430">
+        <circle cx="102" cy="111" r="4"/>
+        <circle cx="138" cy="111" r="4"/>
+      </g>
+      <path d="M120 113L116 125H122" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M106 134Q120 147 134 134Z" fill="#fff" stroke="#8c4a34" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+  </g>
   </g>
 </svg>

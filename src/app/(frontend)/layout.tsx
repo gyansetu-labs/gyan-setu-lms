@@ -4,13 +4,16 @@ import React from 'react'
 
 import { AdminBar } from '@/components/site/admin-bar'
 import { SiteFooter } from '@/components/site/site-footer'
-import { SiteHeader } from '@/components/site/SiteHeader'
+import { SiteHeader } from '@/components/site/site-header'
 import { Providers } from '@/providers'
 import { mergeOpenGraph } from '@/shared/lib/og'
 import { draftMode } from 'next/headers'
 
 import { fontVariables } from './fonts'
 import './globals.css'
+
+/** Every public page is built ahead of time and made again at most once an hour. */
+export const revalidate = 3600
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { isEnabled } = await draftMode()

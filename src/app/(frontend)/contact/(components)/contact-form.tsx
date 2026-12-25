@@ -2,8 +2,6 @@
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import {
-  IconBuildingCommunity,
-  IconChalkboardTeacher,
   IconDots,
   IconPhone,
   IconSchool,
@@ -38,8 +36,6 @@ import { type Inquiry, type InquiryInput, inquirySchema } from '@/shared/validat
 const roleIcons: Record<InquiryRole, typeof IconUser> = {
   student: IconSchool,
   parent: IconUsersGroup,
-  school: IconBuildingCommunity,
-  teacher: IconChalkboardTeacher,
   other: IconDots,
 }
 
@@ -101,7 +97,7 @@ export function ContactForm() {
             onBlur={role.onBlur}
             aria-labelledby="role-label"
             aria-describedby={errors.role ? 'role-error' : undefined}
-            className="grid-cols-2 gap-3 sm:grid-cols-5 lg:grid-cols-2 xl:grid-cols-5"
+            className="grid-cols-3 gap-3"
           >
             {inquiryRoles.map(({ value, label }, index) => {
               const Icon = roleIcons[value]
@@ -109,7 +105,7 @@ export function ContactForm() {
                 <FieldLabel
                   key={value}
                   htmlFor={value}
-                  className="relative min-h-22 w-full last:col-span-2 sm:last:col-span-1 lg:last:col-span-2 xl:last:col-span-1 cursor-pointer flex-col justify-center gap-1 rounded-2xl border bg-background text-base transition-colors hover:border-primary has-focus-visible:ring-3 has-focus-visible:ring-ring/30 has-aria-invalid:border-destructive has-data-checked:border-primary has-data-checked:bg-primary has-data-checked:text-primary-foreground"
+                  className="relative min-h-22 w-full cursor-pointer flex-col justify-center gap-1 rounded-2xl border bg-background text-base transition-colors hover:border-primary has-focus-visible:ring-3 has-focus-visible:ring-ring/30 has-aria-invalid:border-destructive has-data-checked:border-primary has-data-checked:bg-primary has-data-checked:text-primary-foreground"
                 >
                   <Icon
                     aria-hidden

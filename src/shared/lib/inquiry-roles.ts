@@ -5,8 +5,6 @@
 export const inquiryRoles = [
   { value: 'student', label: 'Student' },
   { value: 'parent', label: 'Parent' },
-  { value: 'school', label: 'School' },
-  { value: 'teacher', label: 'Teacher' },
   { value: 'other', label: 'Other' },
 ] as const
 

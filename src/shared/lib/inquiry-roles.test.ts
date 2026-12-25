@@ -4,12 +4,6 @@ import { inquiryRoles } from './inquiry-roles'
 
 describe('inquiryRoles', () => {
   it('has every choice of the contact form, in order', () => {
-    expect(inquiryRoles.map(({ label }) => label)).toEqual([
-      'Student',
-      'Parent',
-      'School',
-      'Teacher',
-      'Other',
-    ])
+    expect(inquiryRoles.map(({ label }) => label)).toEqual(['Student', 'Parent', 'Other'])
   })
 })

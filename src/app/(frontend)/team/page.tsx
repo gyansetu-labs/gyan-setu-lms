@@ -7,8 +7,6 @@ import { getTeamMembers } from '@/server/modules/team-members/action'
 import { TeamGroup } from './(components)/team-group'
 import { TeamHero } from './(components)/team-hero'
 
-export const revalidate = 600
-
 export const metadata: Metadata = {
   title: 'Our team | Gyan Setu',
   description: 'Meet the doctors, engineers and subject experts who teach at Gyan Setu.',

@@ -13,8 +13,6 @@ import { SubjectSection } from './(components)/subject-section'
 
 type Args = { params: Promise<{ class: string }> }
 
-export const revalidate = 600
-
 // Every class in the CMS is built ahead of time. One added later is built on its first visit.
 export async function generateStaticParams() {
   const programs = await getAllPrograms()

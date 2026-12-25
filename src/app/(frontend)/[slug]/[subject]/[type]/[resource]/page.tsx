@@ -5,6 +5,7 @@ import { CustomPage, generateCustomPageMetadata } from '@/components/site/custom
 import { DocumentPage } from '@/components/site/document-page'
 import { getProgramSubject } from '@/server/modules/programs/action'
 import { getResourcesByType } from '@/server/modules/resources/action'
+import { getStaticParams } from '@/server/modules/static-params/action'
 import { generateMeta } from '@/shared/lib/og'
 import { getResourceType } from '@/shared/lib/resource-types'
 import { getSubjectCrumbs, getSubjectPath } from '@/shared/lib/subject'
@@ -12,6 +13,8 @@ import { getSubjectCrumbs, getSubjectPath } from '@/shared/lib/subject'
 import { ResourceContent } from './(components)/resource-content'
 
 type Args = { params: Promise<{ slug: string; subject: string; type: string; resource: string }> }
+
+export const generateStaticParams = () => getStaticParams('[slug]/[subject]/[type]/[resource]')
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { slug, subject: subjectSlug, type, resource: resourceSlug } = await params

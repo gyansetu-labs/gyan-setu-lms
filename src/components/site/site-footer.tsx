@@ -1,9 +1,10 @@
 import Link from 'next/link'
 import React from 'react'
 
-import { Logo } from '@/components/Logo/Logo'
+import { resourceTypes } from '@/shared/lib/resource-types'
 
-import { institute } from './data'
+import { institute, studyHref } from './data'
+import { Wordmark } from './wordmark'
 
 type FooterItem = { label: string; href?: string }
 
@@ -19,7 +20,7 @@ const columns: { title: string; items: FooterItem[] }[] = [
   {
     title: 'Courses',
     items: [
-      { href: '/class-10', label: 'SEE Class 10' },
+      { label: 'SEE Class 10' },
       { label: 'NEB 11 and 12' },
       { label: 'IOE entrance' },
       { label: 'CEE entrance' },
@@ -27,12 +28,7 @@ const columns: { title: string; items: FooterItem[] }[] = [
   },
   {
     title: 'Resources',
-    items: [
-      { label: 'Textbook PDFs' },
-      { href: '/class-10/science/past-papers', label: 'Past years’ questions' },
-      { href: '/class-10/science/syllabus', label: 'Syllabus' },
-      { href: '/class-10/science/specification-grid', label: 'Exam pattern' },
-    ],
+    items: resourceTypes.map(({ path, title }) => ({ href: `${studyHref}#${path}`, label: title })),
   },
 ]
 
@@ -44,14 +40,11 @@ export function SiteFooter() {
           <Link
             href="/"
             aria-label={`${institute.brand} home`}
-            className="inline-flex items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+            className="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
           >
-            <Logo alt="" width={58} className="h-auto w-12 shrink-0 brightness-0 invert lg:w-14" />
-            <span className="text-xl leading-none font-bold whitespace-nowrap">
-              {institute.brand}
-            </span>
+            <Wordmark inverted />
           </Link>
-          <p className="mt-4 font-hand text-2xl leading-tight">{institute.tagline}</p>
+          <p className="mt-4 text-base">{institute.tagline}</p>
         </div>
 
         {columns.map((column) => (

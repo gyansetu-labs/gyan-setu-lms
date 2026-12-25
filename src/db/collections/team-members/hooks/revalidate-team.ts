@@ -3,8 +3,7 @@ import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'paylo
 import { revalidatePath } from 'next/cache'
 
 /**
- * Payload hook that refreshes the home and team pages, which both list the team, so an edit shows
- * on them right away.
+ * Payload hook that refreshes the team page, so an edit shows on it right away.
  *
  * @param args - What Payload passes to the hook: the saved or deleted member and the request.
  * @returns The member, unchanged.
@@ -17,7 +16,6 @@ export const revalidateTeam: CollectionAfterChangeHook & CollectionAfterDeleteHo
   req: { context },
 }) => {
   if (!context.disableRevalidate) {
-    revalidatePath('/')
     revalidatePath('/team')
   }
   return doc

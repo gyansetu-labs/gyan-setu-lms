@@ -50,7 +50,6 @@
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
     monospace;
-  --font-hand: var(--font-caveat), cursive;
   --font-display: var(--font-serif);
 }
 

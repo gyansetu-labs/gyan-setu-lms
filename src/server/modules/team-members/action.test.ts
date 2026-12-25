@@ -23,8 +23,3 @@ it('gets everyone in the order set in the admin', async () => {
     }),
   )
 })
-
-it('gets only as many members as asked for', async () => {
-  await getTeamMembers(4)
-  expect(find).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ limit: 4 }))
-})

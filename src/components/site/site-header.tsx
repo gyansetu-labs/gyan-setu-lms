@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/navigation-menu'
 
 import { institute, nav, studyHref } from './data'
-import { Wordmark } from './Wordmark'
+import { Wordmark } from './wordmark'
 
 const newTab = { target: '_blank', rel: 'noopener noreferrer' }
 

@@ -4,9 +4,12 @@ import { CustomPage, generateCustomPageMetadata } from '@/components/site/custom
 import { DocumentPage } from '@/components/site/document-page'
 import { ResourceTypePicker } from '@/components/site/study-pickers'
 import { getProgramSubject } from '@/server/modules/programs/action'
+import { getStaticParams } from '@/server/modules/static-params/action'
 import { getSubjectPath } from '@/shared/lib/subject'
 
 type Args = { params: Promise<{ slug: string; subject: string }> }
+
+export const generateStaticParams = () => getStaticParams('[slug]/[subject]')
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { slug, subject } = await params

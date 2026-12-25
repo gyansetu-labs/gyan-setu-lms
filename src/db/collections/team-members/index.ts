@@ -5,7 +5,7 @@ import { authenticated } from '@/server/access/authenticated'
 
 import { revalidateTeam } from './hooks/revalidate-team'
 
-/** The people on the team page and the home page. */
+/** The people on the team page. */
 export const TeamMembers: CollectionConfig = {
   slug: 'team-members',
   labels: { singular: 'Team member', plural: 'Team members' },
@@ -13,7 +13,7 @@ export const TeamMembers: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'group', 'role', 'photo'],
-    description: 'Shown on the team page and the home page. Drag the rows to change the order.',
+    description: 'Shown on the team page. Drag the rows to change the order.',
   },
   orderable: true,
   defaultSort: '_order',
@@ -25,7 +25,6 @@ export const TeamMembers: CollectionConfig = {
       type: 'select',
       required: true,
       defaultValue: 'expert',
-      // Leadership comes first on the home page, because the database sorts by this order.
       options: [
         { label: 'Leadership', value: 'leadership' },
         { label: 'Subject expert', value: 'expert' },

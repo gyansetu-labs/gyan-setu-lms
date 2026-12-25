@@ -420,14 +420,14 @@ export interface Inquiry {
    * Phone number or email
    */
   contact: string;
-  role: 'student' | 'parent' | 'school' | 'teacher' | 'other';
+  role: 'student' | 'parent' | 'other';
   message: string;
   status?: ('new' | 'replied' | 'closed') | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
- * Shown on the team page and the home page. Drag the rows to change the order.
+ * Shown on the team page. Drag the rows to change the order.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "team-members".

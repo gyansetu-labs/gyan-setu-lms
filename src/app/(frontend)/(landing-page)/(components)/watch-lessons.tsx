@@ -30,12 +30,24 @@ export function WatchLessons() {
             </a>
           </Button>
         </div>
-        <Image
-          src={smartBoardLesson}
-          alt="A teacher explaining a lesson on a smart board"
-          sizes="(min-width: 64rem) 50vw, 100vw"
-          className="mx-auto h-auto w-full max-w-2xl self-end"
-        />
+        {/* The button is the link for keyboards and screen readers, so they skip the picture. */}
+        <a
+          href={youtube}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={-1}
+          aria-hidden
+          className="mx-auto block w-full max-w-2xl self-end"
+        >
+          <picture>
+            {/* The page decides, because the picture can't see the visitor's motion setting. */}
+            <source
+              srcSet={`${smartBoardLesson.src}#animated`}
+              media="(prefers-reduced-motion: no-preference)"
+            />
+            <Image src={smartBoardLesson} alt="" className="h-auto w-full" />
+          </picture>
+        </a>
       </div>
     </section>
   )

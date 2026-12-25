@@ -8,10 +8,13 @@ import { LinkList } from '@/components/site/link-list'
 import { Button } from '@/components/ui/button'
 import { getCourseBySlug } from '@/server/modules/courses/action'
 import { getProgramSubject } from '@/server/modules/programs/action'
+import { getStaticParams } from '@/server/modules/static-params/action'
 import { generateMeta } from '@/shared/lib/og'
 import { getSubjectCrumbs, getSubjectPath } from '@/shared/lib/subject'
 
 type Args = { params: Promise<{ slug: string; subject: string; course: string }> }
+
+export const generateStaticParams = () => getStaticParams('[slug]/[subject]/courses/[course]')
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { slug, subject: subjectSlug, course: courseSlug } = await params

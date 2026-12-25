@@ -9,7 +9,7 @@ import { Card } from '@/components/ui/card'
 
 export function Guidance() {
   return (
-    <section aria-labelledby="guidance-title" className="container pt-12 sm:pt-24">
+    <section aria-labelledby="guidance-title" className="container py-12 sm:py-24">
       <Card className="grid items-center gap-8 bg-sky px-6 pt-8 pb-0 text-base shadow-none ring-0 sm:px-10 sm:pt-10 lg:grid-cols-2 lg:gap-16 lg:px-16">
         <div className="lg:pb-10">
           <SectionTitle id="guidance-title">Personal guidance</SectionTitle>
