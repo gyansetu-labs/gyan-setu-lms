@@ -19,15 +19,10 @@ export function HomeHero() {
             their exams.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="lg" className="h-12 px-6 text-base font-bold">
+            {/* <Button asChild size="lg" className="h-12 px-6 text-base font-bold">
               <a href="#courses">See courses</a>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="h-12 border-primary px-6 text-base font-bold text-ink"
-            >
+            </Button> */}
+            <Button asChild size="lg" className="h-12 px-6 text-base font-bold">
               <Link href={studyHref}>Get study materials</Link>
             </Button>
           </div>

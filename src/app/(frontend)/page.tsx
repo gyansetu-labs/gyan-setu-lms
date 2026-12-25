@@ -3,11 +3,10 @@ import type { Metadata } from 'next'
 import React from 'react'
 
 import { FollowUs } from '@/components/site/follow-us'
-import { getProgram } from '@/utilities/eduQueries'
+// import { getProgram } from '@/utilities/eduQueries'
 
 import { BridgeBanner } from './(components)/bridge-banner'
-import { Contact } from './(components)/contact'
-import { Courses } from './(components)/courses'
+// import { Courses } from './(components)/courses'
 import { Guidance } from './(components)/guidance'
 import { HomeHero } from './(components)/home-hero'
 import { StudyMaterials } from './(components)/study-materials'
@@ -23,19 +22,19 @@ export const metadata: Metadata = {
 }
 
 export default async function HomePage() {
-  const program = await getProgram('class-10')
+  // const program = await getProgram('class-10')
 
   return (
     <main>
       <HomeHero />
       <BridgeBanner />
-      {program && <Courses program={program} />}
+      {/* Hidden for now, together with the "See courses" button in the hero. */}
+      {/* {program && <Courses program={program} />} */}
       <StudyMaterials />
       <WatchLessons />
       <Guidance />
       <Team />
       <FollowUs />
-      <Contact />
     </main>
   )
 }
