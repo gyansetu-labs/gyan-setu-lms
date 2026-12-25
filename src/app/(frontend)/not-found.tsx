@@ -20,7 +20,7 @@ export default function NotFound() {
         preload
         className="h-auto min-h-64 w-full object-cover"
       />
-      <div className="container mt-8">
+      <div className="container mt-8 animate-rise">
         <h1 className="font-display text-4xl leading-tight font-bold tracking-tight text-balance text-ink sm:text-5xl">
           The bridge leads nowhere
         </h1>

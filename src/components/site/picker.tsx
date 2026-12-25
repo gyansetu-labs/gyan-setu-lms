@@ -19,7 +19,11 @@ export function Picker({ label, items }: { label: string; items: PickerItem[] })
               className="h-full min-h-28 w-full flex-col gap-3 px-2 py-4 text-center text-base leading-snug font-normal whitespace-normal hover:border-primary hover:bg-background"
             >
               <Link href={href}>
-                <Icon aria-hidden stroke={1.5} className="size-8 text-primary" />
+                <Icon
+                  aria-hidden
+                  stroke={1.5}
+                  className="size-8 text-primary transition-transform duration-200 group-hover/button:-translate-y-0.5"
+                />
                 {title}
               </Link>
             </Button>

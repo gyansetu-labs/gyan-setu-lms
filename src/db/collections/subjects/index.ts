@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { slugField } from 'payload'
 
+import { revalidateSite, revalidateSiteOnDelete } from '@/db/hooks/revalidate-site'
 import { anyone } from '@/server/access/anyone'
 import { authenticated } from '@/server/access/authenticated'
 
@@ -15,6 +16,7 @@ export const Subjects: CollectionConfig = {
     defaultColumns: ['title', 'slug', 'updatedAt'],
     group: 'Curriculum',
   },
+  hooks: { afterChange: [revalidateSite], afterDelete: [revalidateSiteOnDelete] },
   fields: [
     {
       name: 'title',

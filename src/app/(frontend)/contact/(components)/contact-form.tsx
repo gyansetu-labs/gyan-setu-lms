@@ -76,7 +76,7 @@ export function ContactForm() {
     <form method="post" onSubmit={onSubmit} noValidate>
       <FieldGroup>
         {errors.root && (
-          <Alert variant="destructive">
+          <Alert variant="destructive" className="animate-in duration-200 fade-in">
             <AlertDescription>{errors.root.message}</AlertDescription>
           </Alert>
         )}
@@ -110,7 +110,7 @@ export function ContactForm() {
                   <Icon
                     aria-hidden
                     stroke={1.5}
-                    className="size-8 text-primary group-has-data-checked/field-label:text-primary-foreground"
+                    className="size-8 text-primary transition-colors group-has-data-checked/field-label:text-primary-foreground"
                   />
                   {label}
                   <RadioGroupItem
@@ -210,7 +210,11 @@ export function ContactForm() {
           {/* The hidden label keeps the button the same width while the spinner shows. */}
           <span className={cn('inline-flex items-center gap-1.5', isSubmitting && 'invisible')}>
             Send message
-            <IconSend aria-hidden data-icon="inline-end" className="size-5" />
+            <IconSend
+              aria-hidden
+              data-icon="inline-end"
+              className="size-5 transition-transform duration-200 group-hover/button:translate-x-0.5"
+            />
           </span>
           {isSubmitting && (
             <Spinner aria-label="Sending" className="absolute inset-0 m-auto size-5" />

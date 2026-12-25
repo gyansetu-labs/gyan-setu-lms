@@ -1,5 +1,6 @@
 import React from 'react'
 
+import { Reveal } from '@/components/site/reveal'
 import { SectionTitle } from '@/components/site/section-title'
 import type { TeamMember } from '@/payload-types'
 import { cn } from '@/shared/lib/ui'
@@ -19,7 +20,7 @@ export function TeamGroup({ id, title, description, members, className }: Props)
 
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={cn('scroll-mt-20', className)}>
-      <div className="container py-12 sm:py-24">
+      <Reveal className="container py-12 sm:py-24">
         <SectionTitle id={`${id}-title`}>{title}</SectionTitle>
         <p className="mt-3 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
           {description}
@@ -29,7 +30,7 @@ export function TeamGroup({ id, title, description, members, className }: Props)
             <TeamMemberItem key={member.id} member={member} />
           ))}
         </ul>
-      </div>
+      </Reveal>
     </section>
   )
 }

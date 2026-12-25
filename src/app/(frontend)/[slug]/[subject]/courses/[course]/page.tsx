@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
 
 import { CustomPage, generateCustomPageMetadata } from '@/components/site/custom-page'
 import { DocumentPage } from '@/components/site/document-page'
@@ -9,7 +8,6 @@ import { Button } from '@/components/ui/button'
 import { getCourseBySlug } from '@/server/modules/courses/action'
 import { getProgramSubject } from '@/server/modules/programs/action'
 import { getStaticParams } from '@/server/modules/static-params/action'
-import { generateMeta } from '@/shared/lib/og'
 import { getSubjectCrumbs, getSubjectPath } from '@/shared/lib/subject'
 
 type Args = { params: Promise<{ slug: string; subject: string; course: string }> }
@@ -23,7 +21,7 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { program, subject } = found
 
   const course = await getCourseBySlug(subject.id, courseSlug)
-  if (!course) return generateMeta(null)
+  if (!course) return generateCustomPageMetadata([slug, subjectSlug, 'courses', courseSlug])
 
   return {
     title: `${course.title}: ${program.title} ${subject.title} video course`,
@@ -39,7 +37,7 @@ export default async function CoursePage({ params }: Args) {
   const { program, subject } = found
 
   const course = await getCourseBySlug(subject.id, courseSlug)
-  if (!course) notFound()
+  if (!course) return <CustomPage segments={[slug, subjectSlug, 'courses', courseSlug]} />
 
   const lessons = (course.lessons ?? []).map(({ title, slug }) => ({
     label: title,

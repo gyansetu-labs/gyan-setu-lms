@@ -6,6 +6,7 @@ import {
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
 
+import { revalidateSite, revalidateSiteOnDelete } from '@/db/hooks/revalidate-site'
 import { anyone } from '@/server/access/anyone'
 import { authenticated } from '@/server/access/authenticated'
 
@@ -19,6 +20,7 @@ export const Media: CollectionConfig = {
     read: anyone,
     update: authenticated,
   },
+  hooks: { afterChange: [revalidateSite], afterDelete: [revalidateSiteOnDelete] },
   fields: [
     {
       name: 'alt',

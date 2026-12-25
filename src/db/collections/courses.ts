@@ -3,6 +3,7 @@
 import type { CollectionConfig } from 'payload'
 import { slugField } from 'payload'
 
+import { revalidateSite, revalidateSiteOnDelete } from '@/db/hooks/revalidate-site'
 import { authenticated } from '@/server/access/authenticated'
 import { authenticatedOrPublished } from '@/server/access/authenticated-or-published'
 import { extractYouTubeId, isYouTubeId } from '@/shared/lib/youtube'
@@ -24,6 +25,7 @@ export const Courses: CollectionConfig = {
   },
   versions: { drafts: true },
   indexes: [{ fields: ['subject', 'slug'], unique: true }],
+  hooks: { afterChange: [revalidateSite], afterDelete: [revalidateSiteOnDelete] },
   fields: [
     { name: 'title', type: 'text', required: true },
     slugField({ disableUnique: true }),

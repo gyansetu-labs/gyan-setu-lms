@@ -4,6 +4,7 @@ import { Item, ItemMedia } from '@/components/ui/item'
 import { cn } from '@/shared/lib/ui'
 
 import { socials } from './data'
+import { Reveal } from './reveal'
 import { SectionTitle } from './section-title'
 
 export function FollowUs() {
@@ -13,14 +14,21 @@ export function FollowUs() {
       aria-labelledby="follow-title"
       className="scroll-mt-16 bg-accent lg:scroll-mt-20"
     >
-      <div className="container py-12 sm:py-24">
+      <Reveal className="container py-12 sm:py-24">
         <SectionTitle id="follow-title">Follow us on</SectionTitle>
         <ul className="mt-6 grid gap-4 sm:mt-10 md:grid-cols-5">
           {socials.map(({ icon: Icon, network, handle, href }) => {
             const content = (
               <>
                 <ItemMedia>
-                  <Icon aria-hidden stroke={1.5} className="size-8" />
+                  <Icon
+                    aria-hidden
+                    stroke={1.5}
+                    className={cn(
+                      'size-8',
+                      href && 'transition-transform duration-200 group-hover/item:-translate-y-0.5',
+                    )}
+                  />
                 </ItemMedia>
                 <span className="text-base font-bold wrap-anywhere md:text-center md:text-sm lg:text-base">
                   {handle}
@@ -49,7 +57,7 @@ export function FollowUs() {
             )
           })}
         </ul>
-      </div>
+      </Reveal>
     </section>
   )
 }

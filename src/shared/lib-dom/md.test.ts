@@ -52,6 +52,11 @@ describe('getMarkdownHeadings', () => {
     expect(headingsIn('> ## Tips')).toEqual([{ id: 'tips', text: 'Tips', tag: 'h2' }])
   })
 
+  it('does not take a table followed by a line for a heading', () => {
+    const markdown = '## One\n\n| Unit | Marks |\n| --- | --- |\n| Algebra | 5 |\n---\n\n## Two'
+    expect(headingsIn(markdown).map(({ id }) => id)).toEqual(['one', 'two'])
+  })
+
   it('ignores a # inside code', () => {
     expect(headingsIn('```\n## Not a heading\n```')).toEqual([])
   })

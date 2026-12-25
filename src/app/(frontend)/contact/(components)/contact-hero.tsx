@@ -16,7 +16,11 @@ export function ContactHero() {
       <Button asChild size="lg" className="mt-6 h-12 px-6 text-base font-bold">
         <a href="#form-title">
           Send us a message
-          <IconArrowNarrowDownDashed aria-hidden data-icon="inline-end" className="size-5" />
+          <IconArrowNarrowDownDashed
+            aria-hidden
+            data-icon="inline-end"
+            className="size-5 transition-transform duration-200 group-hover/button:translate-y-0.5"
+          />
         </a>
       </Button>
     </PageHero>

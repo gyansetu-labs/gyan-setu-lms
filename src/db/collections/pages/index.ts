@@ -8,7 +8,7 @@ import { MediaBlock } from '@/components/blocks/media-block/config'
 import { hero } from '@/components/heros/config'
 import { populatePublishedAt } from '@/db/hooks/populate-published-at'
 import { generatePreviewPath } from '@/shared/lib/generate-preview-path'
-import { revalidateDelete, revalidatePage } from './hooks/revalidate-page'
+import { revalidateSite, revalidateSiteOnDelete } from '@/db/hooks/revalidate-site'
 import { pathField, seoTab } from '@/db/lib/common'
 
 /** Pages that editors build in the admin from a hero and content blocks, shown at their path. */
@@ -75,9 +75,9 @@ export const Pages: CollectionConfig<'pages'> = {
     pathField,
   ],
   hooks: {
-    afterChange: [revalidatePage],
+    afterChange: [revalidateSite],
     beforeChange: [populatePublishedAt],
-    afterDelete: [revalidateDelete],
+    afterDelete: [revalidateSiteOnDelete],
   },
   versions: {
     drafts: {

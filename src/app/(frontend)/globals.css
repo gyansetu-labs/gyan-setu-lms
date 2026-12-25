@@ -51,6 +51,60 @@
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
     monospace;
   --font-display: var(--font-serif);
+  --ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-rise: rise 600ms var(--ease-enter) backwards;
+  --animate-sway: sway 5s ease-in-out;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+  /* A sign on ropes that swings a little and comes to rest. */
+  @keyframes sway {
+    20% {
+      transform: rotate(1.2deg);
+    }
+    45% {
+      transform: rotate(-0.8deg);
+    }
+    70% {
+      transform: rotate(0.4deg);
+    }
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Visitors who asked for less motion get the fades without the movement. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --animate-rise: fade 600ms var(--ease-enter) backwards;
+    --animate-sway: none;
+  }
+}
+
+/* See the Reveal component. Never hidden on paper, or while something inside has focus. */
+@media screen {
+  [data-reveal='hidden']:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  [data-reveal='shown'] {
+    transition:
+      opacity 600ms var(--ease-enter),
+      transform 600ms var(--ease-enter);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal='hidden'] {
+      transform: none !important;
+    }
+  }
 }
 
 @utility font-heading {

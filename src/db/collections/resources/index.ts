@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { slugField } from 'payload'
 
+import { revalidateSite, revalidateSiteOnDelete } from '@/db/hooks/revalidate-site'
 import { authenticated } from '@/server/access/authenticated'
 import { authenticatedOrPublished } from '@/server/access/authenticated-or-published'
 
@@ -27,6 +28,7 @@ export const Resources: CollectionConfig = {
   versions: { drafts: true }, // draft → reviewed → published
   // The slug is the last part of the address, for example /class-10/science/past-papers/see-2081.
   indexes: [{ fields: ['subject', 'type', 'slug'], unique: true }],
+  hooks: { afterChange: [revalidateSite], afterDelete: [revalidateSiteOnDelete] },
   fields: [
     { name: 'title', type: 'text', required: true },
     slugField({ disableUnique: true, slugify: generateResourceSlug }),

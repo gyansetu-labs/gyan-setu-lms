@@ -1,12 +1,10 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
 
 import { CustomPage, generateCustomPageMetadata } from '@/components/site/custom-page'
 import { DocumentPage } from '@/components/site/document-page'
 import { getProgramSubject } from '@/server/modules/programs/action'
 import { getResourcesByType } from '@/server/modules/resources/action'
 import { getStaticParams } from '@/server/modules/static-params/action'
-import { generateMeta } from '@/shared/lib/og'
 import { getResourceType } from '@/shared/lib/resource-types'
 import { getSubjectCrumbs, getSubjectPath } from '@/shared/lib/subject'
 
@@ -27,7 +25,7 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
 
   const resources = await getResourcesByType(subject.id, resourceType.type)
   const resource = resources.find(({ slug }) => slug === decodeURIComponent(resourceSlug))
-  if (!resource) return generateMeta(null)
+  if (!resource) return generateCustomPageMetadata([slug, subjectSlug, type, resourceSlug])
 
   return { title: `${resource.title} | ${program.title} ${subject.title}` }
 }
@@ -45,7 +43,7 @@ export default async function ResourcePage({ params }: Args) {
   const resources = await getResourcesByType(subject.id, resourceType.type)
   // Nepali letters arrive encoded.
   const resource = resources.find(({ slug }) => slug === decodeURIComponent(resourceSlug))
-  if (!resource) notFound()
+  if (!resource) return <CustomPage segments={[slug, subjectSlug, type, resourceSlug]} />
 
   // The list of a type with one resource only leads back here, so the breadcrumb leaves it out.
   const hasList = resources.length > 1

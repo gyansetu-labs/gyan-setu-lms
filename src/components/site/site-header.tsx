@@ -94,10 +94,10 @@ function HeaderBar({ pathname }: { pathname: string }) {
           </CollapsibleTrigger>
         </div>
 
-        <CollapsibleContent asChild>
+        <CollapsibleContent className="overflow-hidden motion-safe:data-open:animate-collapsible-down motion-safe:data-closed:animate-collapsible-up lg:hidden">
           <nav
             aria-label="Main"
-            className="container max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border pb-4 lg:hidden"
+            className="container max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border pb-4"
           >
             <ul className="flex flex-col">
               {nav.map((item) => (

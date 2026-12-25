@@ -2,11 +2,12 @@ import Image from 'next/image'
 import React from 'react'
 
 import bridge from '@/assets/images/school-to-work-bridge.jpg'
-import { cn } from 'cn'
+import { cn } from '@/shared/lib/ui'
 
 const sign =
   'relative mt-3 rounded-sm border-b-3 border-ink/25 bg-gold px-1.5 py-1 whitespace-nowrap min-[24rem]:px-2 before:absolute sm:px-4 lg:mt-5 lg:px-5 lg:py-1.5'
-const ropes = 'before:inset-x-3 before:bottom-full before:h-5 before:border-x-2 before:border-ink'
+const ropes =
+  'origin-[50%_-1.25rem] animate-sway before:inset-x-3 before:bottom-full before:h-5 before:border-x-2 before:border-ink'
 const post =
   'before:top-full before:left-1/2 before:h-40 before:w-2 before:-translate-x-1/2 before:bg-gold before:brightness-75 sm:before:w-3'
 

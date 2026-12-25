@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import React from 'react'
 
 import { FollowUs } from '@/components/site/follow-us'
+import { Reveal } from '@/components/site/reveal'
 
 import { ContactDetails } from './(components)/contact-details'
 import { ContactFaq } from './(components)/contact-faq'
@@ -18,10 +19,10 @@ export default function ContactPage() {
   return (
     <main>
       <ContactHero />
-      <div className="container grid items-start gap-10 py-12 sm:py-24 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12">
+      <Reveal className="container grid items-start gap-10 py-12 sm:py-24 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12">
         <ContactFormSection />
         <ContactDetails />
-      </div>
+      </Reveal>
       <ContactFaq />
       <FollowUs />
     </main>

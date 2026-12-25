@@ -1,7 +1,7 @@
 import { revalidatePath, revalidateTag } from 'next/cache'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { revalidateDelete, revalidatePage } from './revalidate-page'
+import { revalidateSite, revalidateSiteOnDelete } from './revalidate-site'
 
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn(), revalidateTag: vi.fn() }))
 
@@ -18,14 +18,17 @@ const requestWith = ({ context = {}, query = {} }: Request) => ({
 
 /** Runs the hook the way Payload does after a page is saved. */
 const save = (request: Request = {}, doc = page, operation = 'update') =>
-  revalidatePage({ doc, operation, req: requestWith(request) } as unknown as Parameters<
-    typeof revalidatePage
-  >[0])
+  revalidateSite({
+    collection: { slug: 'pages' },
+    doc,
+    operation,
+    req: requestWith(request),
+  } as unknown as Parameters<typeof revalidateSite>[0])
 
 /** Runs the hook the way Payload does after a page is deleted. */
 const remove = (request: Request = {}) =>
-  revalidateDelete({ doc: page, req: requestWith(request) } as unknown as Parameters<
-    typeof revalidateDelete
+  revalidateSiteOnDelete({ doc: page, req: requestWith(request) } as unknown as Parameters<
+    typeof revalidateSiteOnDelete
   >[0])
 
 beforeEach(() => {
@@ -33,8 +36,8 @@ beforeEach(() => {
 })
 
 describe.each([
-  ['revalidatePage', save],
-  ['revalidateDelete', remove],
+  ['revalidateSite', save],
+  ['revalidateSiteOnDelete', remove],
 ])('%s', (_name, run: (request?: Request) => unknown) => {
   it('refreshes the public pages and the redirects', () => {
     expect(run()).toBe(page)
@@ -49,7 +52,7 @@ describe.each([
   })
 })
 
-describe('revalidatePage', () => {
+describe('revalidateSite', () => {
   it('refreshes a page that is created and published at once', () => {
     save({}, page, 'create')
     expect(revalidatePath).toHaveBeenCalledOnce()
@@ -57,6 +60,12 @@ describe('revalidatePage', () => {
 
   it('refreshes a page that is unpublished', () => {
     save({}, draft)
+    expect(revalidatePath).toHaveBeenCalledOnce()
+  })
+
+  it('refreshes after a change to a document without drafts', () => {
+    const program = { slug: 'class-10' }
+    expect(save({}, program as unknown as typeof page, 'create')).toBe(program)
     expect(revalidatePath).toHaveBeenCalledOnce()
   })
 

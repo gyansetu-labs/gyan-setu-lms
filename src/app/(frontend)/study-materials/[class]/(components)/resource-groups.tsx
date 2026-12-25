@@ -46,7 +46,11 @@ export function ResourceGroups({ program }: { program: Program }) {
                   >
                     <Link href={`${getSubjectPath(program, subject)}/${path}`}>
                       <ItemMedia className="text-primary">
-                        <Icon aria-hidden stroke={1.5} className="size-8" />
+                        <Icon
+                          aria-hidden
+                          stroke={1.5}
+                          className="size-8 transition-transform duration-200 group-hover/item:-translate-y-0.5"
+                        />
                       </ItemMedia>
                       <ItemContent className="min-w-0 text-lg leading-snug font-normal text-ink">
                         {subject.title}

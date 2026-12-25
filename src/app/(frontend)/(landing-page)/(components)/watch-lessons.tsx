@@ -4,13 +4,14 @@ import React from 'react'
 
 import smartBoardLesson from '@/assets/illustrations/smart-board-lesson.svg'
 import { youtube } from '@/components/site/data'
+import { Reveal } from '@/components/site/reveal'
 import { SectionTitle } from '@/components/site/section-title'
 import { Button } from '@/components/ui/button'
 
 export function WatchLessons() {
   return (
-    <section aria-labelledby="watch-title" className="bg-ink text-primary-foreground">
-      <div className="container grid items-center gap-10 pt-12 sm:pt-20 lg:grid-cols-2 lg:gap-16">
+    <section aria-labelledby="watch-title" className="overflow-clip bg-ink text-primary-foreground">
+      <Reveal className="container grid items-center gap-10 pt-12 sm:pt-20 lg:grid-cols-2 lg:gap-16">
         <div className="lg:order-last lg:pb-20">
           <SectionTitle id="watch-title" className="text-primary-foreground">
             Watch our lectures on YouTube
@@ -48,7 +49,7 @@ export function WatchLessons() {
             <Image src={smartBoardLesson} alt="" className="h-auto w-full" />
           </picture>
         </a>
-      </div>
+      </Reveal>
     </section>
   )
 }

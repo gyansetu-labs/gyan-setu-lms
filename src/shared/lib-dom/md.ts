@@ -1,7 +1,9 @@
 import type { DefaultTypedEditorState } from '@payloadcms/richtext-lexical'
 import GithubSlugger from 'github-slugger'
 import { fromMarkdown } from 'mdast-util-from-markdown'
+import { gfmFromMarkdown } from 'mdast-util-gfm'
 import { toString } from 'mdast-util-to-string'
+import { gfm } from 'micromark-extension-gfm'
 import { visit } from 'unist-util-visit'
 
 export type Heading = { id: string; text: string; tag: string }
@@ -34,8 +36,13 @@ export function getNodeText({ text, children = [] }: TextNode): string {
  */
 export function getMarkdownHeadings(markdown: string, slugger: GithubSlugger): Heading[] {
   const headings: Heading[] = []
+  // Read the same way as `MarkdownBlock` does, with tables, or the ids go to the wrong headings.
+  const tree = fromMarkdown(markdown, {
+    extensions: [gfm()],
+    mdastExtensions: [gfmFromMarkdown()],
+  })
 
-  visit(fromMarkdown(markdown), 'heading', (node) => {
+  visit(tree, 'heading', (node) => {
     const text = toString(node)
     headings.push({ id: slugger.slug(text), text, tag: `h${node.depth}` })
   })

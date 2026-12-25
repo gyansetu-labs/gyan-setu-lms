@@ -43,7 +43,8 @@ export const getResourcesByType = cache(async (subjectId: number, type: Resource
     where: { subject: { equals: subjectId }, type: { equals: type } },
     sort: ['-year', 'title'],
     pagination: false,
-    depth: 1,
+    depth: 2, // Also loads the pages linked in the caption of an image.
+    populate: { subjects: { slug: true } },
     overrideAccess: false,
   })
   return docs

@@ -33,17 +33,12 @@ type NodeTypes =
 /**
  * Finds the address of a page that is linked inside the text.
  *
- * @param args - The link from the editor. Its document must be loaded, not only its id.
- * @returns The address, such as `/about-us`.
- * @throws If the linked document is only an id.
+ * @param args - The link from the editor.
+ * @returns The address, such as `/about-us`, or the home page when the linked page is not loaded.
+ * One bad link must not stop the whole site from building.
  */
-const internalDocToHref = ({ linkNode }: { linkNode: SerializedLinkNode }) => {
-  const doc = linkNode.fields.doc as unknown as DocumentReference
-  if (typeof doc.value !== 'object') {
-    throw new Error('Expected value to be an object')
-  }
-  return getDocumentHref(doc) ?? '/'
-}
+const internalDocToHref = ({ linkNode }: { linkNode: SerializedLinkNode }) =>
+  getDocumentHref(linkNode.fields.doc as unknown as DocumentReference) ?? '/'
 
 /** An image inserted in the text, with its caption and credit line. */
 function UploadFigure({ media }: { media: MediaDoc }) {

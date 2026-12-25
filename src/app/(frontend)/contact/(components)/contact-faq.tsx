@@ -1,5 +1,6 @@
 import React from 'react'
 
+import { Reveal } from '@/components/site/reveal'
 import { SectionTitle } from '@/components/site/section-title'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
@@ -29,7 +30,7 @@ const questions = [
 export function ContactFaq() {
   return (
     <section aria-labelledby="questions-title" className="bg-muted">
-      <div className="container py-12 sm:py-24">
+      <Reveal className="container py-12 sm:py-24">
         <SectionTitle id="questions-title">FAQ</SectionTitle>
         <div className="mt-6 grid gap-4 sm:mt-10 md:grid-cols-2">
           {questions.map(({ question, answer }) => (
@@ -48,7 +49,7 @@ export function ContactFaq() {
             </Card>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   )
 }

@@ -4,7 +4,7 @@ import { getPayload } from 'payload'
 
 /**
  * Gets every redirect with the page it leads to. The list is cached, because many pages check it.
- * `revalidateRedirects` refreshes it when a redirect changes, and `revalidatePage` when a page does.
+ * `revalidateRedirects` refreshes it when a redirect changes, and `revalidateSite` when a page does.
  *
  * @returns The redirects from the admin.
  *
