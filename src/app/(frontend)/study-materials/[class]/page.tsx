@@ -8,8 +8,8 @@ import { getAllPrograms, getProgramBySlug } from '@/server/modules/programs/acti
 import { generateMeta } from '@/shared/lib/og'
 
 import { ResourceGroups } from './(components)/resource-groups'
-import { SubjectPicker } from './(components)/subject-picker'
-import { TypePicker } from './(components)/type-picker'
+import { ResourceTypeSection } from './(components)/resource-type-section'
+import { SubjectSection } from './(components)/subject-section'
 
 type Args = { params: Promise<{ class: string }> }
 
@@ -35,8 +35,6 @@ export default async function ClassStudyPage({ params }: Args) {
   const program = await getProgramBySlug((await params).class)
   if (!program) notFound()
 
-  const subjects = (program.subjects ?? []).filter((s) => typeof s === 'object')
-
   return (
     <main>
       <PageHero
@@ -46,9 +44,9 @@ export default async function ClassStudyPage({ params }: Args) {
         illustration={studentsStudying}
         alt="Two students studying with books and past papers"
       />
-      <TypePicker />
-      <SubjectPicker classSlug={program.slug} subjects={subjects} />
-      <ResourceGroups classSlug={program.slug} subjects={subjects} />
+      <ResourceTypeSection />
+      <SubjectSection program={program} />
+      <ResourceGroups program={program} />
     </main>
   )
 }

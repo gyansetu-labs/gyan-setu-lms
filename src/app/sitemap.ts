@@ -4,12 +4,13 @@ import { getAllPages } from '@/server/modules/pages/action'
 import { getAllPrograms } from '@/server/modules/programs/action'
 import { getAllResources } from '@/server/modules/resources/action'
 import { resourceTypes } from '@/shared/lib/resource-types'
+import { getSubjectPath, getSubjects } from '@/shared/lib/subject'
 
 /** The sitemap is cached and made again at most once an hour. */
 export const revalidate = 3600
 
 /** Pages in the code that are not made from the CMS. */
-const builtInPaths = ['', '/about', '/contact', '/team']
+const builtInPaths = ['', '/contact', '/team']
 
 /**
  * Makes /sitemap.xml, the list of pages for search engines: the built-in pages, the custom pages,
@@ -25,21 +26,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getAllResources(),
   ])
 
-  const programEntries = programs.flatMap(({ slug, subjects, updatedAt }) => [
-    { path: `/study-materials/${slug}`, updatedAt },
-    { path: `/${slug}`, updatedAt },
-    ...(subjects ?? []).flatMap((subject) => {
-      if (typeof subject !== 'object') return []
-      const subjectPath = `/${slug}/${subject.slug}`
+  const programEntries = programs.flatMap((program) => [
+    { path: `/study-materials/${program.slug}`, updatedAt: program.updatedAt },
+    { path: `/${program.slug}`, updatedAt: program.updatedAt },
+    ...getSubjects(program).flatMap((subject) => {
+      const subjectPath = getSubjectPath(program, subject)
       return [
         { path: subjectPath, updatedAt: subject.updatedAt },
-        ...Object.entries(resourceTypes).flatMap(([typePath, resourceType]) =>
+        ...resourceTypes.flatMap(({ type, path }) =>
           resources
-            .filter(({ subject: id, type }) => id === subject.id && type === resourceType?.type)
-            .map((resource) => ({
-              path: `${subjectPath}/${typePath}/${resource.slug}`,
-              updatedAt: resource.updatedAt,
-            })),
+            .filter((resource) => resource.subject === subject.id && resource.type === type)
+            .map(({ slug, updatedAt }) => ({ path: `${subjectPath}/${path}/${slug}`, updatedAt })),
         ),
       ]
     }),

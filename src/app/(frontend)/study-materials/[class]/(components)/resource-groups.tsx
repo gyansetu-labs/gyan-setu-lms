@@ -4,61 +4,29 @@ import React from 'react'
 
 import { SectionTitle } from '@/components/site/section-title'
 import { Item, ItemContent, ItemMedia } from '@/components/ui/item'
-import type { Subject } from '@/payload-types'
+import type { Program } from '@/payload-types'
 import { findIcon } from '@/shared/lib/find-icon'
+import { resourceTypes } from '@/shared/lib/resource-types'
+import { getSubjectPath, getSubjects } from '@/shared/lib/subject'
 import { cn } from '@/shared/lib/ui'
 
-// Shown in this order. Each id is the target of a link in type-picker.tsx.
-// The path is added to the subject page address, for example /class-10/science/syllabus.
-const resourceGroups = [
-  {
-    id: 'syllabus',
-    title: 'Syllabus',
-    description: 'Every unit and topic in each course.',
-    path: '/syllabus',
-  },
-  {
-    id: 'past-questions',
-    title: 'Past questions',
-    description: 'SEE papers from all 7 provinces. Pick a subject to see its papers.',
-    path: '/past-papers',
-  },
-  {
-    id: 'specification-grid',
-    title: 'Specification grid',
-    description: 'How many marks and which question types each chapter carries.',
-    path: '/specification-grid',
-  },
-  {
-    id: 'model-questions',
-    title: 'Model questions',
-    description: 'Practice sets in the exam format.',
-    path: '/model-questions',
-  },
-  {
-    id: 'textbook-pdf',
-    title: 'Textbook PDF',
-    description: 'The full textbook for each subject.',
-    path: '/textbook',
-  },
-]
+/** A section for each type of study material, with a link to it for every subject. */
+export function ResourceGroups({ program }: { program: Program }) {
+  const subjects = getSubjects(program)
 
-type Props = { classSlug: string; subjects: Subject[] }
-
-export function ResourceGroups({ classSlug, subjects }: Props) {
-  return resourceGroups.map(({ id, title, description, path }, index) => {
+  return resourceTypes.map(({ path, title, description }, index) => {
     // Every other section is a pale band with white cards, instead of white with pale cards.
     const tinted = index % 2 === 1
 
     return (
       <section
-        key={id}
-        id={id}
-        aria-labelledby={`${id}-title`}
+        key={path}
+        id={path}
+        aria-labelledby={`${path}-title`}
         className={cn('scroll-mt-16 lg:scroll-mt-20', tinted && 'bg-muted')}
       >
         <div className="container py-12 sm:py-20">
-          <SectionTitle id={`${id}-title`}>{title}</SectionTitle>
+          <SectionTitle id={`${path}-title`}>{title}</SectionTitle>
           <p className="mt-3 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
             {description}
           </p>
@@ -76,7 +44,7 @@ export function ResourceGroups({ classSlug, subjects }: Props) {
                       tinted ? 'bg-card' : 'bg-muted',
                     )}
                   >
-                    <Link href={`/${classSlug}/${subject.slug}${path}`}>
+                    <Link href={`${getSubjectPath(program, subject)}/${path}`}>
                       <ItemMedia className="text-primary">
                         <Icon aria-hidden stroke={1.5} className="size-8" />
                       </ItemMedia>

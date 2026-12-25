@@ -1,69 +1,70 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 
-import { EduShell, LinkList, Section } from '@/components/edu'
 import { CustomPage, generateCustomPageMetadata } from '@/components/site/custom-page'
+import { DocumentPage } from '@/components/site/document-page'
+import { LinkList } from '@/components/site/link-list'
+import { Button } from '@/components/ui/button'
 import { getCourseBySlug } from '@/server/modules/courses/action'
 import { getProgramSubject } from '@/server/modules/programs/action'
+import { generateMeta } from '@/shared/lib/og'
+import { getSubjectCrumbs, getSubjectPath } from '@/shared/lib/subject'
 
 type Args = { params: Promise<{ slug: string; subject: string; course: string }> }
 
-const loadCourse = async (programSlug: string, subjectSlug: string, courseSlug: string) => {
-  const ctx = await getProgramSubject(programSlug, subjectSlug)
-  if (!ctx) return null
-  const course = await getCourseBySlug(ctx.subject.id, courseSlug)
-  return course ? { ...ctx, course } : null
+export async function generateMetadata({ params }: Args): Promise<Metadata> {
+  const { slug, subject: subjectSlug, course: courseSlug } = await params
+  const found = await getProgramSubject(slug, subjectSlug)
+  if (!found) return generateCustomPageMetadata([slug, subjectSlug, 'courses', courseSlug])
+  const { program, subject } = found
+
+  const course = await getCourseBySlug(subject.id, courseSlug)
+  if (!course) return generateMeta(null)
+
+  return {
+    title: `${course.title}: ${program.title} ${subject.title} video course`,
+    description: course.description ?? undefined,
+  }
 }
 
+/** A video course and its lessons, or else a custom page. */
 export default async function CoursePage({ params }: Args) {
-  const { slug, subject, course: courseSlug } = await params
-  const ctx = await loadCourse(slug, subject, courseSlug)
-  if (!ctx) return <CustomPage segments={[slug, subject, 'courses', courseSlug]} />
-  const { program, course } = ctx
-  const base = `/${program.slug}/${ctx.subject.slug}`
-  const lessons = course.lessons ?? []
+  const { slug, subject: subjectSlug, course: courseSlug } = await params
+  const found = await getProgramSubject(slug, subjectSlug)
+  if (!found) return <CustomPage segments={[slug, subjectSlug, 'courses', courseSlug]} />
+  const { program, subject } = found
+
+  const course = await getCourseBySlug(subject.id, courseSlug)
+  if (!course) notFound()
+
+  const lessons = (course.lessons ?? []).map(({ title, slug }) => ({
+    label: title,
+    href: `${getSubjectPath(program, subject)}/courses/${course.slug}/${slug}`,
+  }))
 
   return (
-    <EduShell
-      crumbs={[
-        { label: program.title, href: `/${program.slug}` },
-        { label: ctx.subject.title, href: base },
-        { label: course.title },
-      ]}
+    <DocumentPage
+      crumbs={getSubjectCrumbs(program, subject)}
+      label={course.title}
       title={course.title}
     >
       {course.description && (
-        <p className="mb-6 max-w-2xl text-muted-foreground">{course.description}</p>
+        <p className="mb-8 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
+          {course.description}
+        </p>
       )}
       {lessons[0] && (
-        <Link
-          href={`${base}/courses/${course.slug}/${lessons[0].slug}`}
-          className="mb-10 inline-block rounded-md bg-primary px-5 py-2.5 text-primary-foreground"
-        >
-          Start course
-        </Link>
+        <>
+          <Button asChild size="lg" className="mb-10 h-12 px-6 text-base font-bold">
+            <Link href={lessons[0].href}>Start course</Link>
+          </Button>
+          <h2 className="mb-4 font-display text-2xl leading-tight font-bold tracking-tight text-ink sm:text-3xl">
+            Lessons
+          </h2>
+          <LinkList items={lessons} />
+        </>
       )}
-      {lessons.length > 0 && (
-        <Section title="Lessons">
-          <LinkList
-            items={lessons.map((l) => ({
-              href: `${base}/courses/${course.slug}/${l.slug}`,
-              label: l.title,
-            }))}
-          />
-        </Section>
-      )}
-    </EduShell>
+    </DocumentPage>
   )
-}
-
-export async function generateMetadata({ params }: Args): Promise<Metadata> {
-  const { slug, subject, course } = await params
-  const ctx = await loadCourse(slug, subject, course)
-  return ctx
-    ? {
-        title: `${ctx.course.title}: ${ctx.program.title} ${ctx.subject.title} video course`,
-        description: ctx.course.description ?? undefined,
-      }
-    : generateCustomPageMetadata([slug, subject, 'courses', course])
 }

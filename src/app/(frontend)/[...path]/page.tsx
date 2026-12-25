@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+
 import { CustomPage, generateCustomPageMetadata } from '@/components/site/custom-page'
 
 type Args = { params: Promise<{ path: string[] }> }
@@ -7,6 +9,6 @@ export default async function Page({ params }: Args) {
   return <CustomPage segments={(await params).path} />
 }
 
-export async function generateMetadata({ params }: Args) {
+export async function generateMetadata({ params }: Args): Promise<Metadata> {
   return generateCustomPageMetadata((await params).path)
 }

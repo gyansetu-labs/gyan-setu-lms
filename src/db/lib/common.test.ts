@@ -25,7 +25,8 @@ beforeEach(() => {
 describe('validatePath', () => {
   it.each([
     'about-us',
-    'about/history',
+    'about',
+    'team/history',
     'class-11',
     'class-10/exam-tips',
     'class-10/exam-tips/syllabus',
@@ -37,13 +38,13 @@ describe('validatePath', () => {
   })
 
   it.each([
-    'about',
     'contact',
     'team',
     'admin',
     'admin/pages',
     'api/pages',
-    'next/preview',
+    'preview',
+    'preview/exit',
     'study-materials',
     'study-materials/class-10',
     'class-10',

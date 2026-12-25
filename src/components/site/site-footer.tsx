@@ -12,7 +12,6 @@ const columns: { title: string; items: FooterItem[] }[] = [
   {
     title: 'Company',
     items: [
-      { href: '/about', label: 'About' },
       { href: '/team', label: 'Our team' },
       { href: '/contact', label: 'Contact us' },
     ],

@@ -17,7 +17,7 @@ describe('generatePreviewPath', () => {
   it('opens the preview route with the page and the secret', () => {
     const { pathname, searchParams } = read(generatePreviewPath('about-us'))
 
-    expect(pathname).toBe('/next/preview')
+    expect(pathname).toBe('/preview')
     expect(Object.fromEntries(searchParams)).toEqual({
       path: '/about-us',
       previewSecret: 'a secret & more',

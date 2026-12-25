@@ -1,15 +1,8 @@
-import {
-  IconBook2,
-  IconFileUnknown,
-  IconListCheck,
-  IconPencil,
-  IconTable,
-} from '@tabler/icons-react'
 import React from 'react'
 
 import { studyHref } from '@/components/site/data'
-import { Picker } from '@/components/site/picker'
 import { SectionTitle } from '@/components/site/section-title'
+import { ResourceTypePicker } from '@/components/site/study-pickers'
 
 export function StudyMaterials() {
   return (
@@ -19,20 +12,7 @@ export function StudyMaterials() {
         <p className="mt-3 mb-8 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
           Everything you need for Class 10 (SEE), in one place.
         </p>
-        <Picker
-          label="Study materials"
-          items={[
-            { title: 'Syllabus', icon: IconListCheck, href: `${studyHref}#syllabus` },
-            { title: 'Past questions', icon: IconFileUnknown, href: `${studyHref}#past-questions` },
-            {
-              title: 'Specification grid',
-              icon: IconTable,
-              href: `${studyHref}#specification-grid`,
-            },
-            { title: 'Model questions', icon: IconPencil, href: `${studyHref}#model-questions` },
-            { title: 'Textbook PDF', icon: IconBook2, href: `${studyHref}#textbook-pdf` },
-          ]}
-        />
+        <ResourceTypePicker label="Study materials" hrefPrefix={`${studyHref}#`} />
       </div>
     </section>
   )

@@ -1,5 +1,3 @@
-import type { PreviewSearchParams } from '@/app/(frontend)/next/preview/route'
-
 import { toPath } from './slug'
 
 /**
@@ -12,7 +10,7 @@ import { toPath } from './slug'
  * @returns The preview address, or `null` when the page has no path yet.
  *
  * @example
- * generatePreviewPath('class-10/faq') // '/next/preview?path=%2Fclass-10%2Ffaq&previewSecret=…'
+ * generatePreviewPath('class-10/faq') // '/preview?path=%2Fclass-10%2Ffaq&previewSecret=…'
  */
 export function generatePreviewPath(path?: string | null) {
   const pagePath = toPath(path ?? '')
@@ -21,7 +19,7 @@ export function generatePreviewPath(path?: string | null) {
   const params = new URLSearchParams({
     path: `/${pagePath}`,
     previewSecret: process.env.PREVIEW_SECRET || '',
-  } satisfies PreviewSearchParams)
+  })
 
-  return `/next/preview?${params}`
+  return `/preview?${params}`
 }

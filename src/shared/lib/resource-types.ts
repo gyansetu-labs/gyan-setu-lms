@@ -1,14 +1,62 @@
 import type { Resource } from '@/payload-types'
 
-type ResourceType = { type: Resource['type']; label: string }
-
-// TODO: refactor
-
-/** The address of each resource type below a subject, for example /class-10/science/past-papers. */
-export const resourceTypes: Record<string, ResourceType | undefined> = {
-  syllabus: { type: 'syllabus', label: 'Syllabus' },
-  'past-papers': { type: 'past_paper', label: 'Past papers' },
-  'specification-grid': { type: 'spec_grid', label: 'Specification grid' },
-  'model-questions': { type: 'model_questions', label: 'Model questions' },
-  textbook: { type: 'textbook', label: 'Textbook' },
+type ResourceType = {
+  type: Resource['type']
+  /** The last part of the address, for example /class-10/science/past-papers. */
+  path: string
+  /** The name in menus and section titles. */
+  title: string
+  /** The name on its own page. */
+  label: string
+  description: string
 }
+
+/** The resource types that the site shows, in the order of the menus. */
+export const resourceTypes: ResourceType[] = [
+  {
+    type: 'syllabus',
+    path: 'syllabus',
+    title: 'Syllabus',
+    label: 'Syllabus',
+    description: 'Every unit and topic in each course.',
+  },
+  {
+    type: 'past_paper',
+    path: 'past-papers',
+    title: 'Past questions',
+    label: 'Past papers',
+    description: 'SEE papers from all 7 provinces. Pick a subject to see its papers.',
+  },
+  {
+    type: 'spec_grid',
+    path: 'specification-grid',
+    title: 'Specification grid',
+    label: 'Specification grid',
+    description: 'How many marks and which question types each chapter carries.',
+  },
+  {
+    type: 'model_questions',
+    path: 'model-questions',
+    title: 'Model questions',
+    label: 'Model questions',
+    description: 'Practice sets in the exam format.',
+  },
+  {
+    type: 'textbook',
+    path: 'textbook',
+    title: 'Textbook PDF',
+    label: 'Textbook',
+    description: 'The full textbook for each subject.',
+  },
+]
+
+/**
+ * Finds a resource type by the last part of its address.
+ *
+ * @param path - The part of the address below the subject, such as `past-papers`.
+ * @returns The resource type, or `undefined` when the site has none there.
+ *
+ * @example
+ * getResourceType('past-papers')?.type // 'past_paper'
+ */
+export const getResourceType = (path: string) => resourceTypes.find((type) => type.path === path)

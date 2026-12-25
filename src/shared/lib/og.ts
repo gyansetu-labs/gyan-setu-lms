@@ -61,7 +61,7 @@ function getTitle(title?: string | null) {
  * Without a page it is only the title of the 404 page.
  *
  * @example
- * export async function generateMetadata() {
+ * export async function generateMetadata(): Promise<Metadata> {
  *   return generateMeta(await getPageByPath('about-us'))
  * }
  */

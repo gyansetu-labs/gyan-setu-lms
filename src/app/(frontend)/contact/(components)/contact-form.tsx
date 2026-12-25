@@ -30,10 +30,9 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/in
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Spinner } from '@/components/ui/spinner'
 import { Textarea } from '@/components/ui/textarea'
+import { sendInquiry } from '@/server/modules/inquiries/action'
 import { inquiryRoles, type InquiryRole } from '@/shared/lib/inquiry-roles'
 import { cn } from '@/shared/lib/ui'
-
-import { sendInquiry } from '@/server/modules/inquiries/action'
 import { type Inquiry, type InquiryInput, inquirySchema } from '@/shared/validation/inquiry-schema'
 
 const roleIcons: Record<InquiryRole, typeof IconUser> = {

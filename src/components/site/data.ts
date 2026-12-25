@@ -7,7 +7,7 @@ import {
   type TablerIcon,
 } from '@tabler/icons-react'
 
-// Institute details shown on the marketing pages (home, about, team, contact, footer).
+// Institute details shown on the marketing pages (home, team, contact, footer).
 // PLACEHOLDER: every value marked TODO is a stand-in. Replace it with real details before launch.
 
 export const institute = {

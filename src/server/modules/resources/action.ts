@@ -1,5 +1,6 @@
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
+import { cache } from 'react'
 
 import type { Resource } from '@/payload-types'
 
@@ -26,7 +27,7 @@ export async function getAllResources() {
 
 /**
  * Gets the published resources of one type in a subject, such as its past papers. The newest exam
- * year comes first.
+ * year comes first. Calls for the same subject and type during one request share the result.
  *
  * @param subjectId - The id of the subject.
  * @param type - The type of the resources, such as `past_paper`.
@@ -35,7 +36,7 @@ export async function getAllResources() {
  * @example
  * const papers = await getResourcesByType(subject.id, 'past_paper')
  */
-export async function getResourcesByType(subjectId: number, type: Resource['type']) {
+export const getResourcesByType = cache(async (subjectId: number, type: Resource['type']) => {
   const payload = await getPayload({ config: configPromise })
   const { docs } = await payload.find({
     collection: 'resources',
@@ -46,4 +47,4 @@ export async function getResourcesByType(subjectId: number, type: Resource['type
     overrideAccess: false,
   })
   return docs
-}
+})

@@ -1,17 +1,19 @@
 'use client'
 
-import { useState } from 'react'
+import { IconPlayerPlayFilled } from '@tabler/icons-react'
+import React, { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 
-// Click-to-load: shows the thumbnail and only loads YouTube's ~1 MB player when the student presses play.
-export function YouTube({ id, title }: { id: string; title: string }) {
+/** A YouTube video. The player is about 1 MB, so it loads only when someone presses play. */
+export function YouTubePlayer({ id, title }: { id: string; title: string }) {
   const [playing, setPlaying] = useState(false)
+
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-black">
       {playing ? (
         <iframe
-          className="absolute inset-0 h-full w-full"
+          className="absolute inset-0 size-full"
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
           title={title}
           allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
@@ -19,7 +21,6 @@ export function YouTube({ id, title }: { id: string; title: string }) {
         />
       ) : (
         <Button
-          type="button"
           variant="ghost"
           size={null}
           onClick={() => setPlaying(true)}
@@ -30,12 +31,10 @@ export function YouTube({ id, title }: { id: string; title: string }) {
           <img
             src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
             alt=""
-            className="h-full w-full object-cover opacity-90 group-hover:opacity-100"
+            className="size-full object-cover opacity-90 group-hover:opacity-100"
           />
-          <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-red-600 text-white shadow-lg">
-            <svg viewBox="0 0 24 24" className="ml-1 size-8 fill-current" aria-hidden>
-              <path d="M8 5v14l11-7z" />
-            </svg>
+          <span className="absolute inset-0 m-auto flex size-16 items-center justify-center rounded-full bg-red-600 text-white shadow-lg">
+            <IconPlayerPlayFilled aria-hidden className="size-8" />
           </span>
         </Button>
       )}

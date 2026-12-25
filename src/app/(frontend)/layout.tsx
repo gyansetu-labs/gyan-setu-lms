@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 
 import React from 'react'
 
-import { AdminBar } from '@/components/admin-bar'
-import { SiteFooter } from '@/components/site/SiteFooter'
+import { AdminBar } from '@/components/site/admin-bar'
+import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { Providers } from '@/providers'
 import { mergeOpenGraph } from '@/shared/lib/og'
@@ -27,16 +27,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body>
         <Providers>
-          <AdminBar
-            adminBarProps={{
-              preview: isEnabled,
-            }}
-          />
-
           <SiteHeader />
           {/* Keeps the footer down on pages with little content, and while they load. */}
           <div className="min-h-[60vh] grow">{children}</div>
           <SiteFooter />
+          <AdminBar preview={isEnabled} />
         </Providers>
       </body>
     </html>

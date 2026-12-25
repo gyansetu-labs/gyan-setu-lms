@@ -7,14 +7,14 @@ import {
 } from '@payloadcms/plugin-seo/fields'
 import { slugField, type FieldHook, type Tab, type TextFieldSingleValidation } from 'payload'
 
-import { resourceTypes } from '@/shared/lib/resource-types'
+import { getResourceType } from '@/shared/lib/resource-types'
 import { toPath, toSlug } from '@/shared/lib/slug'
 
-/** Pages in the code. Only the exact path is taken, so `about/history` is still free. */
-const takenPaths = ['about', 'contact', 'team']
+/** Pages in the code. Only the exact path is taken, so `team/history` is still free. */
+const takenPaths = ['contact', 'team']
 
 /** First parts that belong to the admin or to built-in pages, with everything below them. */
-const takenFolders = ['admin', 'api', 'next', 'study-materials']
+const takenFolders = ['admin', 'api', 'preview', 'study-materials']
 
 const takenMessage = 'The site already has a page here.'
 
@@ -57,7 +57,7 @@ export const validatePath: TextFieldSingleValidation = async (value, { event, re
   )
   if (!hasSubject) return true
 
-  const isBuiltIn = !third || third === 'courses' || Object.hasOwn(resourceTypes, third)
+  const isBuiltIn = !third || third === 'courses' || getResourceType(third) !== undefined
   return isBuiltIn ? takenMessage : true
 }
 
