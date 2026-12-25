@@ -219,7 +219,7 @@ Run `docker compose up -d --wait s3` from the repository root. This starts Seawe
 
 Payload stores uploaded files and resized images in S3 and their metadata in PostgreSQL. The server reads objects through the S3 adapter and serves them at `/api/media/file/…`. Use the same five `S3_*` variables for builds and runtime. Keep credentials in the untracked `.env` file and use separate credentials for any remote deployment.
 
-When switching an existing local database to an empty bucket, copy the original files and every generated size from `public/media/` to the bucket root with their exact filenames. The old directory is left in place. Back up both PostgreSQL and the bucket, since new uploads are stored only in S3.
+Back up both PostgreSQL and the bucket, since new uploads are stored only in S3.
 
 ### Seed
 

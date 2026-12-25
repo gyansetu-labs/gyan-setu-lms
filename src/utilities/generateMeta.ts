@@ -6,7 +6,7 @@ import { mergeOpenGraph } from './mergeOpenGraph'
 
 const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
   const path = image && typeof image === 'object' ? image.sizes?.og?.url || image.url : null
-  return new URL(path || '/website-template-OG.webp', process.env.NEXT_PUBLIC_SERVER_URL).href
+  return path ? new URL(path, process.env.NEXT_PUBLIC_SERVER_URL).href : null
 }
 
 export const generateMeta = async (args: {
