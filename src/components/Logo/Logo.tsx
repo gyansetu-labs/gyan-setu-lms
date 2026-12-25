@@ -1,4 +1,4 @@
-import { cn } from '@/utilities/ui'
+import { cn } from '@/shared/lib/ui'
 
 type LogoProps = {
   alt?: string

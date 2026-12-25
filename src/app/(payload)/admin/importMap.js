@@ -33,11 +33,9 @@ import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { FolderTableCell as FolderTableCell_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { FolderField as FolderField_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
-import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
-import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { FolderTypeField as FolderTypeField_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
-import { RowLabel as RowLabel_ec255a65fa6fa8d1faeb09cf35284224 } from '@/Header/RowLabel'
-import { RowLabel as RowLabel_1f6ff6ff633e3695d348f4f3c58f1466 } from '@/Footer/RowLabel'
+import { RowLabel as RowLabel_5b248feaf326304f4d8cfabb91279e23 } from '@/components/header/row-label'
+import { RowLabel as RowLabel_0a9d34094e7c5613f441f7a8eef6eca4 } from '@/components/footer/row-label'
 import { AdminIcon as AdminIcon_a0bd5f2fa532ef2166f77171a2b9828a } from '@/components/Logo/Logo'
 import { AdminLogo as AdminLogo_a0bd5f2fa532ef2166f77171a2b9828a } from '@/components/Logo/Logo'
 import { default as default_18b30f0b1a213628d845a8596b271e42 } from '@/components/admin/login/before-login'
@@ -81,11 +79,9 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/next/rsc#FolderTableCell": FolderTableCell_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/next/rsc#FolderField": FolderField_f9c02e79a4aed9a3924487c0cd4cafb1,
-  "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,
-  "@payloadcms/plugin-search/client#ReindexButton": ReindexButton_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/next/client#FolderTypeField": FolderTypeField_2b8867833a34864a02ddf429b0728a40,
-  "@/Header/RowLabel#RowLabel": RowLabel_ec255a65fa6fa8d1faeb09cf35284224,
-  "@/Footer/RowLabel#RowLabel": RowLabel_1f6ff6ff633e3695d348f4f3c58f1466,
+  "@/components/header/row-label#RowLabel": RowLabel_5b248feaf326304f4d8cfabb91279e23,
+  "@/components/footer/row-label#RowLabel": RowLabel_0a9d34094e7c5613f441f7a8eef6eca4,
   "@/components/Logo/Logo#AdminIcon": AdminIcon_a0bd5f2fa532ef2166f77171a2b9828a,
   "@/components/Logo/Logo#AdminLogo": AdminLogo_a0bd5f2fa532ef2166f77171a2b9828a,
   "@/components/admin/login/before-login#default": default_18b30f0b1a213628d845a8596b271e42,

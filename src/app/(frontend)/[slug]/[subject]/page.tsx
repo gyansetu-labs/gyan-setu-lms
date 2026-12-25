@@ -6,18 +6,18 @@ import {
   IconTable,
 } from '@tabler/icons-react'
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
 
+import { CustomPage, generateCustomPageMetadata } from '@/components/site/custom-page'
 import { DocumentHero } from '@/components/site/document-hero'
 import { Picker } from '@/components/site/picker'
-import { getProgramSubject } from '@/utilities/eduQueries'
+import { getProgramSubject } from '@/server/modules/programs/action'
 
 type Args = { params: Promise<{ slug: string; subject: string }> }
 
 export default async function SubjectPage({ params }: Args) {
   const { slug, subject: subjectSlug } = await params
   const ctx = await getProgramSubject(slug, subjectSlug)
-  if (!ctx) notFound()
+  if (!ctx) return <CustomPage segments={[slug, subjectSlug]} />
   const { program, subject } = ctx
   const base = `/${program.slug}/${subject.slug}`
 
@@ -53,5 +53,7 @@ export default async function SubjectPage({ params }: Args) {
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { slug, subject } = await params
   const ctx = await getProgramSubject(slug, subject)
-  return ctx ? { title: `${ctx.program.title} ${ctx.subject.title} study materials` } : {}
+  return ctx
+    ? { title: `${ctx.program.title} ${ctx.subject.title} study materials` }
+    : generateCustomPageMetadata([slug, subject])
 }

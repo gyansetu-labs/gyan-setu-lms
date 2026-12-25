@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound, redirect } from 'next/navigation'
+import { redirect } from 'next/navigation'
 
+import { CustomPage, generateCustomPageMetadata } from '@/components/site/custom-page'
 import { DocumentHero } from '@/components/site/document-hero'
-import { getProgramSubject, getResources } from '@/utilities/eduQueries'
-import { resourceTypes } from '@/utilities/resourceTypes'
+import { getProgramSubject } from '@/server/modules/programs/action'
+import { getResourcesByType } from '@/server/modules/resources/action'
+import { resourceTypes } from '@/shared/lib/resource-types'
 
 type Args = { params: Promise<{ slug: string; subject: string; doc: string }> }
 
@@ -13,14 +15,11 @@ export default async function ResourceTypePage({ params }: Args) {
   const { slug, subject: subjectSlug, doc } = await params
   const resourceType = resourceTypes[doc]
   const ctx = await getProgramSubject(slug, subjectSlug)
-  if (!resourceType || !ctx) notFound()
+  if (!resourceType || !ctx) return <CustomPage segments={[slug, subjectSlug, doc]} />
   const { program, subject } = ctx
   const base = `/${program.slug}/${subject.slug}`
 
-  const resources = await getResources(
-    { subject: { equals: subject.id }, type: { equals: resourceType.type } },
-    ['-year', 'title'],
-  )
+  const resources = await getResourcesByType(subject.id, resourceType.type)
   if (resources.length === 1) redirect(`${base}/${doc}/${encodeURIComponent(resources[0]!.slug)}`)
 
   return (
@@ -61,5 +60,5 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const resourceType = resourceTypes[doc]
   return ctx && resourceType
     ? { title: `${ctx.program.title} ${ctx.subject.title} ${resourceType.label}` }
-    : {}
+    : generateCustomPageMetadata([slug, subject, doc])
 }

@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import {
   IconBuildingCommunity,
   IconChalkboardTeacher,
+  IconDots,
   IconPhone,
   IconSchool,
   IconSend,
@@ -29,21 +30,19 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/in
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Spinner } from '@/components/ui/spinner'
 import { Textarea } from '@/components/ui/textarea'
-import { cn } from '@/utilities/ui'
+import { inquiryRoles, type InquiryRole } from '@/shared/lib/inquiry-roles'
+import { cn } from '@/shared/lib/ui'
 
-import { sendInquiry } from '@/app/(frontend)/contact/actions'
-import {
-  type Inquiry,
-  type InquiryInput,
-  inquirySchema,
-} from '@/app/(frontend)/contact/inquiry-schema'
+import { sendInquiry } from '@/server/modules/inquiries/action'
+import { type Inquiry, type InquiryInput, inquirySchema } from '@/shared/validation/inquiry-schema'
 
-const roles = [
-  { value: 'student', label: 'Student', icon: IconSchool },
-  { value: 'parent', label: 'Parent', icon: IconUsersGroup },
-  { value: 'school', label: 'School', icon: IconBuildingCommunity },
-  { value: 'teacher', label: 'Teacher', icon: IconChalkboardTeacher },
-] as const
+const roleIcons: Record<InquiryRole, typeof IconUser> = {
+  student: IconSchool,
+  parent: IconUsersGroup,
+  school: IconBuildingCommunity,
+  teacher: IconChalkboardTeacher,
+  other: IconDots,
+}
 
 export function ContactForm() {
   const {
@@ -103,29 +102,32 @@ export function ContactForm() {
             onBlur={role.onBlur}
             aria-labelledby="role-label"
             aria-describedby={errors.role ? 'role-error' : undefined}
-            className="grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4"
+            className="grid-cols-2 gap-3 sm:grid-cols-5 lg:grid-cols-2 xl:grid-cols-5"
           >
-            {roles.map(({ value, label, icon: Icon }, index) => (
-              <FieldLabel
-                key={value}
-                htmlFor={value}
-                className="relative min-h-22 w-full cursor-pointer flex-col justify-center gap-1 rounded-2xl border bg-background text-base transition-colors hover:border-primary has-focus-visible:ring-3 has-focus-visible:ring-ring/30 has-aria-invalid:border-destructive has-data-checked:border-primary has-data-checked:bg-primary has-data-checked:text-primary-foreground"
-              >
-                <Icon
-                  aria-hidden
-                  stroke={1.5}
-                  className="size-8 text-primary group-has-data-checked/field-label:text-primary-foreground"
-                />
-                {label}
-                <RadioGroupItem
-                  ref={index === 0 ? role.ref : undefined}
-                  id={value}
-                  value={value}
-                  aria-invalid={!!errors.role}
-                  className="absolute sr-only"
-                />
-              </FieldLabel>
-            ))}
+            {inquiryRoles.map(({ value, label }, index) => {
+              const Icon = roleIcons[value]
+              return (
+                <FieldLabel
+                  key={value}
+                  htmlFor={value}
+                  className="relative min-h-22 w-full last:col-span-2 sm:last:col-span-1 lg:last:col-span-2 xl:last:col-span-1 cursor-pointer flex-col justify-center gap-1 rounded-2xl border bg-background text-base transition-colors hover:border-primary has-focus-visible:ring-3 has-focus-visible:ring-ring/30 has-aria-invalid:border-destructive has-data-checked:border-primary has-data-checked:bg-primary has-data-checked:text-primary-foreground"
+                >
+                  <Icon
+                    aria-hidden
+                    stroke={1.5}
+                    className="size-8 text-primary group-has-data-checked/field-label:text-primary-foreground"
+                  />
+                  {label}
+                  <RadioGroupItem
+                    ref={index === 0 ? role.ref : undefined}
+                    id={value}
+                    value={value}
+                    aria-invalid={!!errors.role}
+                    className="absolute sr-only"
+                  />
+                </FieldLabel>
+              )
+            })}
           </RadioGroup>
           <FieldError id="role-error" errors={[errors.role]} />
         </FieldSet>
@@ -145,7 +147,7 @@ export function ContactForm() {
                 autoComplete="name"
                 autoCapitalize="words"
                 enterKeyHint="next"
-                maxLength={100}
+                maxLength={120}
                 placeholder="Full name"
                 className="h-full pr-4 md:text-base"
                 aria-invalid={!!errors.name}

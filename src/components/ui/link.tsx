@@ -1,7 +1,7 @@
 import NextLink from 'next/link'
 import type { ComponentProps } from 'react'
 
-import { cn } from '@/utilities/ui'
+import { cn } from '@/shared/lib/ui'
 
 export function Link({ className, ...props }: ComponentProps<typeof NextLink>) {
   return (

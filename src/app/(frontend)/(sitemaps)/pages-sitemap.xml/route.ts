@@ -1,62 +1,26 @@
 import { getServerSideSitemap } from 'next-sitemap'
-import { getPayload } from 'payload'
-import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
 
 import { studyHref } from '@/components/site/data'
+import { getAllPages } from '@/server/modules/pages/action'
 
-const getPagesSitemap = unstable_cache(
+/** The addresses in the sitemap. The list is cached until a page changes. */
+const getSitemap = unstable_cache(
   async () => {
-    const payload = await getPayload({ config })
-
-    const results = await payload.find({
-      collection: 'pages',
-      overrideAccess: false,
-      draft: false,
-      depth: 0,
-      limit: 1000,
-      pagination: false,
-      where: {
-        _status: {
-          equals: 'published',
-        },
-      },
-      select: {
-        slug: true,
-        updatedAt: true,
-      },
-    })
-
-    const dateFallback = new Date().toISOString()
-
-    const defaultSitemap = [
-      {
-        loc: `${process.env.NEXT_PUBLIC_SERVER_URL}${studyHref}`,
-        lastmod: dateFallback,
-      },
-    ]
-
-    const sitemap = results.docs
-      ? results.docs
-          .filter((page) => Boolean(page?.slug))
-          .map((page) => {
-            return {
-              loc: `${process.env.NEXT_PUBLIC_SERVER_URL}/${page.slug === 'home' ? '' : page.slug}`,
-              lastmod: page.updatedAt || dateFallback,
-            }
-          })
-      : []
-
-    return [...defaultSitemap, ...sitemap]
+    const pages = await getAllPages()
+    return [
+      { path: studyHref, updatedAt: new Date().toISOString() },
+      ...pages.map(({ path, updatedAt }) => ({ path: `/${path}`, updatedAt })),
+    ].map(({ path, updatedAt }) => ({
+      loc: `${process.env.NEXT_PUBLIC_SERVER_URL}${path}`,
+      lastmod: updatedAt,
+    }))
   },
-  ['pages-sitemap', process.env.NEXT_PUBLIC_SERVER_URL],
-  {
-    tags: ['pages-sitemap'],
-  },
+  ['pages-sitemap', process.env.NEXT_PUBLIC_SERVER_URL ?? ''],
+  { tags: ['pages-sitemap'] },
 )
 
+/** Shows the study materials page and every published custom page to search engines. */
 export async function GET() {
-  const sitemap = await getPagesSitemap()
-
-  return getServerSideSitemap(sitemap)
+  return getServerSideSitemap(await getSitemap())
 }

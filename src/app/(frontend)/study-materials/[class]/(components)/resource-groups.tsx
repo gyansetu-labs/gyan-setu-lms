@@ -5,8 +5,8 @@ import React from 'react'
 import { SectionTitle } from '@/components/site/section-title'
 import { Item, ItemContent, ItemMedia } from '@/components/ui/item'
 import type { Subject } from '@/payload-types'
-import { findIcon } from '@/utilities/findIcon'
-import { cn } from '@/utilities/ui'
+import { findIcon } from '@/shared/lib/find-icon'
+import { cn } from '@/shared/lib/ui'
 
 // Shown in this order. Each id is the target of a link in type-picker.tsx.
 // The path is added to the subject page address, for example /class-10/science/syllabus.

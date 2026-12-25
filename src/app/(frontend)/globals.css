@@ -277,20 +277,11 @@
   }
 }
 
-html {
-  opacity: 0;
-}
-
 /* In-page links glide to their section, unless the visitor asked for less motion. */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
-}
-
-html[data-theme='dark'],
-html[data-theme='light'] {
-  opacity: initial;
 }
 
 /* Marketing pages: the copybook page. */

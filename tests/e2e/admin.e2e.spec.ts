@@ -1,6 +1,6 @@
 import { test, expect, Page } from '@playwright/test'
 import { getPayload } from 'payload'
-import config from '../../src/payload.config.js'
+import config from '../../src/shared/payload/payload.config.js'
 import { login } from '../helpers/login'
 import { seedTestUser, cleanupTestUser, testUser } from '../helpers/seedUser'
 
@@ -39,6 +39,15 @@ test.describe('Admin Panel', () => {
     await expect(page).toHaveURL(/\/admin\/collections\/pages\/[a-zA-Z0-9-_]+/)
     const editViewArtifact = page.locator('input[name="title"]')
     await expect(editViewArtifact).toBeVisible()
+
+    // Opening the create view saves an empty draft, so remove it again.
+    await expect(page).toHaveURL(/\/admin\/collections\/pages\/\d+$/)
+    const payload = await getPayload({ config })
+    await payload.delete({
+      collection: 'pages',
+      id: page.url().split('/').pop()!,
+      context: { disableRevalidate: true },
+    })
   })
 
   test('inquiries open on New and only the status can be changed', async () => {

@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { cn } from '@/utilities/ui'
+import { cn } from '@/shared/lib/ui'
 
 type Props = { id: string; className?: string; children: React.ReactNode }
 

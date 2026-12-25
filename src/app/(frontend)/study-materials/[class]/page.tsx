@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 
 import studentsStudying from '@/assets/illustrations/students-studying.svg'
 import { PageHero } from '@/components/site/page-hero'
-import { getProgram, getProgramSlugs } from '@/utilities/eduQueries'
+import { getProgramBySlug, getProgramSlugs } from '@/server/modules/programs/action'
 
 import { ResourceGroups } from './(components)/resource-groups'
 import { SubjectPicker } from './(components)/subject-picker'
@@ -21,7 +21,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
-  const program = await getProgram((await params).class)
+  const program = await getProgramBySlug((await params).class)
   if (!program) return {}
 
   return {
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
 }
 
 export default async function ClassStudyPage({ params }: Args) {
-  const program = await getProgram((await params).class)
+  const program = await getProgramBySlug((await params).class)
   if (!program) notFound()
 
   const subjects = (program.subjects ?? []).filter((s) => typeof s === 'object')

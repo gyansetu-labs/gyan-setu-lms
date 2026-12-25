@@ -3,7 +3,7 @@ import React from 'react'
 
 import teamMemberPlaceholder from '@/assets/illustrations/team-member-placeholder.svg'
 import type { TeamMember } from '@/payload-types'
-import { getMediaUrl } from '@/utilities/getMediaUrl'
+import { getMediaUrl } from '@/shared/lib/get-media-url'
 
 export function TeamMemberItem({ member }: { member: TeamMember }) {
   const photo = typeof member.photo === 'object' ? member.photo : null

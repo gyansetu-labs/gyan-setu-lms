@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { Logo } from '@/components/Logo/Logo'
-import { cn } from '@/utilities/ui'
+import { cn } from '@/shared/lib/ui'
 
 /** The logo mark with "GyanSetu" over a smaller "Labs", for the header. */
 export function Wordmark({ className }: { className?: string }) {

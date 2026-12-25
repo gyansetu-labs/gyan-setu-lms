@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import React from 'react'
 
 import { FollowUs } from '@/components/site/follow-us'
-// import { getProgram } from '@/utilities/eduQueries'
+// import { getProgramBySlug } from '@/server/modules/programs/action'
 
 import { BridgeBanner } from './(components)/bridge-banner'
 // import { Courses } from './(components)/courses'
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 }
 
 export default async function HomePage() {
-  // const program = await getProgram('class-10')
+  // const program = await getProgramBySlug('class-10')
 
   return (
     <main>

@@ -6,8 +6,8 @@ import { SectionTitle } from '@/components/site/section-title'
 import { Badge } from '@/components/ui/badge'
 import { Item, ItemContent, ItemMedia } from '@/components/ui/item'
 import type { Program } from '@/payload-types'
-import { findIcon } from '@/utilities/findIcon'
-import { cn } from '@/utilities/ui'
+import { findIcon } from '@/shared/lib/find-icon'
+import { cn } from '@/shared/lib/ui'
 
 export function Courses({ program }: { program: Program }) {
   const subjects = (program.subjects ?? []).filter((s) => typeof s === 'object')

@@ -1,6 +1,6 @@
 'use client'
 
-import { useTheme } from '@/providers/Theme'
+import { useTheme } from 'next-themes'
 import { Toaster as Sonner, type ToasterProps } from 'sonner'
 import {
   CircleCheckIcon,
@@ -11,11 +11,11 @@ import {
 } from 'lucide-react'
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme } = useTheme()
+  const { theme = 'system', forcedTheme } = useTheme()
 
   return (
     <Sonner
-      theme={theme ?? 'system'}
+      theme={(forcedTheme ?? theme) as ToasterProps['theme']}
       className="toaster group font-sans!"
       icons={{
         success: <CircleCheckIcon className="size-4" />,

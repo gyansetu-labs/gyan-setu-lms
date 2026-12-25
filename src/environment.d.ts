@@ -1,9 +1,28 @@
+// Every variable in .env.example is listed here. Add new ones to both files.
 declare global {
   namespace NodeJS {
     interface ProcessEnv {
-      PAYLOAD_SECRET: string
+      /** PostgreSQL connection string. */
       DATABASE_URL: string
+
+      /** S3 storage for files uploaded in the admin. */
+      S3_ENDPOINT: string
+      S3_REGION: string
+      S3_BUCKET: string
+      S3_ACCESS_KEY_ID: string
+      S3_SECRET_ACCESS_KEY: string
+
+      /** Used to encrypt JWT tokens. */
+      PAYLOAD_SECRET: string
+
+      /** Public site URL without a trailing slash. */
       NEXT_PUBLIC_SERVER_URL: string
+
+      /** Used to validate preview requests. */
+      PREVIEW_SECRET: string
+
+      /** Set by CI services, not in .env files. */
+      CI?: string
     }
   }
 }

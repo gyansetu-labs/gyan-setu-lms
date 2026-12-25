@@ -2,13 +2,11 @@ import type { Metadata } from 'next'
 
 import React from 'react'
 
-import { AdminBar } from '@/components/AdminBar'
+import { AdminBar } from '@/components/admin-bar'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { Providers } from '@/providers'
-import { InitTheme } from '@/providers/Theme/InitTheme'
-import { forcedTheme } from '@/providers/Theme/shared'
-import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
+import { mergeOpenGraph } from '@/shared/lib/og'
 import { draftMode } from 'next/headers'
 
 import { fontVariables } from './fonts'
@@ -21,12 +19,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html
       className={fontVariables}
       data-scroll-behavior="smooth"
-      data-theme={forcedTheme ?? undefined}
       lang="en"
       suppressHydrationWarning
     >
       <head>
-        {!forcedTheme && <InitTheme />}
         <link href="/favicon.ico" rel="icon" sizes="any" />
       </head>
       <body>

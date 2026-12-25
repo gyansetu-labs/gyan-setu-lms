@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { Item, ItemMedia } from '@/components/ui/item'
-import { cn } from '@/utilities/ui'
+import { cn } from '@/shared/lib/ui'
 
 import { socials } from './data'
 import { SectionTitle } from './section-title'

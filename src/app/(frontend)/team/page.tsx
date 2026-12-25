@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import React from 'react'
 
-import { getTeamMembers } from '@/utilities/eduQueries'
+import { getTeamMembers } from '@/server/modules/team-members/action'
 
 import { TeamGroup } from './(components)/team-group'
 import { TeamHero } from './(components)/team-hero'

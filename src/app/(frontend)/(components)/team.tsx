@@ -4,7 +4,7 @@ import React from 'react'
 import { SectionTitle } from '@/components/site/section-title'
 import { TeamMemberItem } from '@/components/site/team-member-item'
 import { Button } from '@/components/ui/button'
-import { getTeamMembers } from '@/utilities/eduQueries'
+import { getTeamMembers } from '@/server/modules/team-members/action'
 
 export async function Team() {
   const members = await getTeamMembers(4)

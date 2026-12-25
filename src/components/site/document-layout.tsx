@@ -2,7 +2,7 @@ import React from 'react'
 
 import { DocumentHero, type Crumb } from '@/components/site/document-hero'
 import { PdfViewer } from '@/components/site/pdf-viewer'
-import RichText from '@/components/RichText'
+import RichText from '@/components/rich-text'
 import {
   Accordion,
   AccordionContent,
@@ -11,8 +11,8 @@ import {
 } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import type { Resource } from '@/payload-types'
-import { getHeadings, type Heading } from '@/utilities/getHeadings'
-import { cn } from '@/utilities/ui'
+import { getHeadings, type Heading } from '@/shared/lib-dom/md'
+import { cn } from '@/shared/lib/ui'
 
 type Props = {
   /** Links to the pages above this one. */

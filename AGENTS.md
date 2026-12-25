@@ -26,9 +26,14 @@
 - Use Payload's built-in UI by default. Only add shadcn/ui or customize an admin control when the user explicitly requests it.
 - Keep public theme styles scoped to the frontend. Preserve existing admin customizations unless the user asks to change them.
 
+## Search (planned)
+
+- The website will get a search feature later. An unused version for posts was removed in December 2026. Start from it instead of from scratch: Payload's `@payloadcms/plugin-search`, together with the old `src/search/beforeSync.ts` and `src/search/fieldOverrides.ts`. Plugins are now set up in `src/shared/payload/plugins.ts`.
+- See the old code with `git show 2fe05bd:src/search/beforeSync.ts` and `git show 2fe05bd:src/plugins/index.ts`. Use it for study materials and subjects instead of posts, and create a new migration for its tables.
+
 ## Database migrations
 
-- After changing a collection, global, block or field, run `pnpm payload migrate:create <name>` and commit the new files in `src/migrations` with the change. Vercel runs pending migrations on every deploy through the `vercel-build` script.
+- After changing a collection, global, block or field, run `pnpm payload migrate:create <name>` and commit the new files in `src/db/migrations` with the change. Vercel runs pending migrations on every deploy through the `vercel-build` script.
 - Review the generated SQL before committing, especially when it drops or renames columns, because it runs on the live database.
 - Never run `payload migrate` against the local database. It is kept in sync automatically in development.
 

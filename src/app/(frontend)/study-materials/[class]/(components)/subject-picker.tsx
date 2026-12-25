@@ -4,7 +4,7 @@ import React from 'react'
 import { Picker } from '@/components/site/picker'
 import { SectionTitle } from '@/components/site/section-title'
 import type { Subject } from '@/payload-types'
-import { findIcon } from '@/utilities/findIcon'
+import { findIcon } from '@/shared/lib/find-icon'
 
 type Props = { classSlug: string; subjects: Subject[] }
 
