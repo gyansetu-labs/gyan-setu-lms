@@ -5,13 +5,11 @@ import { revalidatePath, revalidateTag } from 'next/cache'
 import type { Page } from '@/payload-types'
 
 /**
- * Refreshes everything on the site that shows a page or its path: the custom pages, the sitemap and
- * the redirects. All custom pages are refreshed, because the old path of a page is not known once a
+ * Refreshes everything on the site that shows a page or its path: the custom pages and the redirects. All custom pages are refreshed, because the old path of a page is not known once a
  * draft with a new path was saved, and other pages may link to it.
  */
 function refreshPages() {
   revalidatePath('/(frontend)/[slug]', 'page')
-  revalidateTag('pages-sitemap', 'max')
   revalidateTag('redirects', 'max')
 }
 

@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 
 import studentsStudying from '@/assets/illustrations/students-studying.svg'
 import { PageHero } from '@/components/site/page-hero'
-import { getProgramBySlug, getProgramSlugs } from '@/server/modules/programs/action'
+import { getAllPrograms, getProgramBySlug } from '@/server/modules/programs/action'
 
 import { ResourceGroups } from './(components)/resource-groups'
 import { SubjectPicker } from './(components)/subject-picker'
@@ -16,8 +16,8 @@ export const revalidate = 600
 
 // Every class in the CMS is built ahead of time. One added later is built on its first visit.
 export async function generateStaticParams() {
-  const slugs = await getProgramSlugs()
-  return slugs.map((slug) => ({ class: slug }))
+  const programs = await getAllPrograms()
+  return programs.map(({ slug }) => ({ class: slug }))
 }
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {

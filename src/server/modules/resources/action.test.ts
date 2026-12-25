@@ -1,10 +1,28 @@
-import { expect, it, vi } from 'vitest'
+import { beforeEach, expect, it, vi } from 'vitest'
 
-import { getResourcesByType } from './action'
+import { getAllResources, getResourcesByType } from './action'
 
 const find = vi.hoisted(() => vi.fn())
 vi.mock('@payload-config', () => ({ default: {} }))
 vi.mock('payload', () => ({ getPayload: async () => ({ find }) }))
+
+beforeEach(() => {
+  find.mockReset()
+})
+
+it('gets every published resource without its content', async () => {
+  const resources = [{ id: 1, slug: 'see-2081' }]
+  find.mockResolvedValue({ docs: resources })
+
+  expect(await getAllResources()).toBe(resources)
+  const [options] = find.mock.calls[0]!
+  expect(options).toMatchObject({
+    collection: 'resources',
+    pagination: false,
+    overrideAccess: false,
+  })
+  expect(options.select).not.toHaveProperty('content')
+})
 
 it('gets the published resources of the type, newest exam year first', async () => {
   const papers = [{ id: 1, year: 2081 }]

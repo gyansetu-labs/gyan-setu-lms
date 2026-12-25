@@ -36,13 +36,10 @@ describe.each([
   ['revalidatePage', save],
   ['revalidateDelete', remove],
 ])('%s', (_name, run: (request?: Request) => unknown) => {
-  it('refreshes the custom pages, the sitemap and the redirects', () => {
+  it('refreshes the custom pages and the redirects', () => {
     expect(run()).toBe(page)
     expect(revalidatePath).toHaveBeenCalledExactlyOnceWith('/(frontend)/[slug]', 'page')
-    expect(vi.mocked(revalidateTag).mock.calls).toEqual([
-      ['pages-sitemap', 'max'],
-      ['redirects', 'max'],
-    ])
+    expect(vi.mocked(revalidateTag).mock.calls).toEqual([['redirects', 'max']])
   })
 
   it('does nothing when the refresh is turned off', () => {

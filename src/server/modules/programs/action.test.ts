@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { getProgramBySlug, getProgramSlugs, getProgramSubject } from './action'
+import { getAllPrograms, getProgramBySlug, getProgramSubject } from './action'
 
 const find = vi.hoisted(() => vi.fn())
 vi.mock('@payload-config', () => ({ default: {} }))
@@ -13,9 +13,12 @@ beforeEach(() => {
   find.mockReset().mockResolvedValue({ docs: [program] })
 })
 
-describe('getProgramSlugs', () => {
-  it('gets the slug of every program', async () => {
-    expect(await getProgramSlugs()).toEqual(['class-10'])
+describe('getAllPrograms', () => {
+  it('gets every program with its subjects', async () => {
+    expect(await getAllPrograms()).toEqual([program])
+    expect(find).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ collection: 'programs', pagination: false, depth: 1 }),
+    )
   })
 })
 

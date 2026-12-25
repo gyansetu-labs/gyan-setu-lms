@@ -4,6 +4,27 @@ import { getPayload } from 'payload'
 import type { Resource } from '@/payload-types'
 
 /**
+ * Gets the address details and the last change of every published resource, for lists such as the
+ * sitemap.
+ *
+ * @returns The resources, without their content. The subject is only its id.
+ *
+ * @example
+ * const resources = await getAllResources() // [{ slug: 'see-2081', type: 'past_paper', … }]
+ */
+export async function getAllResources() {
+  const payload = await getPayload({ config: configPromise })
+  const { docs } = await payload.find({
+    collection: 'resources',
+    select: { slug: true, type: true, subject: true, updatedAt: true },
+    pagination: false,
+    depth: 0,
+    overrideAccess: false,
+  })
+  return docs
+}
+
+/**
  * Gets the published resources of one type in a subject, such as its past papers. The newest exam
  * year comes first.
  *

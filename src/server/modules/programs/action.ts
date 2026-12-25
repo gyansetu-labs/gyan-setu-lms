@@ -5,23 +5,22 @@ import { cache } from 'react'
 import type { Subject } from '@/payload-types'
 
 /**
- * Gets the slug of every program.
+ * Gets every program with its subjects.
  *
- * @returns The slugs, such as `['class-10']`.
+ * @returns The programs.
  *
  * @example
- * const slugs = await getProgramSlugs()
+ * const programs = await getAllPrograms() // [{ slug: 'class-10', subjects: […], … }]
  */
-export async function getProgramSlugs() {
+export async function getAllPrograms() {
   const payload = await getPayload({ config: configPromise })
   const { docs } = await payload.find({
     collection: 'programs',
-    select: { slug: true },
     pagination: false,
-    depth: 0,
+    depth: 1,
     overrideAccess: false,
   })
-  return docs.map(({ slug }) => slug)
+  return docs
 }
 
 /**
