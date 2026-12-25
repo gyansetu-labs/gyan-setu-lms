@@ -14,6 +14,8 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
 } from '@/components/ui/navigation-menu'
+import { useHideOnScroll } from '@/shared/hooks/use-hide-on-scroll'
+import { cn } from '@/shared/lib/ui'
 
 import { institute, nav, studyHref } from './data'
 import { Wordmark } from './wordmark'
@@ -29,6 +31,7 @@ export function SiteHeader() {
 
 function HeaderBar({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false)
+  const hidden = useHideOnScroll()
 
   // The most specific match wins, so only one link is ever marked.
   const active = nav
@@ -39,7 +42,13 @@ function HeaderBar({ pathname }: { pathname: string }) {
 
   return (
     <Collapsible open={open} onOpenChange={setOpen} asChild>
-      <header className="sticky top-0 z-30 border-b border-border bg-background">
+      <header
+        className={cn(
+          'sticky top-0 z-30 border-b border-border bg-background transition-transform duration-300 ease-enter motion-reduce:transition-none',
+          // Moving to a link inside it with the keyboard brings it back.
+          hidden && !open && 'not-has-focus-visible:-translate-y-full',
+        )}
+      >
         <div className="container flex h-16 items-center justify-between gap-4 lg:h-20">
           <Link
             href="/"
