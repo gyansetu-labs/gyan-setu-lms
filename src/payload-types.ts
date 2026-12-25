@@ -262,7 +262,12 @@ export interface Chapter {
 export interface Resource {
   id: number;
   title: string;
-  type: 'notes' | 'questions' | 'syllabus' | 'spec_grid' | 'past_paper' | 'textbook' | 'model_questions' | 'raw';
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  type: 'notes' | 'questions' | 'syllabus' | 'spec_grid' | 'past_paper' | 'textbook' | 'model_questions';
   subject: number | Subject;
   chapter?: (number | null) | Chapter;
   /**
@@ -285,7 +290,7 @@ export interface Resource {
     [k: string]: unknown;
   } | null;
   /**
-   * Optional PDF download. Write the main content above so it is readable on phones and searchable.
+   * Optional PDF, shown on the page with a download button. Write the main content above so it is readable on phones and searchable.
    */
   file?: (number | null) | Media;
   updatedAt: string;
@@ -1344,6 +1349,8 @@ export interface ChaptersSelect<T extends boolean = true> {
  */
 export interface ResourcesSelect<T extends boolean = true> {
   title?: T;
+  generateSlug?: T;
+  slug?: T;
   type?: T;
   subject?: T;
   chapter?: T;
@@ -2124,6 +2131,19 @@ export interface TaskSchedulePublish {
     } | null;
   };
   output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MarkdownBlock".
+ */
+export interface MarkdownBlock {
+  /**
+   * Paste or write Markdown. Headings, lists, tables and links all work. Show a PDF with ![Title](/api/media/file/name.pdf).
+   */
+  markdown: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'markdown';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

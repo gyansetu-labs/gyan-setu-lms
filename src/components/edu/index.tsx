@@ -1,10 +1,6 @@
 import Link from 'next/link'
 import React from 'react'
 
-import { Button } from '@/components/ui/button'
-import RichText from '@/components/RichText'
-import type { Resource } from '@/payload-types'
-
 export type Crumb = { label: string; href?: string }
 
 export function EduShell({ crumbs, title, children }: { crumbs: Crumb[]; title: string; children: React.ReactNode }) {
@@ -47,24 +43,5 @@ export function LinkList({ items }: { items: { href: string; label: string; meta
         </li>
       ))}
     </ul>
-  )
-}
-
-export function ResourceBody({ resources }: { resources: Resource[] }) {
-  if (!resources.length) return <p className="text-muted-foreground">Nothing published here yet.</p>
-  return (
-    <div className="space-y-12">
-      {resources.map((r) => (
-        <article key={r.id}>
-          {resources.length > 1 && <h2 className="mb-4 font-display text-2xl font-bold text-ink">{r.title}</h2>}
-          {r.content && <RichText data={r.content} enableGutter={false} className="mx-0" />}
-          {typeof r.file === 'object' && r.file?.url && (
-            <Button asChild variant="outline" className="mt-6">
-              <a href={r.file.url} download>Download PDF</a>
-            </Button>
-          )}
-        </article>
-      ))}
-    </div>
   )
 }

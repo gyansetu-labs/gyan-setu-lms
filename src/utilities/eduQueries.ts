@@ -36,7 +36,7 @@ export const getProgramSubject = cache(async (programSlug: string, subjectSlug: 
 })
 
 // overrideAccess: false applies the read access rule, so visitors only ever see published versions.
-export const getResources = async (where: Where, sort = 'title') => {
+export const getResources = async (where: Where, sort: string | string[] = 'title') => {
   const { docs } = await (await payload()).find({
     collection: 'resources',
     where,

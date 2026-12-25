@@ -3,6 +3,7 @@
 import config from '@payload-config'
 import { convertMarkdownToLexical, editorConfigFactory } from '@payloadcms/richtext-lexical'
 import fs from 'fs'
+import { slug } from 'github-slugger'
 import path from 'path'
 import { getPayload, type Where } from 'payload'
 
@@ -115,9 +116,9 @@ for (const ch of stale.docs) {
   payload.logger.info(`Removed old chapter: ${ch.title}`)
 }
 
-const upsertResource = async (where: Where, data: Omit<Resource, 'id' | 'createdAt' | 'updatedAt'>) => {
+const upsertResource = async (where: Where, data: Omit<Resource, 'id' | 'slug' | 'createdAt' | 'updatedAt'>) => {
   const found = (await payload.find({ collection: 'resources', where, limit: 1, draft: true })).docs[0]
-  const full = { ...data, _status: 'published' as const }
+  const full = { ...data, slug: slug(data.title), _status: 'published' as const }
   if (found) await payload.update({ collection: 'resources', id: found.id, data: full })
   else await payload.create({ collection: 'resources', data: full })
 }

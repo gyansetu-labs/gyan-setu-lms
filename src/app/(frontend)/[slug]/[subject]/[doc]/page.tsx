@@ -1,40 +1,65 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import Link from 'next/link'
+import { notFound, redirect } from 'next/navigation'
 
-import { EduShell, ResourceBody } from '@/components/edu'
+import { DocumentHero } from '@/components/site/document-hero'
 import { getProgramSubject, getResources } from '@/utilities/eduQueries'
-
-// Subject-level documents. Static siblings (courses/, past-papers/, raw/) take precedence over this segment.
-const DOCS = {
-  syllabus: { type: 'syllabus', label: 'Syllabus' },
-  'specification-grid': { type: 'spec_grid', label: 'Specification grid' },
-  textbook: { type: 'textbook', label: 'Textbook' },
-  'model-questions': { type: 'model_questions', label: 'Model questions' },
-} as const
+import { resourceTypes } from '@/utilities/resourceTypes'
 
 type Args = { params: Promise<{ slug: string; subject: string; doc: string }> }
 
-export default async function SubjectDocPage({ params }: Args) {
+/** Every resource of one type. With only one, visitors go straight to it. */
+export default async function ResourceTypePage({ params }: Args) {
   const { slug, subject: subjectSlug, doc } = await params
-  const def = DOCS[doc as keyof typeof DOCS]
+  const resourceType = resourceTypes[doc]
   const ctx = await getProgramSubject(slug, subjectSlug)
-  if (!def || !ctx) notFound()
+  if (!resourceType || !ctx) notFound()
   const { program, subject } = ctx
+  const base = `/${program.slug}/${subject.slug}`
 
-  const resources = await getResources({ subject: { equals: subject.id }, type: { equals: def.type } })
+  const resources = await getResources(
+    { subject: { equals: subject.id }, type: { equals: resourceType.type } },
+    ['-year', 'title'],
+  )
+  if (resources.length === 1) redirect(`${base}/${doc}/${encodeURIComponent(resources[0]!.slug)}`)
+
   return (
-    <EduShell
-      crumbs={[{ label: program.title, href: `/${program.slug}` }, { label: subject.title, href: `/${program.slug}/${subject.slug}` }, { label: def.label }]}
-      title={`${program.title} ${subject.title} ${def.label}`}
-    >
-      <ResourceBody resources={resources} />
-    </EduShell>
+    <main>
+      <DocumentHero
+        crumbs={[
+          { label: program.title, href: `/${program.slug}` },
+          { label: subject.title, href: base },
+        ]}
+        label={resourceType.label}
+        title={`${program.title} ${subject.title} ${resourceType.label}`}
+      />
+      <div className="container min-h-[50svh] py-10 sm:py-14">
+        {resources.length ? (
+          <ul className="list-disc space-y-2 pl-6 text-lg marker:text-primary">
+            {resources.map((resource) => (
+              <li key={resource.id}>
+                <Link
+                  href={`${base}/${doc}/${resource.slug}`}
+                  className="inline-block py-1 wrap-break-word text-primary underline-offset-4 hover:underline"
+                >
+                  {resource.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-lg text-muted-foreground">Nothing published here yet.</p>
+        )}
+      </div>
+    </main>
   )
 }
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { slug, subject, doc } = await params
   const ctx = await getProgramSubject(slug, subject)
-  const def = DOCS[doc as keyof typeof DOCS]
-  return ctx && def ? { title: `${ctx.program.title} ${ctx.subject.title} ${def.label}` } : {}
+  const resourceType = resourceTypes[doc]
+  return ctx && resourceType
+    ? { title: `${ctx.program.title} ${ctx.subject.title} ${resourceType.label}` }
+    : {}
 }

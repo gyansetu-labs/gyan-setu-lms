@@ -518,6 +518,19 @@
           "primaryKey": false,
           "notNull": false
         },
+        "generate_slug": {
+          "name": "generate_slug",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
         "type": {
           "name": "type",
           "type": "enum_resources_type",
@@ -579,6 +592,21 @@
         }
       },
       "indexes": {
+        "resources_slug_idx": {
+          "name": "resources_slug_idx",
+          "columns": [
+            {
+              "expression": "slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "resources_subject_idx": {
           "name": "resources_subject_idx",
           "columns": [
@@ -668,6 +696,33 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
+        },
+        "subject_type_slug_idx": {
+          "name": "subject_type_slug_idx",
+          "columns": [
+            {
+              "expression": "subject_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "type",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
@@ -735,6 +790,19 @@
         },
         "version_title": {
           "name": "version_title",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_generate_slug": {
+          "name": "version_generate_slug",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": true
+        },
+        "version_slug": {
+          "name": "version_slug",
           "type": "varchar",
           "primaryKey": false,
           "notNull": false
@@ -823,6 +891,21 @@
           "columns": [
             {
               "expression": "parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_resources_v_version_version_slug_idx": {
+          "name": "_resources_v_version_version_slug_idx",
+          "columns": [
+            {
+              "expression": "version_slug",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -958,6 +1041,33 @@
           "columns": [
             {
               "expression": "latest",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "version_subject_version_type_version_slug_idx": {
+          "name": "version_subject_version_type_version_slug_idx",
+          "columns": [
+            {
+              "expression": "version_subject_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "version_type",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "version_slug",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -11680,8 +11790,7 @@
         "spec_grid",
         "past_paper",
         "textbook",
-        "model_questions",
-        "raw"
+        "model_questions"
       ]
     },
     "public.enum_resources_status": {
@@ -11702,8 +11811,7 @@
         "spec_grid",
         "past_paper",
         "textbook",
-        "model_questions",
-        "raw"
+        "model_questions"
       ]
     },
     "public.enum__resources_v_version_status": {
@@ -12030,6 +12138,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "857a7058-fa0a-48a1-88ca-9a4bd4bd8cda",
+  "id": "48cf4232-5c73-4803-9286-1bb3d25e2fb5",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

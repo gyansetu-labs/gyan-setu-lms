@@ -1,15 +1,18 @@
 import type { CollectionConfig } from 'payload'
-import { EXPERIMENTAL_TableFeature, FixedToolbarFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
+import { slugField } from 'payload'
+import { slug } from 'github-slugger'
+import { BlocksFeature, EXPERIMENTAL_TableFeature, FixedToolbarFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 
 import { authenticated } from '../access/authenticated'
 import { authenticatedOrPublished } from '../access/authenticatedOrPublished'
+import { Markdown } from '../blocks/Markdown/config'
 
 // Hidden in the admin and on the website for now. The content is kept in the database.
 const CHAPTER_TYPES = ['notes', 'questions']
 
 // Study material needs headings, lists, quotes and tables (the site-wide default editor has none of these).
 export const resourceEditor = lexicalEditor({
-  features: ({ defaultFeatures }) => [...defaultFeatures, FixedToolbarFeature(), EXPERIMENTAL_TableFeature()],
+  features: ({ defaultFeatures }) => [...defaultFeatures, FixedToolbarFeature(), EXPERIMENTAL_TableFeature(), BlocksFeature({ blocks: [Markdown] })],
 })
 
 // Every piece of reading material is one Resource. Adding a new kind later = a new option here, not a new table.
@@ -23,8 +26,12 @@ export const Resources: CollectionConfig = {
     baseFilter: () => ({ type: { not_in: CHAPTER_TYPES } }),
   },
   versions: { drafts: true }, // draft → reviewed → published
+  // The slug is the last part of the address, for example /class-10/science/past-papers/see-2081.
+  indexes: [{ fields: ['subject', 'type', 'slug'], unique: true }],
   fields: [
     { name: 'title', type: 'text', required: true },
+    // Payload's own slugify drops Nepali letters, this one keeps them.
+    slugField({ disableUnique: true, slugify: ({ valueToSlugify }) => slug(String(valueToSlugify ?? '').trim()) }),
     {
       name: 'type',
       type: 'select',
@@ -37,7 +44,6 @@ export const Resources: CollectionConfig = {
         { label: 'Past paper', value: 'past_paper' },
         { label: 'Textbook', value: 'textbook' },
         { label: 'Model questions', value: 'model_questions' },
-        { label: 'Raw', value: 'raw' }, // a page with any title and content, listed on the subject page
       ],
       filterOptions: ({ data, options }) =>
         options.filter((o) => typeof o === 'string' || !CHAPTER_TYPES.includes(o.value) || o.value === data?.type),
@@ -63,6 +69,6 @@ export const Resources: CollectionConfig = {
         data?.type === 'past_paper' && !value ? 'Past papers need a year.' : true,
     },
     { name: 'content', type: 'richText', editor: resourceEditor },
-    { name: 'file', type: 'upload', relationTo: 'media', admin: { description: 'Optional PDF download. Write the main content above so it is readable on phones and searchable.' } },
+    { name: 'file', type: 'upload', relationTo: 'media', admin: { description: 'Optional PDF, shown on the page with a download button. Write the main content above so it is readable on phones and searchable.' } },
   ],
 }

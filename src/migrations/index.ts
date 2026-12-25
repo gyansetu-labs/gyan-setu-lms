@@ -1,5 +1,5 @@
 import * as migration_20261224_194910_initial from './20261224_194910_initial';
-import * as migration_20261224_202523_add_raw_resource_type from './20261224_202523_add_raw_resource_type';
+import * as migration_20261225_035807_add_resource_slug from './20261225_035807_add_resource_slug';
 
 export const migrations = [
   {
@@ -8,8 +8,8 @@ export const migrations = [
     name: '20261224_194910_initial',
   },
   {
-    up: migration_20261224_202523_add_raw_resource_type.up,
-    down: migration_20261224_202523_add_raw_resource_type.down,
-    name: '20261224_202523_add_raw_resource_type'
+    up: migration_20261225_035807_add_resource_slug.up,
+    down: migration_20261225_035807_add_resource_slug.down,
+    name: '20261225_035807_add_resource_slug'
   },
 ];

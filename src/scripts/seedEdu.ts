@@ -39,13 +39,13 @@ for (const [i, title] of ['Force', 'Pressure', 'Energy'].entries()) {
 
 const published = { _status: 'published' as const }
 for (const ch of chapters) {
-  await payload.create({ collection: 'resources', data: { ...published, title: `${ch.title} notes`, type: 'notes', subject: science.id, chapter: ch.id, content: rt(`Sample notes for ${ch.title}. Replace this with the real chapter notes.`) } })
-  await payload.create({ collection: 'resources', data: { ...published, title: `${ch.title} questions`, type: 'questions', subject: science.id, chapter: ch.id, content: rt('Sample question: replace with a real question.', 'Sample answer: replace with a real answer.') } })
+  await payload.create({ collection: 'resources', data: { ...published, title: `${ch.title} notes`, slug: toSlug(`${ch.title} notes`), type: 'notes', subject: science.id, chapter: ch.id, content: rt(`Sample notes for ${ch.title}. Replace this with the real chapter notes.`) } })
+  await payload.create({ collection: 'resources', data: { ...published, title: `${ch.title} questions`, slug: toSlug(`${ch.title} questions`), type: 'questions', subject: science.id, chapter: ch.id, content: rt('Sample question: replace with a real question.', 'Sample answer: replace with a real answer.') } })
 }
-await payload.create({ collection: 'resources', data: { ...published, title: 'Science syllabus', type: 'syllabus', subject: science.id, content: rt('Sample syllabus. Replace with the current CDC syllabus.') } })
-await payload.create({ collection: 'resources', data: { ...published, title: 'Science specification grid', type: 'spec_grid', subject: science.id, content: rt('Sample specification grid. Replace with the current marks distribution.') } })
+await payload.create({ collection: 'resources', data: { ...published, title: 'Science syllabus', slug: toSlug('Science syllabus'), type: 'syllabus', subject: science.id, content: rt('Sample syllabus. Replace with the current CDC syllabus.') } })
+await payload.create({ collection: 'resources', data: { ...published, title: 'Science specification grid', slug: toSlug('Science specification grid'), type: 'spec_grid', subject: science.id, content: rt('Sample specification grid. Replace with the current marks distribution.') } })
 for (const year of [2081, 2080]) {
-  await payload.create({ collection: 'resources', data: { ...published, title: `SEE ${year} Science`, type: 'past_paper', year, subject: science.id, content: rt(`Sample ${year} paper. Replace with the real paper and solutions.`) } })
+  await payload.create({ collection: 'resources', data: { ...published, title: `SEE ${year} Science`, slug: toSlug(`SEE ${year} Science`), type: 'past_paper', year, subject: science.id, content: rt(`Sample ${year} paper. Replace with the real paper and solutions.`) } })
 }
 
 const video = 'jNQXAC9IVRw' // placeholder public video

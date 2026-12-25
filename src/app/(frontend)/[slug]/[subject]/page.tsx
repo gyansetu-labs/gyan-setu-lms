@@ -14,11 +14,10 @@ export default async function SubjectPage({ params }: Args) {
   const base = `/${program.slug}/${subject.slug}`
 
   const [docs, courses] = await Promise.all([
-    getResources({ subject: { equals: subject.id }, type: { in: ['syllabus', 'spec_grid', 'past_paper', 'textbook', 'model_questions', 'raw'] } }),
+    getResources({ subject: { equals: subject.id }, type: { in: ['syllabus', 'spec_grid', 'past_paper', 'textbook', 'model_questions'] } }),
     getCourses({ subject: { equals: subject.id } }),
   ])
   const has = (t: string) => docs.some((d) => d.type === t)
-  const rawPages = docs.filter((d) => d.type === 'raw')
   const paperCount = docs.filter((d) => d.type === 'past_paper').length
 
   return (
@@ -30,18 +29,12 @@ export default async function SubjectPage({ params }: Args) {
           items={[
             has('syllabus') && { href: `${base}/syllabus`, label: 'Syllabus' },
             has('spec_grid') && { href: `${base}/specification-grid`, label: 'Specification grid' },
-            paperCount > 0 && { href: `${base}/past-papers`, label: 'Past papers', meta: `${paperCount} years` },
+            paperCount > 0 && { href: `${base}/past-papers`, label: 'Past papers', meta: paperCount > 1 ? `${paperCount} papers` : undefined },
             has('model_questions') && { href: `${base}/model-questions`, label: 'Model questions' },
             has('textbook') && { href: `${base}/textbook`, label: 'Textbook' },
           ].filter((x): x is { href: string; label: string; meta?: string } => !!x)}
         />
       </Section>
-
-      {rawPages.length > 0 && (
-        <Section title="More pages">
-          <LinkList items={rawPages.map((p) => ({ href: `${base}/raw/${p.id}`, label: p.title }))} />
-        </Section>
-      )}
 
       {courses.length > 0 && (
         <Section title="Video courses">
