@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import studentsStudying from '@/assets/illustrations/students-studying.svg'
 import { PageHero } from '@/components/site/page-hero'
 import { getAllPrograms, getProgramBySlug } from '@/server/modules/programs/action'
+import { generateMeta } from '@/shared/lib/og'
 
 import { ResourceGroups } from './(components)/resource-groups'
 import { SubjectPicker } from './(components)/subject-picker'
@@ -22,7 +23,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const program = await getProgramBySlug((await params).class)
-  if (!program) return {}
+  if (!program) return generateMeta(null)
 
   return {
     title: `${program.title} study materials | Gyan Setu`,

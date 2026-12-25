@@ -34,7 +34,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           />
 
           <SiteHeader />
-          {children}
+          {/* Keeps the footer down on pages with little content, and while they load. */}
+          <div className="min-h-[60vh] grow">{children}</div>
           <SiteFooter />
         </Providers>
       </body>

@@ -58,6 +58,7 @@ function getTitle(title?: string | null) {
  *
  * @param doc - The page, or `null` when it does not exist.
  * @returns The metadata for Next.js. The link preview uses the site defaults for missing details.
+ * Without a page it is only the title of the 404 page.
  *
  * @example
  * export async function generateMetadata() {
@@ -65,9 +66,11 @@ function getTitle(title?: string | null) {
  * }
  */
 export function generateMeta(doc: Pick<Page, 'path' | 'meta'> | null): Metadata {
-  const title = getTitle(doc?.meta?.title)
-  const description = doc?.meta?.description || undefined
-  const image = getImageUrl(doc?.meta?.image)
+  if (!doc) return { title: getTitle('Page not found') }
+
+  const title = getTitle(doc.meta?.title)
+  const description = doc.meta?.description || undefined
+  const image = getImageUrl(doc.meta?.image)
 
   return {
     title,
@@ -76,7 +79,7 @@ export function generateMeta(doc: Pick<Page, 'path' | 'meta'> | null): Metadata 
       title,
       ...(description && { description }),
       ...(image && { images: [{ url: image }] }),
-      ...(doc?.path && { url: `/${doc.path}` }),
+      ...(doc.path && { url: `/${doc.path}` }),
     }),
   }
 }

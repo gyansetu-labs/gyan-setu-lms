@@ -100,14 +100,15 @@ describe('generateMeta', () => {
     expect(generateMeta(page({ image: value })).openGraph).not.toHaveProperty('images')
   })
 
-  it.each([
-    ['a page with an empty SEO tab', page({ title: '', description: '', image: null }, '')],
-    ['a page that does not exist', null],
-  ])('uses the site defaults for %s', (_name, doc) => {
-    expect(generateMeta(doc)).toEqual({
+  it('uses the site defaults for a page with an empty SEO tab', () => {
+    expect(generateMeta(page({ title: '', description: '', image: null }, ''))).toEqual({
       title: 'Gyan Setu',
       description: undefined,
       openGraph: { ...mergeOpenGraph(), title: 'Gyan Setu' },
     })
+  })
+
+  it('says so when the page does not exist', () => {
+    expect(generateMeta(null)).toEqual({ title: 'Page not found | Gyan Setu' })
   })
 })

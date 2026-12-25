@@ -20,7 +20,7 @@ const joinPath = (segments: string[]) => segments.map(decodeURIComponent).join('
  * Builds the metadata of the custom page at an address.
  *
  * @param segments - The parts of the address, such as `['class-10', 'exam-tips']`.
- * @returns The metadata from the page's SEO tab, or the site defaults when there is no page.
+ * @returns The metadata from the page's SEO tab, or of the 404 page when there is no page.
  */
 export const generateCustomPageMetadata = async (segments: string[]): Promise<Metadata> =>
   generateMeta(await getPageByPath(joinPath(segments)))
