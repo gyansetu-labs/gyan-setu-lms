@@ -41,11 +41,26 @@ function storageEnv(key: string) {
   return value
 }
 
+/**
+ * Makes the public address of an uploaded file on the CDN in `S3_PUBLIC_URL`.
+ *
+ * @param file - What the storage plugin passes: the file name, and its folder if it has one.
+ * @returns The full address, safe to use in a link.
+ *
+ * @example
+ * getCdnUrl({ filename: 'cell diagram.webp' })
+ * // 'https://cdn.example.com/cell%20diagram.webp'
+ */
+export function getCdnUrl({ filename, prefix }: { filename: string; prefix?: string }) {
+  const path = [...(prefix?.split('/') ?? []), filename].filter(Boolean)
+  return `${process.env.S3_PUBLIC_URL}/${path.map(encodeURIComponent).join('/')}`
+}
+
 /** The extra features of the Payload admin: file storage, redirects, SEO and forms. */
 export const plugins: Plugin[] = [
-  // Keep /api/media/file/... URLs so only the server needs bucket credentials.
+  // Without a CDN, such as in local development, files are served at /api/media/file/...
   s3Storage({
-    collections: { media: true },
+    collections: { media: process.env.S3_PUBLIC_URL ? { generateFileURL: getCdnUrl } : true },
     bucket: storageEnv('S3_BUCKET'),
     config: {
       endpoint: storageEnv('S3_ENDPOINT'),

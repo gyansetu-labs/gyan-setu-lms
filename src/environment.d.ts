@@ -11,6 +11,8 @@ declare global {
       S3_BUCKET: string
       S3_ACCESS_KEY_ID: string
       S3_SECRET_ACCESS_KEY: string
+      /** Public CDN address of the bucket, without a trailing slash. Not set in development. */
+      S3_PUBLIC_URL?: string
 
       /** Used to encrypt JWT tokens. */
       PAYLOAD_SECRET: string

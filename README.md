@@ -203,7 +203,7 @@ This command will check for any migrations that have not yet been run and try to
 
 Run `docker compose up -d --wait s3` from the repository root. This starts SeaweedFS on `127.0.0.1:8333`, creates the configured bucket and keeps the objects in the Compose volume `s3_data`. Run PostgreSQL and `pnpm dev` separately. Use `docker compose stop s3` to stop storage while retaining the volume.
 
-Payload stores uploaded files and resized images in S3 and their metadata in PostgreSQL. The server reads objects through the S3 adapter and serves them at `/api/media/file/…`. Use the same five `S3_*` variables for builds and runtime. Keep credentials in the untracked `.env` file and use separate credentials for any remote deployment.
+Payload stores uploaded files and resized images in S3 and their metadata in PostgreSQL. The server reads objects through the S3 adapter and serves them at `/api/media/file/…`. When `S3_PUBLIC_URL` is set, as on the live site, visitors get the files from that CDN address instead. Use the same five `S3_*` variables for builds and runtime. Keep credentials in the untracked `.env` file and use separate credentials for any remote deployment.
 
 Back up both PostgreSQL and the bucket, since new uploads are stored only in S3.
 

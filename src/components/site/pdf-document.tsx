@@ -9,6 +9,7 @@ import 'react-pdf/dist/Page/TextLayer.css'
 
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { getDownloadUrl } from '@/shared/lib/get-media-url'
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
@@ -82,7 +83,7 @@ export function PdfDocument({ url, title }: Props) {
             <IconZoomIn aria-hidden />
           </Button>
           <Button asChild variant="ghost" size="icon">
-            <a href={url} download aria-label={`Download ${title}`}>
+            <a href={getDownloadUrl(url)} download aria-label={`Download ${title}`}>
               <IconDownload aria-hidden />
             </a>
           </Button>

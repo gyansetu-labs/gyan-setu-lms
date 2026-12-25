@@ -32,6 +32,22 @@ describe('plugins', () => {
   })
 })
 
+describe('CDN address', () => {
+  it.each([
+    [{ filename: 'photo.webp' }, 'https://cdn.example.com/photo.webp'],
+    [{ filename: 'photo.webp', prefix: '' }, 'https://cdn.example.com/photo.webp'],
+    [{ filename: 'photo.webp', prefix: 'a b/c' }, 'https://cdn.example.com/a%20b/c/photo.webp'],
+    [
+      { filename: 'विज्ञान #1?.pdf' },
+      `https://cdn.example.com/${encodeURIComponent('विज्ञान #1?.pdf')}`,
+    ],
+  ])('is made for %j', async (file, address) => {
+    vi.stubEnv('S3_PUBLIC_URL', 'https://cdn.example.com')
+    const { getCdnUrl } = await loadPlugins()
+    expect(getCdnUrl(file)).toBe(address)
+  })
+})
+
 describe('SEO tab', () => {
   it.each([
     [{ title: 'About us' }, 'About us | Gyan Setu'],

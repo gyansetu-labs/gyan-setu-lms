@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url'
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 const site = new URL(process.env.NEXT_PUBLIC_SERVER_URL)
+const cdn = process.env.S3_PUBLIC_URL && new URL(process.env.S3_PUBLIC_URL)
 
 const nextConfig: NextConfig = {
   // Temporarily required on Windows until Next.js fixes Turbopack Sass resolution.
@@ -26,6 +27,7 @@ const nextConfig: NextConfig = {
         port: site.port,
         protocol: site.protocol === 'https:' ? 'https' : 'http',
       },
+      ...(cdn ? [{ protocol: 'https' as const, hostname: cdn.hostname }] : []),
     ],
   },
   webpack: (webpackConfig) => {

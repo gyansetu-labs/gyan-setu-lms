@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { getMediaUrl } from './get-media-url'
+import { getDownloadUrl, getMediaUrl } from './get-media-url'
 
 const url = '/api/media/file/photo.webp'
 
@@ -35,4 +35,13 @@ describe('getMediaUrl', () => {
       'https://example.com/photo.webp?v2',
     )
   })
+})
+
+describe('getDownloadUrl', () => {
+  it.each(['/api/media/file/notes.pdf', 'https://cdn.example.com/notes.pdf'])(
+    'asks for %s as a download',
+    (file) => {
+      expect(getDownloadUrl(file)).toBe(`${file}?download=1`)
+    },
+  )
 })
