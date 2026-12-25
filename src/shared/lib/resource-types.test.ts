@@ -23,7 +23,6 @@ describe('getResourceType', () => {
     ['syllabus', 'syllabus'],
     ['past-papers', 'past_paper'],
     ['specification-grid', 'spec_grid'],
-    ['model-questions', 'model_questions'],
     ['textbook', 'textbook'],
   ])('opens /%s for the CMS type "%s"', (path, type) => {
     expect(getResourceType(path)?.type).toBe(type)

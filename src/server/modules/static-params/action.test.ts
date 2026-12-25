@@ -1,5 +1,7 @@
 import { expect, it, vi } from 'vitest'
 
+import { resourceTypes } from '@/shared/lib/resource-types'
+
 import { getStaticParams } from './action'
 
 const science = { id: 4, slug: 'science', title: 'Science' }
@@ -47,7 +49,7 @@ it('gets the subjects and the custom pages with two parts', async () => {
 
 it('gets every resource type of every subject, also when it is empty', async () => {
   const params = await getStaticParams('[slug]/[subject]/[type]')
-  expect(params).toHaveLength(11)
+  expect(params).toHaveLength(2 * resourceTypes.length + 1)
   expect(params).toContainEqual({ slug: 'class-10', subject: 'maths', type: 'past-papers' })
   expect(params).toContainEqual({ slug: 'a', subject: 'b', type: 'c' })
 })

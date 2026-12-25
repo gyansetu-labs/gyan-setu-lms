@@ -43,7 +43,6 @@ export const Resources: CollectionConfig = {
         { label: 'Specification grid', value: 'spec_grid' },
         { label: 'Past paper', value: 'past_paper' },
         { label: 'Textbook', value: 'textbook' },
-        { label: 'Model questions', value: 'model_questions' },
       ],
       filterOptions: offeredTypes,
     },

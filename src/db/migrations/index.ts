@@ -6,6 +6,7 @@ import * as migration_20261225_065625_remove_posts from './20261225_065625_remov
 import * as migration_20261225_065942_remove_chapters_and_categories from './20261225_065942_remove_chapters_and_categories'
 import * as migration_20261225_070229_role_order from './20261225_070229_role_order'
 import * as migration_20261225_080502_remove_school_and_teacher_roles from './20261225_080502_remove_school_and_teacher_roles'
+import * as migration_20261225_171119_remove_model_questions from './20261225_171119_remove_model_questions'
 
 export const migrations = [
   {
@@ -47,5 +48,10 @@ export const migrations = [
     up: migration_20261225_080502_remove_school_and_teacher_roles.up,
     down: migration_20261225_080502_remove_school_and_teacher_roles.down,
     name: '20261225_080502_remove_school_and_teacher_roles',
+  },
+  {
+    up: migration_20261225_171119_remove_model_questions.up,
+    down: migration_20261225_171119_remove_model_questions.down,
+    name: '20261225_171119_remove_model_questions',
   },
 ]

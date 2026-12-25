@@ -3,7 +3,6 @@ import {
   IconBook2,
   IconFileUnknown,
   IconListCheck,
-  IconPencil,
   IconTable,
   type TablerIcon,
 } from '@tabler/icons-react'
@@ -20,7 +19,6 @@ const resourceTypeIcons: Record<string, TablerIcon> = {
   syllabus: IconListCheck,
   'past-papers': IconFileUnknown,
   'specification-grid': IconTable,
-  'model-questions': IconPencil,
   textbook: IconBook2,
 }
 

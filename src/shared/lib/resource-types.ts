@@ -35,13 +35,6 @@ export const resourceTypes: ResourceType[] = [
     description: 'How many marks and which question types each chapter carries.',
   },
   {
-    type: 'model_questions',
-    path: 'model-questions',
-    title: 'Model questions',
-    label: 'Model questions',
-    description: 'Practice sets in the exam format.',
-  },
-  {
     type: 'textbook',
     path: 'textbook',
     title: 'Textbook PDF',

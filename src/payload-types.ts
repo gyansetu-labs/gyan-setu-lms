@@ -217,7 +217,7 @@ export interface Resource {
    */
   generateSlug?: boolean | null;
   slug: string;
-  type: 'notes' | 'questions' | 'syllabus' | 'spec_grid' | 'past_paper' | 'textbook' | 'model_questions';
+  type: 'notes' | 'questions' | 'syllabus' | 'spec_grid' | 'past_paper' | 'textbook';
   subject: number | Subject;
   /**
    * Exam year in BS, e.g. 2081.
