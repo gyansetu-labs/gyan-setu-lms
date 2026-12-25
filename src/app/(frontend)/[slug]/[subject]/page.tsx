@@ -1,8 +1,16 @@
+import {
+  IconBook2,
+  IconFileUnknown,
+  IconListCheck,
+  IconPencil,
+  IconTable,
+} from '@tabler/icons-react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { EduShell, LinkList, Section } from '@/components/edu'
-import { getCourses, getProgramSubject, getResources } from '@/utilities/eduQueries'
+import { DocumentHero } from '@/components/site/document-hero'
+import { Picker } from '@/components/site/picker'
+import { getProgramSubject } from '@/utilities/eduQueries'
 
 type Args = { params: Promise<{ slug: string; subject: string }> }
 
@@ -13,40 +21,37 @@ export default async function SubjectPage({ params }: Args) {
   const { program, subject } = ctx
   const base = `/${program.slug}/${subject.slug}`
 
-  const [docs, courses] = await Promise.all([
-    getResources({ subject: { equals: subject.id }, type: { in: ['syllabus', 'spec_grid', 'past_paper', 'textbook', 'model_questions'] } }),
-    getCourses({ subject: { equals: subject.id } }),
-  ])
-  const has = (t: string) => docs.some((d) => d.type === t)
-  const paperCount = docs.filter((d) => d.type === 'past_paper').length
-
   return (
-    <EduShell crumbs={[{ label: program.title, href: `/${program.slug}` }, { label: subject.title }]} title={`${program.title} ${subject.title}`}>
-      {subject.description && <p className="mb-8 max-w-2xl text-muted-foreground">{subject.description}</p>}
-
-      <Section title="Exam resources">
-        <LinkList
+    <main>
+      <DocumentHero
+        crumbs={[{ label: program.title, href: `/${program.slug}` }]}
+        label={subject.title}
+        title={`${program.title} ${subject.title}`}
+      />
+      <section aria-labelledby="pick-title" className="container min-h-[50svh] py-12 sm:py-16">
+        <h2
+          id="pick-title"
+          className="mb-6 font-display text-2xl leading-tight font-bold tracking-tight text-ink sm:text-3xl"
+        >
+          What do you need?
+        </h2>
+        <Picker
+          label={`${subject.title} study materials`}
           items={[
-            has('syllabus') && { href: `${base}/syllabus`, label: 'Syllabus' },
-            has('spec_grid') && { href: `${base}/specification-grid`, label: 'Specification grid' },
-            paperCount > 0 && { href: `${base}/past-papers`, label: 'Past papers', meta: paperCount > 1 ? `${paperCount} papers` : undefined },
-            has('model_questions') && { href: `${base}/model-questions`, label: 'Model questions' },
-            has('textbook') && { href: `${base}/textbook`, label: 'Textbook' },
-          ].filter((x): x is { href: string; label: string; meta?: string } => !!x)}
+            { title: 'Syllabus', icon: IconListCheck, href: `${base}/syllabus` },
+            { title: 'Past questions', icon: IconFileUnknown, href: `${base}/past-papers` },
+            { title: 'Specification grid', icon: IconTable, href: `${base}/specification-grid` },
+            { title: 'Model questions', icon: IconPencil, href: `${base}/model-questions` },
+            { title: 'Textbook PDF', icon: IconBook2, href: `${base}/textbook` },
+          ]}
         />
-      </Section>
-
-      {courses.length > 0 && (
-        <Section title="Video courses">
-          <LinkList items={courses.map((c) => ({ href: `${base}/courses/${c.slug}`, label: c.title, meta: `${c.lessons?.length ?? 0} lessons` }))} />
-        </Section>
-      )}
-    </EduShell>
+      </section>
+    </main>
   )
 }
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { slug, subject } = await params
   const ctx = await getProgramSubject(slug, subject)
-  return ctx ? { title: `${ctx.program.title} ${ctx.subject.title}: past papers and videos` } : {}
+  return ctx ? { title: `${ctx.program.title} ${ctx.subject.title} study materials` } : {}
 }
