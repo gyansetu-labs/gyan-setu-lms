@@ -6,14 +6,14 @@ import type { Resource } from '@/payload-types'
 
 /**
  * Gets the address details and the last change of every published resource, for lists such as the
- * sitemap.
+ * sitemap and the menus. Calls during one request share the result.
  *
  * @returns The resources, without their content. The subject is only its id.
  *
  * @example
  * const resources = await getAllResources() // [{ slug: 'see-2081', type: 'past_paper', … }]
  */
-export async function getAllResources() {
+export const getAllResources = cache(async () => {
   const payload = await getPayload({ config: configPromise })
   const { docs } = await payload.find({
     collection: 'resources',
@@ -23,7 +23,7 @@ export async function getAllResources() {
     overrideAccess: false,
   })
   return docs
-}
+})
 
 /**
  * Gets the published resources of one type in a subject, such as its past papers. The newest exam

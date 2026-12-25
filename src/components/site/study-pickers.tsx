@@ -8,9 +8,10 @@ import {
 } from '@tabler/icons-react'
 import React from 'react'
 
-import type { Program } from '@/payload-types'
+import type { Program, Subject } from '@/payload-types'
+import { getAllResources } from '@/server/modules/resources/action'
 import { findIcon } from '@/shared/lib/find-icon'
-import { resourceTypes } from '@/shared/lib/resource-types'
+import { getAvailableTypes } from '@/shared/lib/resource-types'
 import { getSubjectPath, getSubjects } from '@/shared/lib/subject'
 
 import { Picker } from './picker'
@@ -26,14 +27,18 @@ type ResourceTypePickerProps = {
   label: string
   /** What comes before the path of each type, such as `/class-10/science/` or `#`. */
   hrefPrefix: string
+  /** Types without a resource in any of these subjects are left out. */
+  subjects: Subject[]
 }
 
-/** Links to every type of study material. */
-export function ResourceTypePicker({ label, hrefPrefix }: ResourceTypePickerProps) {
+/** Links to every type of study material that the subjects have. */
+export async function ResourceTypePicker({ label, hrefPrefix, subjects }: ResourceTypePickerProps) {
+  const types = getAvailableTypes(await getAllResources(), subjects)
+
   return (
     <Picker
       label={label}
-      items={resourceTypes.map(({ title, path }) => ({
+      items={types.map(({ title, path }) => ({
         title,
         icon: resourceTypeIcons[path] ?? IconBook,
         href: `${hrefPrefix}${path}`,
@@ -42,12 +47,17 @@ export function ResourceTypePicker({ label, hrefPrefix }: ResourceTypePickerProp
   )
 }
 
-/** Links to every subject of a program. */
-export function SubjectPicker({ program }: { program: Program }) {
+/** Links to every subject of a program that has study material. */
+export async function SubjectPicker({ program }: { program: Program }) {
+  const resources = await getAllResources()
+  const subjects = getSubjects(program).filter(
+    (subject) => getAvailableTypes(resources, [subject]).length > 0,
+  )
+
   return (
     <Picker
       label="Subjects"
-      items={getSubjects(program).map((subject) => ({
+      items={subjects.map((subject) => ({
         title: subject.title,
         icon: findIcon(subject.icon ?? '') ?? IconBook,
         href: getSubjectPath(program, subject),

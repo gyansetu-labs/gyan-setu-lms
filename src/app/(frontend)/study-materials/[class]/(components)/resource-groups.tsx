@@ -5,16 +5,23 @@ import React from 'react'
 import { SectionTitle } from '@/components/site/section-title'
 import { Item, ItemContent, ItemMedia } from '@/components/ui/item'
 import type { Program } from '@/payload-types'
+import { getAllResources } from '@/server/modules/resources/action'
 import { findIcon } from '@/shared/lib/find-icon'
-import { resourceTypes } from '@/shared/lib/resource-types'
+import { getAvailableTypes } from '@/shared/lib/resource-types'
 import { getSubjectPath, getSubjects } from '@/shared/lib/subject'
 import { cn } from '@/shared/lib/ui'
 
-/** A section for each type of study material, with a link to it for every subject. */
-export function ResourceGroups({ program }: { program: Program }) {
-  const subjects = getSubjects(program)
+/** A section for each type of study material, with a link to it for every subject that has it. */
+export async function ResourceGroups({ program }: { program: Program }) {
+  const resources = await getAllResources()
+  const allSubjects = getSubjects(program)
 
-  return resourceTypes.map(({ path, title, description }, index) => {
+  return getAvailableTypes(resources, allSubjects).map((type, index) => {
+    const { path, title, description } = type
+    const subjects = allSubjects.filter((subject) =>
+      getAvailableTypes(resources, [subject]).includes(type),
+    )
+
     // Every other section is a pale band with white cards, instead of white with pale cards.
     const tinted = index % 2 === 1
 

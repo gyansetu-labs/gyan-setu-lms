@@ -38,6 +38,7 @@ export default async function SubjectPage({ params }: Args) {
       <ResourceTypePicker
         label={`${subject.title} study materials`}
         hrefPrefix={`${getSubjectPath(program, subject)}/`}
+        subjects={[subject]}
       />
     </DocumentPage>
   )

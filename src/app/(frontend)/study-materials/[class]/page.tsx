@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
 
   return {
     title: `${program.title} study materials | Gyan Setu`,
-    description: `Study materials for ${program.title}: past questions, specification grids, textbooks and syllabus, all in one place.`,
+    description: `Study materials for every ${program.title} subject, all in one place.`,
   }
 }
 
@@ -38,11 +38,11 @@ export default async function ClassStudyPage({ params }: Args) {
       <PageHero
         eyebrow="Study materials"
         title={program.title}
-        description="Past questions, specification grids and textbooks, all in one place."
+        description="Everything you need for your exams, all in one place."
         illustration={studentsStudying}
         alt="Two students studying with books and past papers"
       />
-      <ResourceTypeSection />
+      <ResourceTypeSection program={program} />
       <SubjectSection program={program} />
       <ResourceGroups program={program} />
     </main>

@@ -1,4 +1,4 @@
-import type { Resource } from '@/payload-types'
+import type { Resource, Subject } from '@/payload-types'
 
 type ResourceType = {
   type: Resource['type']
@@ -53,3 +53,24 @@ export const resourceTypes: ResourceType[] = [
  * getResourceType('past-papers')?.type // 'past_paper'
  */
 export const getResourceType = (path: string) => resourceTypes.find((type) => type.path === path)
+
+/**
+ * Finds the resource types that have at least one resource, so the site does not link to an empty
+ * page.
+ *
+ * @param resources - The published resources, from `getAllResources`.
+ * @param subjects - The subjects to look in. A type is enough in one of them.
+ * @returns The types, in the order of the menus.
+ *
+ * @example
+ * getAvailableTypes(resources, [science]).map(({ path }) => path) // ['syllabus', 'textbook']
+ */
+export const getAvailableTypes = (
+  resources: Pick<Resource, 'type' | 'subject'>[],
+  subjects: Pick<Subject, 'id'>[],
+) =>
+  resourceTypes.filter(({ type }) =>
+    resources.some(
+      (resource) => resource.type === type && subjects.some(({ id }) => id === resource.subject),
+    ),
+  )

@@ -51,8 +51,11 @@ export const socials: { icon: TablerIcon; network: string; handle: string; href?
   },
 ]
 
-// Where "Let's study" goes. Class 10 is the only class for now.
-export const studyHref = '/study-materials/class-10'
+// The class of the menus. Class 10 is the only class for now.
+export const studyClass = 'class-10'
+
+// Where "Let's study" goes.
+export const studyHref = `/study-materials/${studyClass}`
 
 // Without an href the item shows but is disabled.
 export const nav: { href?: string; label: string; external?: boolean }[] = [

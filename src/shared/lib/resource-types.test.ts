@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { getResourceType, resourceTypes } from './resource-types'
+import { getAvailableTypes, getResourceType, resourceTypes } from './resource-types'
 import { isSlug } from './slug'
 
 describe('resourceTypes', () => {
@@ -30,5 +30,33 @@ describe('getResourceType', () => {
 
   it.each(['', 'notes', 'constructor', 'toString'])('finds nothing for "%s"', (path) => {
     expect(getResourceType(path)).toBeUndefined()
+  })
+})
+
+describe('getAvailableTypes', () => {
+  const science = { id: 4 }
+  const maths = { id: 5 }
+  const resources = [
+    { type: 'textbook', subject: 4 },
+    { type: 'syllabus', subject: 4 },
+    { type: 'textbook', subject: 4 },
+    { type: 'past_paper', subject: 5 },
+    { type: 'notes', subject: 6 },
+  ] satisfies Parameters<typeof getAvailableTypes>[0]
+  const getPaths = (subjects: { id: number }[]) =>
+    getAvailableTypes(resources, subjects).map(({ path }) => path)
+
+  it('gets each type of the subject once, in the order of the menus', () => {
+    expect(getPaths([science])).toEqual(['syllabus', 'textbook'])
+  })
+
+  it('gets a type when only one of the subjects has it', () => {
+    expect(getPaths([science, maths])).toEqual(['syllabus', 'past-papers', 'textbook'])
+  })
+
+  it('gets nothing without subjects, without resources or with only hidden types', () => {
+    expect(getPaths([])).toEqual([])
+    expect(getPaths([{ id: 6 }])).toEqual([])
+    expect(getAvailableTypes([], [science])).toEqual([])
   })
 })

@@ -16,6 +16,9 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   import.meta.url,
 ).toString()
 
+/** The zoom buttons go through these sizes. At 1 a page is as wide as the viewer. */
+const zoomLevels = [0.5, 0.75, 1, 1.5, 2, 2.5, 3]
+
 type PdfPageProps = { number: number; width: number; ratio: number; root: HTMLElement | null }
 
 /** Draws the page only while it is near the visible part, so long textbooks stay light on phones. */
@@ -26,7 +29,7 @@ function PdfPage({ number, width, ratio, root }: PdfPageProps) {
     <div
       ref={ref}
       data-page={number}
-      className="border-b border-border last:border-b-0"
+      className="mx-auto border-b border-border last:border-b-0"
       style={{ width, minHeight: width * ratio }}
     >
       {inView && <Page pageNumber={number} width={width} loading="" />}
@@ -39,7 +42,8 @@ type Props = { url: string; title: string }
 export function PdfDocument({ url, title }: Props) {
   const [viewport, setViewport] = useState<HTMLDivElement | null>(null)
   const [width, setWidth] = useState(0)
-  const [zoom, setZoom] = useState(1)
+  const [level, setLevel] = useState(zoomLevels.indexOf(1))
+  const zoom = zoomLevels[level]!
   const [page, setPage] = useState(1)
   const [pdf, setPdf] = useState({ pageCount: 0, ratio: Math.SQRT2 })
 
@@ -68,8 +72,8 @@ export function PdfDocument({ url, title }: Props) {
             variant="ghost"
             size="icon"
             aria-label="Zoom out"
-            disabled={zoom <= 1}
-            onClick={() => setZoom(zoom - 0.5)}
+            disabled={level === 0}
+            onClick={() => setLevel(level - 1)}
           >
             <IconZoomOut aria-hidden />
           </Button>
@@ -77,8 +81,8 @@ export function PdfDocument({ url, title }: Props) {
             variant="ghost"
             size="icon"
             aria-label="Zoom in"
-            disabled={zoom >= 3}
-            onClick={() => setZoom(zoom + 0.5)}
+            disabled={level === zoomLevels.length - 1}
+            onClick={() => setLevel(level + 1)}
           >
             <IconZoomIn aria-hidden />
           </Button>

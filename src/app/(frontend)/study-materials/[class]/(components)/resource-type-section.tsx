@@ -1,9 +1,11 @@
 import React from 'react'
 
 import { ResourceTypePicker } from '@/components/site/study-pickers'
+import type { Program } from '@/payload-types'
+import { getSubjects } from '@/shared/lib/subject'
 
 /** Links to the sections of `ResourceGroups` below. */
-export function ResourceTypeSection() {
+export function ResourceTypeSection({ program }: { program: Program }) {
   return (
     <section aria-labelledby="pick-title">
       <div className="container py-12 sm:py-16">
@@ -13,7 +15,11 @@ export function ResourceTypeSection() {
         >
           What do you need?
         </h2>
-        <ResourceTypePicker label="Resource sections" hrefPrefix="#" />
+        <ResourceTypePicker
+          label="Resource sections"
+          hrefPrefix="#"
+          subjects={getSubjects(program)}
+        />
       </div>
     </section>
   )

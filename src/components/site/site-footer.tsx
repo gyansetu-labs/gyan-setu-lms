@@ -1,9 +1,12 @@
 import Link from 'next/link'
 import React from 'react'
 
-import { resourceTypes } from '@/shared/lib/resource-types'
+import { getProgramBySlug } from '@/server/modules/programs/action'
+import { getAllResources } from '@/server/modules/resources/action'
+import { getAvailableTypes } from '@/shared/lib/resource-types'
+import { getSubjects } from '@/shared/lib/subject'
 
-import { institute, studyHref } from './data'
+import { institute, studyClass, studyHref } from './data'
 import { Wordmark } from './wordmark'
 
 type FooterItem = { label: string; href?: string }
@@ -26,13 +29,16 @@ const columns: { title: string; items: FooterItem[] }[] = [
       { label: 'CEE entrance' },
     ],
   },
-  {
-    title: 'Resources',
-    items: resourceTypes.map(({ path, title }) => ({ href: `${studyHref}#${path}`, label: title })),
-  },
 ]
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const [program, resources] = await Promise.all([getProgramBySlug(studyClass), getAllResources()])
+  const types = getAvailableTypes(resources, program ? getSubjects(program) : [])
+  const studyLinks = types.map(({ path, title }) => ({
+    href: `${studyHref}#${path}`,
+    label: title,
+  }))
+
   return (
     <footer className="mt-auto bg-ink text-primary-foreground">
       <div className="container grid gap-x-8 gap-y-10 py-12 sm:grid-cols-3 md:py-16 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
@@ -50,6 +56,7 @@ export function SiteFooter() {
         {columns.map((column) => (
           <FooterList key={column.title} {...column} />
         ))}
+        {studyLinks.length > 0 && <FooterList title="Resources" items={studyLinks} />}
       </div>
 
       <div className="border-t border-white/15">
