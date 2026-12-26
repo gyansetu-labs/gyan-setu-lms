@@ -2,13 +2,14 @@
 
 import { IconDownload, IconExternalLink, IconZoomIn, IconZoomOut } from '@tabler/icons-react'
 import React, { useEffect, useState } from 'react'
-import { useInView } from 'react-intersection-observer'
+import { useInView, useOnInView } from 'react-intersection-observer'
 import { Document, Page, pdfjs } from 'react-pdf'
 import 'react-pdf/dist/Page/AnnotationLayer.css'
 import 'react-pdf/dist/Page/TextLayer.css'
 
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { progressMilestones, track } from '@/shared/lib-dom/analytics'
 import { getDownloadUrl } from '@/shared/lib/get-media-url'
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
@@ -44,6 +45,19 @@ export function PdfDocument({ url, title }: Props) {
   const [width, setWidth] = useState(0)
   const [level, setLevel] = useState(zoomLevels.indexOf(1))
   const zoom = zoomLevels[level]!
+  const preview = useOnInView(
+    (visible) => {
+      if (visible) track('pdf_preview_visible', { reader_type: 'pdfjs' })
+    },
+    { threshold: 0.25, triggerOnce: true },
+  )
+  const [progress] = useState(() =>
+    progressMilestones((page_percent) => track('pdf_progress', { page_percent })),
+  )
+  const changeZoom = (next: number) => {
+    track('pdf_zoom', { zoom_percent: zoomLevels[next]! * 100 })
+    setLevel(next)
+  }
   const [page, setPage] = useState(1)
   const [pdf, setPdf] = useState({ pageCount: 0, ratio: Math.SQRT2 })
 
@@ -58,12 +72,21 @@ export function PdfDocument({ url, title }: Props) {
   const updatePage = () => {
     const middle = viewport!.getBoundingClientRect().top + viewport!.clientHeight / 2
     const pages = [...viewport!.querySelectorAll('[data-page]')]
-    setPage(pages.filter((el) => el.getBoundingClientRect().top <= middle).length || 1)
+    const current = pages.filter((el) => el.getBoundingClientRect().top <= middle).length || 1
+    setPage(current)
+    progress(current, pdf.pageCount)
   }
 
   return (
-    <section aria-label={title} className="overflow-hidden rounded-lg border border-border">
-      <div className="flex items-center justify-between gap-4 border-b border-border bg-muted p-2 pl-4">
+    <section
+      ref={preview}
+      aria-label={title}
+      className="overflow-hidden rounded-lg border border-border"
+    >
+      <div
+        data-pdf-toolbar
+        className="flex items-center justify-between gap-4 border-b border-border bg-muted p-2 pl-4"
+      >
         <p className="text-base tabular-nums">
           {pdf.pageCount > 0 && `${page} / ${pdf.pageCount}`}
         </p>
@@ -73,7 +96,7 @@ export function PdfDocument({ url, title }: Props) {
             size="icon"
             aria-label="Zoom out"
             disabled={level === 0}
-            onClick={() => setLevel(level - 1)}
+            onClick={() => changeZoom(level - 1)}
           >
             <IconZoomOut aria-hidden />
           </Button>
@@ -82,7 +105,7 @@ export function PdfDocument({ url, title }: Props) {
             size="icon"
             aria-label="Zoom in"
             disabled={level === zoomLevels.length - 1}
-            onClick={() => setLevel(level + 1)}
+            onClick={() => changeZoom(level + 1)}
           >
             <IconZoomIn aria-hidden />
           </Button>
@@ -121,8 +144,10 @@ export function PdfDocument({ url, title }: Props) {
               This PDF could not be shown here. Download it or open it in a new tab.
             </p>
           }
+          onLoadError={() => track('pdf_preview_error')}
           onLoadSuccess={async (file) => {
             const { width: w, height: h } = (await file.getPage(1)).getViewport({ scale: 1 })
+            track('pdf_ready', { page_count: file.numPages })
             setPdf({ pageCount: file.numPages, ratio: h / w })
           }}
           onItemClick={({ pageNumber }) =>

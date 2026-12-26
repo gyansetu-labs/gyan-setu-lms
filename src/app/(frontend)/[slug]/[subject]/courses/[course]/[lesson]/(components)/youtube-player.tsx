@@ -3,6 +3,7 @@
 import { IconPlayerPlayFilled } from '@tabler/icons-react'
 import React, { useState } from 'react'
 
+import { track } from '@/shared/lib-dom/analytics'
 import { Button } from '@/components/ui/button'
 
 /** A YouTube video. The player is about 1 MB, so it loads only when someone presses play. */
@@ -23,7 +24,10 @@ export function YouTubePlayer({ id, title }: { id: string; title: string }) {
         <Button
           variant="ghost"
           size={null}
-          onClick={() => setPlaying(true)}
+          onClick={() => {
+            track('lesson_video_click', { video_id: id })
+            setPlaying(true)
+          }}
           className="group absolute inset-0 size-full rounded-none border-0 p-0"
           aria-label={`Play: ${title}`}
         >

@@ -22,7 +22,7 @@ type Props = {
 /** The page for programs, subjects, resources and courses: a breadcrumb and a title, then the content. */
 export function DocumentPage({ crumbs, label, title, children }: Props) {
   return (
-    <main>
+    <main data-study-page>
       <div className="bg-sky">
         <div className="container py-10 sm:py-14">
           <Breadcrumb>

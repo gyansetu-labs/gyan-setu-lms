@@ -12,7 +12,7 @@ export const metadata = generateMeta(null)
 /** Shown for every address that has no page. "Setu" means bridge, so this one is broken. */
 export default function NotFound() {
   return (
-    <main className="pb-16 text-center sm:pb-20">
+    <main data-not-found className="pb-16 text-center sm:pb-20">
       {/* Fills the width. Narrow screens show the middle of the picture, where the student is. */}
       <Image
         src={brokenBridge}

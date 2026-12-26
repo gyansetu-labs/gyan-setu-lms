@@ -4,6 +4,7 @@ import { IconCopy } from '@tabler/icons-react'
 import React from 'react'
 import { toast } from 'sonner'
 
+import { track } from '@/shared/lib-dom/analytics'
 import { Item, ItemActions, ItemContent, ItemMedia } from '@/components/ui/item'
 
 const itemClass = 'gap-3 bg-muted p-4 text-left sm:gap-4 sm:p-6'
@@ -41,6 +42,7 @@ export function ContactItem({
   async function copy() {
     try {
       await navigator.clipboard.writeText(value)
+      track('contact_copy', { method: label.toLowerCase() })
       toast.success(copiedMessage, { id: 'contact-copy' })
     } catch {
       // Browsers block the clipboard on pages served without HTTPS.

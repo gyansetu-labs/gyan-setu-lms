@@ -31,6 +31,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { sendInquiry } from '@/server/modules/inquiries/action'
 import { inquiryRoles, type InquiryRole } from '@/shared/lib/inquiry-roles'
 import { cn } from '@/shared/lib/ui'
+import { track } from '@/shared/lib-dom/analytics'
 import { type Inquiry, type InquiryInput, inquirySchema } from '@/shared/validation/inquiry-schema'
 
 const roleIcons: Record<InquiryRole, typeof IconUser> = {
@@ -60,16 +61,21 @@ export function ContactForm() {
     if (isSubmitSuccessful) reset()
   }, [isSubmitSuccessful, reset])
 
-  const onSubmit = handleSubmit(async (inquiry) => {
-    const { success } = await sendInquiry(inquiry).catch(() => ({ success: false }))
-    if (!success) {
-      setError('root', {
-        message: 'Your message was not sent. Try again, or email or call us instead.',
-      })
-      return
-    }
-    toast.success('Message sent', { description: 'Thank you. One of our experts will reply.' })
-  })
+  const onSubmit = handleSubmit(
+    async (inquiry) => {
+      const { success } = await sendInquiry(inquiry).catch(() => ({ success: false }))
+      if (!success) {
+        track('inquiry_error')
+        setError('root', {
+          message: 'Your message was not sent. Try again, or email or call us instead.',
+        })
+        return
+      }
+      if (!inquiry.website) track('generate_lead', { form_name: 'contact' })
+      toast.success('Message sent', { description: 'Thank you. One of our experts will reply.' })
+    },
+    () => track('inquiry_invalid'),
+  )
 
   return (
     // POST keeps the details out of the address bar if someone submits before the page is ready.

@@ -34,7 +34,7 @@ export default async function ClassStudyPage({ params }: Args) {
   if (!program) notFound()
 
   return (
-    <main>
+    <main data-study-page>
       <PageHero
         eyebrow="Study materials"
         title={program.title}

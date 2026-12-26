@@ -20,6 +20,9 @@ declare global {
       /** Public site URL without a trailing slash. */
       NEXT_PUBLIC_SERVER_URL: string
 
+      /** Tag Manager for public production pages. */
+      NEXT_PUBLIC_GTM_ID?: string
+
       /** Used to validate preview requests. */
       PREVIEW_SECRET: string
 

@@ -15,6 +15,7 @@ import {
   NavigationMenuList,
 } from '@/components/ui/navigation-menu'
 import { useHideOnScroll } from '@/shared/hooks/use-hide-on-scroll'
+import { track } from '@/shared/lib-dom/analytics'
 import { cn } from '@/shared/lib/ui'
 
 import { institute, nav, studyHref } from './data'
@@ -41,7 +42,14 @@ function HeaderBar({ pathname }: { pathname: string }) {
   const studying = pathname.startsWith('/study-materials/')
 
   return (
-    <Collapsible open={open} onOpenChange={setOpen} asChild>
+    <Collapsible
+      open={open}
+      onOpenChange={(next) => {
+        if (next) track('menu_open')
+        setOpen(next)
+      }}
+      asChild
+    >
       <header
         className={cn(
           'sticky top-0 z-30 border-b border-border bg-background transition-transform duration-300 ease-enter motion-reduce:transition-none',
