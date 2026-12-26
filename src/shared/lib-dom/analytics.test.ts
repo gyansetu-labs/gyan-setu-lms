@@ -76,7 +76,7 @@ describe('public Google tag', () => {
     }
   })
 
-  it('initializes once, disables advertising and sends a view per navigation', () => {
+  it('queues views before the tag loads and disables advertising', () => {
     stop = trackPage('GTM-TEST', '/')
     stop?.()
     stop = trackPage('GTM-TEST', '/team', '/')
@@ -95,6 +95,24 @@ describe('public Google tag', () => {
     expect(commands().at(-2)).toEqual([
       'set',
       { page_location: location.origin + '/team', page_referrer: location.origin + '/' },
+    ])
+  })
+
+  it('leaves subsequent page views to GTM history tracking and attributes study activity to the new path', () => {
+    stop = trackPage('GTM-TEST', '/')
+    document.querySelector('script[src*="googletagmanager"]')!.dispatchEvent(new Event('load'))
+    stop?.()
+    document.body.innerHTML = '<main data-study-page></main>'
+    stop = trackPage('GTM-TEST', '/class-10', '/')
+    expect(commands().filter(([, name]) => name === 'page_view')).toHaveLength(1)
+    expect(commands().at(-1)).toEqual([
+      'event',
+      'materials_view',
+      expect.objectContaining({
+        page_type: 'class',
+        page_location: location.origin + '/class-10',
+        page_referrer: location.origin + '/',
+      }),
     ])
   })
 

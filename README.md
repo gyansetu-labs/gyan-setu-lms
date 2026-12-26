@@ -51,7 +51,7 @@ That's it! Changes made in `./src` will be reflected in your app. Follow the on-
 
 Vercel production sets `NEXT_PUBLIC_GTM_ID=GTM-WHCJJ22H`. The published Google Tag Manager container configures GA4. Leave the variable empty and rebuild to disable tracking. Only the public layout on `NEXT_PUBLIC_SERVER_URL` loads it, outside draft mode. The site uses the default analytics cookie settings without a prompt and disables advertising storage, ad user data, personalization and Google signals.
 
-The app sends one `page_view` per pathname and uses the same event names as the earlier GyanSetu site where applicable. In GA4, use **Reports → Engagement → Events** to review activity.
+The app queues the first `page_view` and any navigation before the tag loads. After that, GA4 enhanced measurement tracks browser history changes. Keep history tracking enabled in the Google tag to avoid missing visits. In GA4, use **Reports → Engagement → Events** to review activity.
 
 | Events | What they measure |
 | --- | --- |
@@ -61,7 +61,7 @@ The app sends one `page_view` per pathname and uses the same event names as the 
 | `pdf_preview_visible`, `pdf_ready`, `pdf_preview_error`, `pdf_zoom`, `pdf_download`, `pdf_open`, `resource_download` | Viewer activity and download intent. |
 | `contact_copy`, `inquiry_invalid`, `inquiry_error`, `generate_lead` | Copying a contact detail, validation failures, submission failures and successfully saved inquiries. These events omit form values. |
 
-Register event-scoped custom dimensions in GA4 to report on custom parameters. The app omits URL queries and fragments from page locations and skips legacy search URLs because the container automatically collects search terms.
+Register event-scoped custom dimensions in GA4 to report on custom parameters. The app omits URL queries and fragments from its explicit events and skips legacy search URLs because the container automatically collects search terms.
 
 ## AI access
 

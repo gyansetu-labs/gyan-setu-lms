@@ -12,6 +12,7 @@ declare global {
 
 // Only the public layout installs a tracker. Components can also render in previews and tests.
 let currentTrack: Track | undefined
+let historyTrackingReady = false
 
 export function track(name: string, params?: Params) {
   currentTrack?.(name, params)
@@ -177,6 +178,10 @@ function initialize(container: string, page: Params) {
   })
   window.gtag('js', new Date())
   const script = document.createElement('script')
+  historyTrackingReady = false
+  script.onload = () => {
+    historyTrackingReady = true
+  }
   script.async = true
   script.src = `https://www.googletagmanager.com/gtm.js?id=${container}`
   document.head.append(script)
@@ -201,8 +206,9 @@ export function trackPage(container: string, path: string, previous?: string) {
   if (!window.gtag) initialize(container, page)
   else window.gtag('set', page)
   const gtag = window.gtag!
-  currentTrack = (name, params) => gtag('event', name, { ...context, ...params })
-  track('page_view')
+  currentTrack = (name, params) => gtag('event', name, { ...page, ...context, ...params })
+  // The published container observes history changes once loaded. Only queue views it cannot see.
+  if (!historyTrackingReady) track('page_view')
   if (context.content_group === 'Study materials') track('materials_view')
   if (context.page_type === 'course') track('course_view')
   if (context.page_type === 'lesson') track('lesson_view')
