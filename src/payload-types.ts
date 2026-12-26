@@ -457,7 +457,7 @@ export interface TeamMember {
   id: number;
   _order?: string | null;
   name: string;
-  group: 'leadership' | 'expert';
+  group: 'leadership' | 'expert' | 'content';
   role?: string | null;
   degree?: string | null;
   /**

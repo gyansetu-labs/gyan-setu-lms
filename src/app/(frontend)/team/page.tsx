@@ -31,6 +31,12 @@ export default async function TeamPage() {
         members={members.filter((m) => m.group === 'expert')}
         className="bg-muted"
       />
+      <TeamGroup
+        id="content-team"
+        title="Content team"
+        description="Preparing the lessons and study materials students use."
+        members={members.filter((m) => m.group === 'content')}
+      />
     </main>
   )
 }

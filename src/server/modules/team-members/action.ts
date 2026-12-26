@@ -2,7 +2,7 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 
 /**
- * Gets the team: leadership first, then the subject experts, each in the order set in the admin.
+ * Gets the team: leadership first, then the subject experts and the content team, each in the order set in the admin.
  *
  * @returns The members with their photos.
  *

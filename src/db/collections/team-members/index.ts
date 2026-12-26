@@ -28,6 +28,7 @@ export const TeamMembers: CollectionConfig = {
       options: [
         { label: 'Leadership', value: 'leadership' },
         { label: 'Subject expert', value: 'expert' },
+        { label: 'Content team', value: 'content' },
       ],
     },
     { name: 'role', type: 'text' },
