@@ -7,6 +7,7 @@ import { getMediaUrl } from '@/shared/lib/get-media-url'
 
 export function TeamMemberItem({ member }: { member: TeamMember }) {
   const photo = typeof member.photo === 'object' ? member.photo : null
+  const role = member.role?.trim()
 
   return (
     <li className="min-w-0 wrap-break-word">
@@ -27,7 +28,7 @@ export function TeamMemberItem({ member }: { member: TeamMember }) {
         )}
       </div>
       <h3 className="mt-4 text-lg leading-snug font-bold text-ink sm:text-xl">{member.name}</h3>
-      <p className="mt-1 font-bold text-primary">{member.role}</p>
+      {role && <p className="mt-1 font-bold text-primary">{role}</p>}
       {member.degree && <p className="mt-1 text-muted-foreground">{member.degree}</p>}
     </li>
   )

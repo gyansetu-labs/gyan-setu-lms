@@ -30,7 +30,7 @@ export const TeamMembers: CollectionConfig = {
         { label: 'Subject expert', value: 'expert' },
       ],
     },
-    { name: 'role', type: 'text', required: true },
+    { name: 'role', type: 'text' },
     { name: 'degree', type: 'text' },
     {
       name: 'photo',

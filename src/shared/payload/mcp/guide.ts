@@ -99,7 +99,7 @@ A course has \`title\`, \`subject\`, \`description\` and \`lessons\`. A lesson h
 
 ## Team members
 
-\`name\`, \`role\`, \`degree\`, \`photo\` and \`group\`: \`leadership\` or \`expert\`. Use a square photo of the real person. To change the order, set \`_order\`: the site sorts by it as text, so a value between \`a1\` and \`a2\` is \`a1V\`.
+Set \`name\` and choose \`leadership\` or \`expert\` for \`group\`. The fields \`role\`, \`degree\` and \`photo\` are optional. Use a square photo of the real person. To change the order, set \`_order\`: the site sorts by it as text, so a value between \`a1\` and \`a2\` is \`a1V\`.
 
 ## Pages
 

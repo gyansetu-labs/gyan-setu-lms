@@ -458,7 +458,7 @@ export interface TeamMember {
   _order?: string | null;
   name: string;
   group: 'leadership' | 'expert';
-  role: string;
+  role?: string | null;
   degree?: string | null;
   /**
    * Shown as a square. Set the focal point on the image to keep the face in view.

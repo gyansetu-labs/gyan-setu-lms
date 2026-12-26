@@ -8,6 +8,7 @@ import * as migration_20261225_070229_role_order from './20261225_070229_role_or
 import * as migration_20261225_080502_remove_school_and_teacher_roles from './20261225_080502_remove_school_and_teacher_roles';
 import * as migration_20261225_171119_remove_model_questions from './20261225_171119_remove_model_questions';
 import * as migration_20261226_061018_add_ai_keys from './20261226_061018_add_ai_keys';
+import * as migration_20261226_163242_optional_team_member_role from './20261226_163242_optional_team_member_role';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261226_061018_add_ai_keys.up,
     down: migration_20261226_061018_add_ai_keys.down,
-    name: '20261226_061018_add_ai_keys'
+    name: '20261226_061018_add_ai_keys',
+  },
+  {
+    up: migration_20261226_163242_optional_team_member_role.up,
+    down: migration_20261226_163242_optional_team_member_role.down,
+    name: '20261226_163242_optional_team_member_role'
   },
 ];
