@@ -34,7 +34,7 @@ export default async function TeamPage() {
       <TeamGroup
         id="content-team"
         title="Content team"
-        description="The people who create and edit our videos and run our social media."
+        description="The team behind our videos, editing and social media."
         members={members.filter((m) => m.group === 'content')}
       />
     </main>
