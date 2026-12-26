@@ -220,7 +220,7 @@ export interface Resource {
   type: 'notes' | 'questions' | 'syllabus' | 'spec_grid' | 'past_paper' | 'textbook';
   subject: number | Subject;
   /**
-   * Exam year in BS, e.g. 2081.
+   * Exam year in BS, e.g. 2081. Leave it empty for a file with papers from several years, which is listed first.
    */
   year?: number | null;
   content?: {

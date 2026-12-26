@@ -8,7 +8,6 @@ import { authenticatedOrPublished } from '@/server/access/authenticated-or-publi
 import { generateResourceSlug } from './lib/generate-resource-slug'
 import { offeredTypes, withoutHiddenTypes } from './lib/hidden-types'
 import { resourceEditor } from './lib/resource-editor'
-import { validateYear, yearRange } from './lib/validate-year'
 
 /** Every piece of study material. A new kind is a new option of `type`, not a new collection. */
 export const Resources: CollectionConfig = {
@@ -50,12 +49,13 @@ export const Resources: CollectionConfig = {
     {
       name: 'year',
       type: 'number',
-      ...yearRange,
+      min: 2000,
+      max: 2200,
       admin: {
         condition: (data) => data?.type === 'past_paper',
-        description: 'Exam year in BS, e.g. 2081.',
+        description:
+          'Exam year in BS, e.g. 2081. Leave it empty for a file with papers from several years, which is listed first.',
       },
-      validate: validateYear,
     },
     { name: 'content', type: 'richText', editor: resourceEditor },
     {

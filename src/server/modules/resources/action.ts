@@ -26,8 +26,9 @@ export const getAllResources = cache(async () => {
 })
 
 /**
- * Gets the published resources of one type in a subject, such as its past papers. The newest exam
- * year comes first. Calls for the same subject and type during one request share the result.
+ * Gets the published resources of one type in a subject, such as its past papers. The ones without
+ * an exam year come first, then the newest year. Calls for the same subject and type during one
+ * request share the result.
  *
  * @param subjectId - The id of the subject.
  * @param type - The type of the resources, such as `past_paper`.

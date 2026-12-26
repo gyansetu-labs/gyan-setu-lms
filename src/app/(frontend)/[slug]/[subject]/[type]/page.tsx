@@ -24,8 +24,9 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
 }
 
 /**
- * Every resource of one type, such as /class-10/science/past-papers, or else a custom page. With
- * only one resource, visitors go straight to it.
+ * Every resource of one type, such as /class-10/science/past-papers, or else a custom page. Past
+ * papers are grouped by exam year, below the ones without a year. With only one resource, visitors
+ * go straight to it.
  */
 export default async function ResourceTypePage({ params }: Args) {
   const { slug, subject: subjectSlug, type } = await params
@@ -45,12 +46,23 @@ export default async function ResourceTypePage({ params }: Args) {
       title={`${program.title} ${subject.title} ${resourceType.label}`}
     >
       {resources.length ? (
-        <LinkList
-          items={resources.map(({ title, slug }) => ({
-            label: title,
-            href: `${typePath}/${slug}`,
-          }))}
-        />
+        <div className="space-y-10">
+          {[...Map.groupBy(resources, ({ year }) => year ?? null)].map(([year, group]) => (
+            <section key={year}>
+              {year && (
+                <h2 className="mb-4 font-display text-2xl leading-tight font-bold tracking-tight text-ink sm:text-3xl">
+                  {year}
+                </h2>
+              )}
+              <LinkList
+                items={group.map(({ title, slug }) => ({
+                  label: title,
+                  href: `${typePath}/${slug}`,
+                }))}
+              />
+            </section>
+          ))}
+        </div>
       ) : (
         <p className="text-lg text-muted-foreground">Nothing published here yet.</p>
       )}
