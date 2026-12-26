@@ -26,7 +26,7 @@ export default async function TeamPage() {
       />
       <TeamGroup
         id="experts"
-        title="Subject experts"
+        title="Experts"
         description="Doctors, engineers and teachers who explain each subject and prepare students for the exam."
         members={members.filter((m) => m.group === 'expert')}
         className="bg-muted"
