@@ -40,8 +40,8 @@ export const socials: { icon: TablerIcon; network: string; handle: string; href?
   {
     icon: IconBrandTiktok,
     network: 'TikTok',
-    handle: '@gyansetu.labs',
-    href: 'https://www.tiktok.com/@gyansetu.labs',
+    handle: '@gyansetu_labs',
+    href: 'https://www.tiktok.com/@gyansetu_labs',
   },
   {
     icon: IconBrandLinkedin,
