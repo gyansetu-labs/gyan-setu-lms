@@ -1,5 +1,7 @@
 import type { Access } from 'payload'
 
+import { authenticated } from './authenticated'
+
 /**
  * Access rule that shows published documents to everyone, and drafts only to people who are logged
  * in. The collection must have drafts turned on.
@@ -10,8 +12,8 @@ import type { Access } from 'payload'
  * @example
  * access: { read: authenticatedOrPublished }
  */
-export const authenticatedOrPublished: Access = ({ req: { user } }) => {
-  if (user) {
+export const authenticatedOrPublished: Access = (args) => {
+  if (authenticated(args)) {
     return true
   }
 

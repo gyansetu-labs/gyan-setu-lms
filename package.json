@@ -25,12 +25,15 @@
     "test:watch": "cross-env NODE_OPTIONS=--no-deprecation vitest --config ./vitest.config.mts --project unit"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1194.0",
+    "@aws-sdk/s3-request-presigner": "3.1194.0",
     "@base-ui/react": "^1.10.0",
     "@hookform/resolvers": "^7.0.26",
     "@payloadcms/db-postgres": "3.97.0",
     "@payloadcms/live-preview-react": "3.97.0",
     "@payloadcms/next": "3.97.0",
     "@payloadcms/plugin-form-builder": "3.97.0",
+    "@payloadcms/plugin-mcp": "3.97.0",
     "@payloadcms/plugin-redirects": "3.97.0",
     "@payloadcms/plugin-seo": "3.97.0",
     "@payloadcms/richtext-lexical": "3.97.0",

@@ -1,12 +1,13 @@
-import * as migration_20261224_194910_initial from './20261224_194910_initial'
-import * as migration_20261225_035807_add_resource_slug from './20261225_035807_add_resource_slug'
-import * as migration_20261225_061312_remove_search from './20261225_061312_remove_search'
-import * as migration_20261225_064947_page_path from './20261225_064947_page_path'
-import * as migration_20261225_065625_remove_posts from './20261225_065625_remove_posts'
-import * as migration_20261225_065942_remove_chapters_and_categories from './20261225_065942_remove_chapters_and_categories'
-import * as migration_20261225_070229_role_order from './20261225_070229_role_order'
-import * as migration_20261225_080502_remove_school_and_teacher_roles from './20261225_080502_remove_school_and_teacher_roles'
-import * as migration_20261225_171119_remove_model_questions from './20261225_171119_remove_model_questions'
+import * as migration_20261224_194910_initial from './20261224_194910_initial';
+import * as migration_20261225_035807_add_resource_slug from './20261225_035807_add_resource_slug';
+import * as migration_20261225_061312_remove_search from './20261225_061312_remove_search';
+import * as migration_20261225_064947_page_path from './20261225_064947_page_path';
+import * as migration_20261225_065625_remove_posts from './20261225_065625_remove_posts';
+import * as migration_20261225_065942_remove_chapters_and_categories from './20261225_065942_remove_chapters_and_categories';
+import * as migration_20261225_070229_role_order from './20261225_070229_role_order';
+import * as migration_20261225_080502_remove_school_and_teacher_roles from './20261225_080502_remove_school_and_teacher_roles';
+import * as migration_20261225_171119_remove_model_questions from './20261225_171119_remove_model_questions';
+import * as migration_20261226_061018_add_ai_keys from './20261226_061018_add_ai_keys';
 
 export const migrations = [
   {
@@ -54,4 +55,9 @@ export const migrations = [
     down: migration_20261225_171119_remove_model_questions.down,
     name: '20261225_171119_remove_model_questions',
   },
-]
+  {
+    up: migration_20261226_061018_add_ai_keys.up,
+    down: migration_20261226_061018_add_ai_keys.down,
+    name: '20261226_061018_add_ai_keys'
+  },
+];

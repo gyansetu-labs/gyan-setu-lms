@@ -9,6 +9,9 @@ import { FixedToolbarFeature, HeadingFeature, lexicalEditor } from '@payloadcms/
 
 import type { Page } from '@/payload-types'
 
+import { mcp } from './mcp/mcp'
+import { storageBucket, storageConfig } from './storage'
+
 /**
  * Makes the title when an editor clicks Auto-generate in the SEO tab.
  *
@@ -29,19 +32,6 @@ export const generateURL: GenerateURL<Page> = ({ doc }) =>
   `${process.env.NEXT_PUBLIC_SERVER_URL}${doc?.path ? `/${doc.path}` : ''}`
 
 /**
- * Reads a storage setting from the environment.
- *
- * @param key - The name of the variable, such as `S3_BUCKET`.
- * @returns The value.
- * @throws If it is not set, so a wrong setup fails at the start and not on the first upload.
- */
-function storageEnv(key: string) {
-  const value = process.env[key]
-  if (!value) throw new Error(`Missing ${key} for Payload media storage. See .env.example.`)
-  return value
-}
-
-/**
  * Makes the public address of an uploaded file on the CDN in `S3_PUBLIC_URL`.
  *
  * @param file - What the storage plugin passes: the file name, and its folder if it has one.
@@ -56,21 +46,13 @@ export function getCdnUrl({ filename, prefix }: { filename: string; prefix?: str
   return `${process.env.S3_PUBLIC_URL}/${path.map(encodeURIComponent).join('/')}`
 }
 
-/** The extra features of the Payload admin: file storage, redirects, SEO and forms. */
+/** The extra features of the Payload admin: file storage, redirects, SEO, forms and AI. */
 export const plugins: Plugin[] = [
   // Without a CDN, such as in local development, files are served at /api/media/file/...
   s3Storage({
     collections: { media: process.env.S3_PUBLIC_URL ? { generateFileURL: getCdnUrl } : true },
-    bucket: storageEnv('S3_BUCKET'),
-    config: {
-      endpoint: storageEnv('S3_ENDPOINT'),
-      region: storageEnv('S3_REGION'),
-      forcePathStyle: true,
-      credentials: {
-        accessKeyId: storageEnv('S3_ACCESS_KEY_ID'),
-        secretAccessKey: storageEnv('S3_SECRET_ACCESS_KEY'),
-      },
-    },
+    bucket: storageBucket,
+    config: storageConfig,
   }),
   redirectsPlugin({
     collections: ['pages'],
@@ -125,4 +107,5 @@ export const plugins: Plugin[] = [
       },
     },
   }),
+  mcp,
 ]

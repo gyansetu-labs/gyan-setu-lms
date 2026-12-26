@@ -47,6 +47,16 @@ pnpx create-payload-app my-project -t website
 
 That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
 
+## AI access
+
+Claude, Codex and other AI tools can manage the content over MCP, with the same rules as the admin panel. Create a key in the admin under **AI → AI keys**, then connect:
+
+```bash
+claude mcp add --transport http gyansetu https://gyansetulabs.com/api/mcp --header "Authorization: Bearer YOUR_KEY"
+```
+
+The setup is in `src/shared/payload/mcp`. When a collection changes, update what the AI reads in `guide.ts` too.
+
 ## How it works
 
 The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
