@@ -23,6 +23,15 @@ declare global {
       /** Used to validate preview requests. */
       PREVIEW_SECRET: string
 
+      /**
+       * Emails contact form messages to the team. Not set in development, where nothing is emailed.
+       * The token needs the "Email Sending Write" permission, and the address must be a verified
+       * destination address in Cloudflare.
+       */
+      CLOUDFLARE_ACCOUNT_ID?: string
+      CLOUDFLARE_EMAIL_TOKEN?: string
+      INQUIRY_EMAIL_TO?: string
+
       /** Set by CI services, not in .env files. */
       CI?: string
     }

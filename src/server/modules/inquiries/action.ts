@@ -1,12 +1,16 @@
 'use server'
 
 import configPromise from '@payload-config'
+import { after } from 'next/server'
 import { getPayload } from 'payload'
 
 import { type InquiryInput, inquirySchema } from '@/shared/validation/inquiry-schema'
 
+import { emailInquiry } from './email-inquiry'
+
 /**
- * Saves a message from the contact form.
+ * Saves a message from the contact form, then emails it to the team. The visitor does not wait for
+ * the email, and the message stays saved if the email fails.
  *
  * @param input - What the visitor filled in. It is checked again here, because anyone can call a
  * server action without the form.
@@ -25,7 +29,14 @@ export async function sendInquiry(input: InquiryInput): Promise<{ success: boole
 
   try {
     const payload = await getPayload({ config: configPromise })
-    await payload.create({ collection: 'inquiries', data: inquiry, overrideAccess: true })
+    const { id } = await payload.create({
+      collection: 'inquiries',
+      data: inquiry,
+      overrideAccess: true,
+    })
+    after(() =>
+      emailInquiry({ ...inquiry, id }).catch((err) => console.error('Inquiry email failed', err)),
+    )
     return { success: true }
   } catch (err) {
     console.error('Contact form failed', err)
