@@ -10,8 +10,9 @@ export function TeamMemberItem({ member }: { member: TeamMember }) {
   const role = member.role?.trim()
 
   return (
-    <li className="min-w-0 wrap-break-word">
-      <div className="relative aspect-square w-4/5 max-w-52 overflow-hidden rounded-4xl bg-sky">
+    // The text keeps to the width of the photo, so it never runs past it.
+    <li className="w-full max-w-52 min-w-0 wrap-break-word">
+      <div className="relative aspect-square overflow-hidden rounded-4xl bg-sky">
         {photo?.url ? (
           // The name is right below, so the picture adds nothing for screen readers.
           <Image
@@ -29,7 +30,9 @@ export function TeamMemberItem({ member }: { member: TeamMember }) {
       </div>
       <h3 className="mt-4 text-lg leading-snug font-bold text-ink sm:text-xl">{member.name}</h3>
       {role && <p className="mt-1 font-bold text-primary">{role}</p>}
-      {member.degree && <p className="mt-1 text-muted-foreground">{member.degree}</p>}
+      {member.degree && (
+        <p className="mt-1 leading-snug text-pretty text-muted-foreground">{member.degree}</p>
+      )}
     </li>
   )
 }
