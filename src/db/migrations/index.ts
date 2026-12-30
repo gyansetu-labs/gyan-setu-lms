@@ -11,6 +11,7 @@ import * as migration_20261226_061018_add_ai_keys from './20261226_061018_add_ai
 import * as migration_20261226_163242_optional_team_member_role from './20261226_163242_optional_team_member_role';
 import * as migration_20261226_165319_content_team_group from './20261226_165319_content_team_group';
 import * as migration_20261230_091414_add_routines from './20261230_091414_add_routines';
+import * as migration_20261230_092602_routine_mcp_access from './20261230_092602_routine_mcp_access';
 
 export const migrations = [
   {
@@ -76,6 +77,11 @@ export const migrations = [
   {
     up: migration_20261230_091414_add_routines.up,
     down: migration_20261230_091414_add_routines.down,
-    name: '20261230_091414_add_routines'
+    name: '20261230_091414_add_routines',
+  },
+  {
+    up: migration_20261230_092602_routine_mcp_access.up,
+    down: migration_20261230_092602_routine_mcp_access.down,
+    name: '20261230_092602_routine_mcp_access'
   },
 ];

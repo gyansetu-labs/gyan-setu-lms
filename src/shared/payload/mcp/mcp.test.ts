@@ -96,6 +96,7 @@ describe('mcp', () => {
     ])
     const keys = JSON.stringify(config.collections?.[0]?.fields)
     expect(keys).toContain('"teamMembers"')
+    expect(keys).toContain('"routines"')
     expect(keys).not.toContain('"name":"users"')
   })
 })

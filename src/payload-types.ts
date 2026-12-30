@@ -979,6 +979,20 @@ export interface PayloadMcpApiKey {
      */
     delete?: boolean | null;
   };
+  routines?: {
+    /**
+     * Allow clients to find routines.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to create routines.
+     */
+    create?: boolean | null;
+    /**
+     * Allow clients to update routines.
+     */
+    update?: boolean | null;
+  };
   courses?: {
     /**
      * Allow clients to find courses.
@@ -1777,6 +1791,13 @@ export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
         create?: T;
         update?: T;
         delete?: T;
+      };
+  routines?:
+    | T
+    | {
+        find?: T;
+        create?: T;
+        update?: T;
       };
   courses?:
     | T

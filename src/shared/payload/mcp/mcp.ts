@@ -61,6 +61,10 @@ const plugin = mcpPlugin({
       enabled: true,
       description: 'Study material: syllabus, specification grid, past papers and textbooks.',
     },
+    routines: {
+      enabled: { find: true, create: true, update: true },
+      description: 'Exam routines with subject schedules, publication dates and source links.',
+    },
     courses: { enabled: true, description: 'Video courses with YouTube lessons.' },
     media: {
       enabled: { find: true, update: true, delete: true },

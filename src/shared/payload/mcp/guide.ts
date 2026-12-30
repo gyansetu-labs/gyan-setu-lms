@@ -28,6 +28,7 @@ You do what an editor does in the admin panel. This is the live site: a publishe
 - A **program** is a class or exam, such as Class 10. Its slug is the first part of the address: /class-10.
 - A **subject** belongs to one or more programs: /class-10/science.
 - A **resource** is one piece of study material of a subject: /class-10/science/syllabus.
+- A **routine** is an exam timetable at /routines/ followed by its slug. The newest published routine also appears on the homepage.
 - A **course** is a list of YouTube lessons of a subject: /class-10/science/courses.
 - **Media** holds every PDF and image. Other documents point to it by id.
 - **Pages** are extra pages, such as a privacy policy. The home, team, contact and study materials pages are built in code: you can change the people on the team page, but not the other text.
@@ -35,7 +36,7 @@ You do what an editor does in the admin panel. This is the live site: a publishe
 ## Finding things
 
 - \`where\` is a JSON string: \`{"slug":{"equals":"science"}}\`. Other operators: \`not_equals\`, \`contains\`, \`in\`, \`exists\`, \`greater_than\`. Combine with \`{"and":[…]}\`.
-- Resources and pages are long. When you list them, always send \`select\`, such as \`{"title":true,"slug":true,"type":true,"year":true,"_status":true}\`, and read the full content of only the one you need.
+- Resources, routines and pages are long. When you list them, always send \`select\`, such as \`{"title":true,"slug":true,"type":true,"year":true,"_status":true}\`, and read the full content of only the one you need.
 - The default \`limit\` is 10. Check the total in the answer and raise \`limit\` or use \`page\`.
 - With \`depth\` 0 a relation is only an id. Use \`depth\` 1 to see the document behind it.
 
@@ -44,7 +45,7 @@ You do what an editor does in the admin panel. This is the live site: a publishe
 - **Relations** (\`subject\`, \`file\`, \`photo\`) take the numeric id.
 - **Lists** (\`subjects\` of a program, \`lessons\` of a course, \`layout\` of a page) are replaced as a whole. Read the current list, change it, and send all of it, including the \`id\` of each row that stays.
 - **Slugs** are the last part of an address: lowercase English letters, numbers and dashes. Send one when you create something. Changing the slug of something that is live breaks its old address, so do it only when asked.
-- **Drafts:** resources, courses and pages have \`_status\`. Send \`"_status":"published"\` to put one on the site, or \`"_status":"draft"\` to keep it hidden. Without it a new one is a hidden draft. Publish when the user wants it on the site, and say which you did. Leave the \`draft\` option of the tools out.
+- **Drafts:** resources, routines, courses and pages have \`_status\`. Send \`"_status":"published"\` to put one on the site, or \`"_status":"draft"\` to keep it hidden. Without it a new one is a hidden draft. Publish when the user wants it on the site, and say which you did. Leave the \`draft\` option of the tools out.
 - \`generateSlug\`, \`id\`, \`createdAt\` and \`updatedAt\` are filled in for you.
 
 ## Programs and subjects
@@ -79,6 +80,10 @@ A resource needs \`title\`, \`type\` and \`subject\`. Give it \`content\`, a \`f
 - For a syllabus or specification grid, keep the full marks and totals, and check that the numbers add up.
 - Write Nepali in Unicode, not in an old font such as Preeti.
 - Some older resources use other blocks instead of Markdown. Keep that shape when you make a small change.
+
+## Exam routines
+
+Look for the exam and BS year in routines before creating a notice. Use a descriptive title, a unique slug such as \`see-2083\`, a short \`summary\` and \`content\` in the same Markdown block format as resources. Include a date and subject table with a link to the source. Use only dates and subjects in the source. Leave \`publishedAt\` empty to use the first publication date. Preserve it when correcting a notice.
 
 ## Files: PDFs and images
 
