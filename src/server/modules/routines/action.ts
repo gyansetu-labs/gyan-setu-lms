@@ -3,15 +3,31 @@ import { draftMode } from 'next/headers'
 import { getPayload } from 'payload'
 import { cache } from 'react'
 
+const publishedRoutines = {
+  collection: 'routines' as const,
+  overrideAccess: false,
+  depth: 0,
+  sort: ['-publishedAt', '-id'],
+}
+
+/** The homepage needs only the newest published title and its link. */
+export async function getLatestRoutine() {
+  const payload = await getPayload({ config })
+  const { docs } = await payload.find({
+    ...publishedRoutines,
+    limit: 1,
+    pagination: false,
+    select: { title: true, slug: true },
+  })
+  return docs[0] ?? null
+}
+
 /** Public summaries for the archive, sitemap and static routes. */
 export async function getRoutines() {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
-    collection: 'routines',
-    overrideAccess: false,
+    ...publishedRoutines,
     pagination: false,
-    depth: 0,
-    sort: ['-publishedAt', '-id'],
     select: { title: true, slug: true, summary: true, publishedAt: true, updatedAt: true },
   })
   return docs

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { getRoutine, getRoutines } from './action'
+import { getLatestRoutine, getRoutine, getRoutines } from './action'
 
 const { draftMode, find } = vi.hoisted(() => ({ draftMode: vi.fn(), find: vi.fn() }))
 vi.mock('@payload-config', () => ({ default: {} }))
@@ -15,6 +15,24 @@ beforeEach(() => {
 })
 
 describe('routines', () => {
+  it('gets only the latest published routine for the homepage', async () => {
+    expect(await getLatestRoutine()).toBe(routine)
+    expect(find).toHaveBeenCalledWith(
+      expect.objectContaining({
+        collection: 'routines',
+        overrideAccess: false,
+        sort: ['-publishedAt', '-id'],
+        limit: 1,
+        select: { title: true, slug: true },
+      }),
+    )
+  })
+
+  it('omits the homepage notice when there are no published routines', async () => {
+    find.mockResolvedValue({ docs: [] })
+    expect(await getLatestRoutine()).toBeNull()
+  })
+
   it('lists published summaries newest first, even during preview', async () => {
     draftMode.mockResolvedValue({ isEnabled: true })
     expect(await getRoutines()).toEqual([routine])
