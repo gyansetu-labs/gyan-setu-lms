@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarClock, CalendarDays } from 'lucide-react'
+import { ArrowRight, CalendarDays } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
 
@@ -20,22 +20,14 @@ export async function HomeHero() {
           href={`/routines/${encodeURIComponent(latest.slug)}`}
           className="group block bg-gold-foreground text-white no-underline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold"
         >
-          <span className="container flex min-h-12 items-center justify-between gap-3 py-2 text-sm sm:justify-center sm:gap-5 sm:text-base">
-            <span className="flex min-w-0 items-center gap-2 sm:gap-4">
-              <span className="flex shrink-0 items-center gap-2 text-gold">
-                <CalendarClock aria-hidden className="size-5" />
-                <span className="sr-only text-sm sm:not-sr-only">
-                  Latest<span className="sr-only"> routine</span>
-                </span>
-              </span>
-              <span
-                className="line-clamp-2 min-w-0 font-bold wrap-anywhere sm:border-l sm:border-white/30 sm:pl-4"
-                title={latest.title}
-              >
+          <span className="container flex min-h-12 items-center justify-between gap-4 py-2 text-sm sm:justify-center sm:gap-8 sm:text-base">
+            <span className="flex min-w-0 items-center gap-2.5">
+              <CalendarDays aria-hidden className="size-5 shrink-0 text-gold" />
+              <span className="truncate font-bold" title={latest.title}>
                 {latest.title}
               </span>
             </span>
-            <span className="flex shrink-0 items-center gap-1.5 font-bold text-gold underline-offset-4 group-hover:underline group-active:opacity-80 sm:text-sm">
+            <span className="flex shrink-0 items-center gap-2 font-bold text-gold underline-offset-4 group-hover:underline group-active:opacity-80 sm:text-sm">
               <span>
                 View<span className="hidden sm:inline"> schedule</span>
               </span>
