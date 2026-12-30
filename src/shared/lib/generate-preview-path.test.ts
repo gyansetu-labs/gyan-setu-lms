@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { generatePreviewPath } from './generate-preview-path'
+import { generatePreviewPath, generateRoutinePreviewPath } from './generate-preview-path'
 
 /** Reads the address the way the preview route does. */
 const read = (address: string | null) => new URL(address!, 'http://localhost')
@@ -12,6 +12,12 @@ describe('generatePreviewPath', () => {
 
   afterEach(() => {
     vi.unstubAllEnvs()
+  })
+
+  it('keeps Nepali letters in a routine preview and waits for a slug', () => {
+    expect(generateRoutinePreviewPath('')).toBeNull()
+    const { searchParams } = read(generateRoutinePreviewPath('परीक्षा-तालिका'))
+    expect(decodeURIComponent(searchParams.get('path')!)).toBe('/routines/परीक्षा-तालिका')
   })
 
   it('opens the preview route with the page and the secret', () => {

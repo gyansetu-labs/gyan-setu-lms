@@ -59,6 +59,7 @@ describe('SEO tab', () => {
   })
 
   it.each([
+    [{ slug: 'see-2083' }, 'https://example.com/routines/see-2083'],
     [{ path: 'class-10/exam-tips' }, 'https://example.com/class-10/exam-tips'],
     [{ path: '' }, 'https://example.com'],
     [undefined, 'https://example.com'],

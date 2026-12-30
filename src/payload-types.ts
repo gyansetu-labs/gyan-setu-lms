@@ -71,6 +71,7 @@ export interface Config {
     programs: Program;
     subjects: Subject;
     resources: Resource;
+    routines: Routine;
     courses: Course;
     inquiries: Inquiry;
     'team-members': TeamMember;
@@ -100,6 +101,7 @@ export interface Config {
     programs: ProgramsSelect<false> | ProgramsSelect<true>;
     subjects: SubjectsSelect<false> | SubjectsSelect<true>;
     resources: ResourcesSelect<false> | ResourcesSelect<true>;
+    routines: RoutinesSelect<false> | RoutinesSelect<true>;
     courses: CoursesSelect<false> | CoursesSelect<true>;
     inquiries: InquiriesSelect<false> | InquiriesSelect<true>;
     'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
@@ -426,6 +428,50 @@ export interface Course {
         id?: string | null;
       }[]
     | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "routines".
+ */
+export interface Routine {
+  id: number;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  publishedAt?: string | null;
+  /**
+   * A short introduction for the routines list.
+   */
+  summary?: string | null;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1092,6 +1138,10 @@ export interface PayloadLockedDocument {
         value: number | Resource;
       } | null)
     | ({
+        relationTo: 'routines';
+        value: number | Routine;
+      } | null)
+    | ({
         relationTo: 'courses';
         value: number | Course;
       } | null)
@@ -1227,6 +1277,28 @@ export interface ResourcesSelect<T extends boolean = true> {
   year?: T;
   content?: T;
   file?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "routines_select".
+ */
+export interface RoutinesSelect<T extends boolean = true> {
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  publishedAt?: T;
+  summary?: T;
+  content?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

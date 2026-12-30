@@ -1,3 +1,4 @@
+import { CalendarDays } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
 
@@ -18,12 +19,23 @@ export function HomeHero() {
             We connect school lessons with real life and future careers, and prepare students for
             their exams.
           </p>
-          <div className="mt-6 flex animate-rise flex-col gap-3 delay-150 sm:flex-row">
+          <div className="mt-6 flex animate-rise flex-col gap-3 delay-150 sm:flex-row sm:flex-wrap">
             {/* <Button asChild size="lg" className="h-12 px-6 text-base font-bold">
               <a href="#courses">See courses</a>
             </Button> */}
             <Button asChild size="lg" className="h-12 px-6 text-base font-bold">
               <Link href={studyHref}>Get study materials</Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="h-12 px-6 text-base font-bold text-primary"
+            >
+              <Link href="/routines">
+                <CalendarDays aria-hidden className="size-5" />
+                Exam routines
+              </Link>
             </Button>
           </div>
         </div>

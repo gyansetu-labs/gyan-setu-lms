@@ -7,7 +7,7 @@ import { revalidateRedirects } from '@/db/hooks/revalidate-redirects'
 import { GenerateTitle, GenerateURL } from '@payloadcms/plugin-seo/types'
 import { FixedToolbarFeature, HeadingFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 
-import type { Page } from '@/payload-types'
+import type { Page, Routine } from '@/payload-types'
 
 import { mcp } from './mcp/mcp'
 import { storageBucket, storageConfig } from './storage'
@@ -18,7 +18,7 @@ import { storageBucket, storageConfig } from './storage'
  * @param args - What the plugin passes. Only `doc`, the document being edited, is used.
  * @returns The title with the site name, or only the site name when there is no title yet.
  */
-export const generateTitle: GenerateTitle<Page> = ({ doc }) => {
+export const generateTitle: GenerateTitle<Page | Routine> = ({ doc }) => {
   return doc?.title ? `${doc.title} | Gyan Setu` : 'Gyan Setu'
 }
 
@@ -28,8 +28,10 @@ export const generateTitle: GenerateTitle<Page> = ({ doc }) => {
  * @param args - What the plugin passes. Only `doc`, the document being edited, is used.
  * @returns The full address of the page, or of the home page when it has no address yet.
  */
-export const generateURL: GenerateURL<Page> = ({ doc }) =>
-  `${process.env.NEXT_PUBLIC_SERVER_URL}${doc?.path ? `/${doc.path}` : ''}`
+export const generateURL: GenerateURL<Page | Routine> = ({ doc }) => {
+  const path = doc && 'slug' in doc ? `routines/${doc.slug || ''}` : doc?.path
+  return `${process.env.NEXT_PUBLIC_SERVER_URL}${path ? `/${path}` : ''}`
+}
 
 /**
  * Makes the public address of an uploaded file on the CDN in `S3_PUBLIC_URL`.

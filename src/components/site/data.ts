@@ -60,6 +60,7 @@ export const studyHref = `/study-materials/${studyClass}`
 // Without an href the item shows but is disabled.
 export const nav: { href?: string; label: string; external?: boolean }[] = [
   { label: 'Courses' }, // Turn on again with href: '/class-10'.
+  { href: '/routines', label: 'Routines' },
   { href: '/team', label: 'Our team' },
   { href: youtube, label: 'Watch on YouTube', external: true },
   { href: '/contact', label: 'Contact us' },

@@ -10,6 +10,7 @@ import { Media } from '@/db/collections/media'
 import { Pages } from '@/db/collections/pages'
 import { Programs } from '@/db/collections/programs'
 import { Resources } from '@/db/collections/resources'
+import { Routines } from '@/db/collections/routines'
 import { Subjects } from '@/db/collections/subjects'
 import { TeamMembers } from '@/db/collections/team-members'
 import { Users } from '@/db/collections/users'
@@ -76,6 +77,7 @@ export default buildConfig({
     Programs,
     Subjects,
     Resources,
+    Routines,
     Courses,
     Inquiries,
     TeamMembers,

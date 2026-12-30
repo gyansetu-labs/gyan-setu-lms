@@ -14,8 +14,15 @@ import { toPath } from './slug'
  */
 export function generatePreviewPath(path?: string | null) {
   const pagePath = toPath(path ?? '')
-  if (!pagePath) return null
+  return pagePath ? previewURL(pagePath) : null
+}
 
+/** Routine slugs may contain Nepali characters that the page path cleaner would remove. */
+export function generateRoutinePreviewPath(slug?: string | null) {
+  return slug ? previewURL(`routines/${encodeURIComponent(slug)}`) : null
+}
+
+function previewURL(pagePath: string) {
   const params = new URLSearchParams({
     path: `/${pagePath}`,
     previewSecret: process.env.PREVIEW_SECRET || '',

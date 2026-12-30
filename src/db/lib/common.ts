@@ -14,7 +14,7 @@ import { toPath, toSlug } from '@/shared/lib/slug'
 const takenPaths = ['contact', 'team']
 
 /** First parts that belong to the admin or to built-in pages, with everything below them. */
-const takenFolders = ['admin', 'api', 'preview', 'study-materials']
+const takenFolders = ['admin', 'api', 'preview', 'routines', 'study-materials']
 
 const takenMessage = 'The site already has a page here.'
 

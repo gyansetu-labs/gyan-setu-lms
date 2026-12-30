@@ -45,6 +45,8 @@ describe('validatePath', () => {
     'api/pages',
     'preview',
     'preview/exit',
+    'routines',
+    'routines/see-2083',
     'study-materials',
     'study-materials/class-10',
     'class-10',
